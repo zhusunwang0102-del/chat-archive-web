@@ -3,31 +3,31 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#1e2934;color:#e0ebf3;font:16px/1.8 system-ui,sans-serif}main{max-width:530px;margin:auto;padding:clamp(26px,7vh,80px) 22px}header{display:flex;align-items:center;gap:14px}svg{width:44px;color:#b9d5e6}h1{font:600 32px serif;letter-spacing:4px;margin:0}small,p,footer{color:#b4c6d2}small,footer{font-size:14px}h2{margin:32px 0 10px;font-size:21px}section{border-top:1px solid #40505d;padding:17px 0}h3{margin:0;font-size:17px}p{margin:4px 0 0}button,a{display:block;width:100%;border:none;background:#bdd8e9;color:#182938;border-radius:14px;font:600 17px/1.5 system-ui;padding:15px;cursor:pointer;text-align:center;text-decoration:none}button:disabled{opacity:.7}#status{display:block;text-align:center;font-size:14px;margin:7px 0 24px}footer{margin:12px 0 22px}[hidden]{display:none}
 </style>
-<main><header><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><rect x="6" y="3" width="30" height="36" rx="5"/><path d="M13 4v29M6 36q0-4 6-4h24M19 12h10m-10 6h7"/></svg><div><h1>页间</h1><small>网页版与安卓普通版　v0.2.54　·　2026.12.15</small></div></header>
+<main><header><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><rect x="6" y="3" width="30" height="36" rx="5"/><path d="M13 4v29M6 36q0-4 6-4h24M19 12h10m-10 6h7"/></svg><div><h1>页间</h1><small>安卓 2D 版　v0.2.55　·　2026.12.15</small></div></header>
 <div style="margin:26px 0 12px"><a href="./reader/">打开页间网页版</a><p style="font-size:14px;margin-top:10px">iPhone 请用 Safari 打开。想放在桌面的话，先打开网页版，点分享 → 添加到主屏幕，再从桌面创建文库。</p><p style="font-size:14px">文库保存在当前浏览器，安卓和网页各自保存。请定期导出备份。</p></div>
-<h2>从哪篇点进去，就回到哪里</h2>
+<h2>在「个人」里看更新公告</h2><p>首次请下载并覆盖安装，无需卸载旧版。以后打开「个人 → 更新公告」，就能检查更新、下载新版。</p>
 <section><h3>返回文库，接着上次的位置看</h3><p>读完文章退出时，列表会回到打开文章前的位置。之前的筛选和排序也会保留，不用再从头翻一遍。</p></section>
 <section><h3>「＋」搬到了底栏中间</h3><p>最后一篇文章右边的「···」不再被挡住了。想改名字、挪位置，直接点就好。</p></section>
 <section>感谢阿玛拉反馈这两个问题，给阿玛拉点个赞！<br>喜欢这次更新，也请给竹笋点个赞吧。</section>
-<button id="download">下载页间安卓版 · 26.1 MB</button><a hidden id="save" download="yejian-0.2.54.apk">再次保存安装包</a>
+<button id="download">下载页间安卓版 · 26.1 MB</button><a hidden id="save" download="yejian-0.2.55.apk">再次保存安装包</a>
 <output id="status" aria-live="polite">建议用手机浏览器打开，更新前请备份文库。</output>
 <footer>页间 · 竹笋与 Mr.Q（ChatGPT）</footer></main>
 <script>
-const btn=document.querySelector('button'),msg=document.querySelector('output'),link=document.querySelector('a');
+const btn=document.querySelector('button'),msg=document.querySelector('output'),link=document.querySelector('#save');
 btn.onclick=async()=>{
  btn.disabled=true;
  try{
  let files=[];
  for(let i=0;i<4;i++){
  msg.textContent='正在下载安装包 '+i+' / 4';
- const r=await fetch('./part0'+i);
+ const r=await fetch('./downloads/yejian-0.2.55-0'+i);
  if(!r.ok)throw Error();
  files.push(await r.arrayBuffer());
  }
  msg.textContent='正在核对安装包…';
  const apk=new Blob(files,{type:'application/vnd.android.package-archive'});
  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await apk.arrayBuffer())),v=>v.toString(16).padStart(2,'0')).join('');
- if(hash!=='81d853b34dad78c91073623477d79fc6f295cf500888641cc94078311bb20ae6')throw Error();
+ if(hash!=='9a6229bc60a33ede838928daccdd4bee5bb711196d0fb9fa273dc8fda51544ce')throw Error();
  link.href=URL.createObjectURL(apk);link.hidden=false;btn.hidden=true;
  msg.textContent='校验通过。如果没有弹出下载提示，请点「再次保存安装包」。';link.click();
  }catch(e){btn.disabled=false;msg.textContent='未能取得完整安装包，请在手机浏览器中重新下载。'}

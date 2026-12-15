@@ -1,0 +1,27 @@
+{
+  "package": "cn.zhusun.yejian.release",
+  "versionCode": 58,
+  "version": "0.2.55",
+  "sha256": "9a6229bc60a33ede838928daccdd4bee5bb711196d0fb9fa273dc8fda51544ce",
+  "size": 27335579,
+  "parts": [
+    "downloads/yejian-0.2.55-00",
+    "downloads/yejian-0.2.55-01",
+    "downloads/yejian-0.2.55-02",
+    "downloads/yejian-0.2.55-03"
+  ],
+  "announcements": [
+    {
+      "version": "0.2.55",
+      "date": "2026-12-15",
+      "title": "更新公告搬进「个人」啦",
+      "body": "打开「个人」就能查看历次公告，点「检查更新」可下载新版。更新前请先备份文库。\n喜欢这次更新，请给竹笋点个赞！\n制作 · Mr.Q"
+    },
+    {
+      "version": "0.2.54",
+      "date": "2026-12-15",
+      "title": "回到刚才读到的地方",
+      "body": "退出文章时，文库会保留原来的位置、筛选和排序。「＋」移到了底栏中间，最后一篇的「···」也能点到了。\n给发现这两个问题的阿玛拉点个赞！"
+    }
+  ]
+}

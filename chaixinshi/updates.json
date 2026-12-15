@@ -1,0 +1,18 @@
+{
+  "package": "cn.zhusun.letter",
+  "versionCode": 1,
+  "version": "0.7.2",
+  "sha256": "40b86e163c5f46f446c1f88e7d963b473920c08f4a2a60353858258c8f2d7a63",
+  "size": 115217,
+  "parts": [
+    "downloads/letter-0.7.2.apk"
+  ],
+  "announcements": [
+    {
+      "version": "0.7.2",
+      "date": "2026-12-15",
+      "title": "记忆拆信室安卓版来了",
+      "body": "选取手机里的存档，整理后自己选择保存位置。存档在本机处理。点「检查更新」就能查看新版本。\n喜欢这次更新，请给竹笋点个赞！\n制作 · Mr.Q"
+    }
+  ]
+}
