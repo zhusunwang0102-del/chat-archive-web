@@ -1,0 +1,106 @@
+.reader-surface {
+  background-color: var(--reader-base, var(--bg));
+}
+
+.reader-surface[data-mask] {
+  --reader-base: rgb(var(--hero-rgb));
+  --reader-mask: rgba(var(--hero-rgb), .86);
+  background-image: linear-gradient(var(--reader-mask), var(--reader-mask)), var(--reader-image);
+  color: var(--ink);
+}
+
+.reader-surface[data-mask="light"] {
+  --reader-base: #fffcf4;
+  --reader-mask: rgba(255, 252, 244, .86);
+  --ink: #342f2a;
+  --muted: #5c5449;
+  --accent: #584432;
+  --card: #fffdf8;
+  --soft: #efe6d8;
+  --line: #ded2c2;
+}
+
+.reader-surface[data-mask="dark"] {
+  --reader-base: #1a1e25;
+  --reader-mask: rgba(26, 30, 37, .86);
+  --ink: #f2f0eb;
+  --muted: #c7c3bc;
+  --accent: #cbd9ea;
+  --card: #282d36;
+  --soft: #343c49;
+  --line: #535e6d;
+}
+
+.reader-color-preview {
+  display: grid;
+  align-content: center;
+  min-height: 92px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background-position: center;
+  background-size: cover;
+}
+
+.reader-color-preview small { color: var(--muted); }
+.reader-color-preview p {
+  margin: 2px 0 0;
+  color: var(--readcolor, var(--ink));
+  font: 19px/1.5 WenKai, serif;
+}
+
+.reader-color-options, .reader-mask-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.reader-color-swatch {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  min-height: 40px;
+  padding: 4px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+}
+
+.reader-color-swatch::before {
+  content: '';
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--swatch-color);
+}
+
+.reader-mask-field[hidden] { display: none; }
+.reader-mask-options button { flex: 1 1 auto; }
+.reader-mask-options .btn, .reader-color-options .btn { min-height: 40px; }
+.reader-color-options [aria-pressed="true"], .reader-mask-options [aria-pressed="true"],
+.reader-custom-color.active {
+  border-color: var(--accent);
+  background: var(--soft);
+}
+
+.reader-custom-color {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 40px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.reader-custom-color input[type="color"] {
+  width: 30px;
+  height: 29px;
+  min-width: 0;
+  padding: 2px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}

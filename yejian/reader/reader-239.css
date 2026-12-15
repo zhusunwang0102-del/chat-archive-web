@@ -1,0 +1,11 @@
+/* Solid, theme-aware outlines preserve the picture and the text edges. */
+.hero.has-home-cover h1,.hero.has-home-cover .home-preface,.hero.has-home-cover .stats,.hero.has-home-cover .finished-summary{ text-shadow:none!important;-webkit-text-stroke:1.8px rgb(var(--hero-text-halo));paint-order:stroke fill }
+#toast{background:var(--ink);color:var(--card);box-shadow:0 3px 14px #0002}
+.reader-save-status{position:absolute!important;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.reader-header .reader-immersive{flex:none;white-space:nowrap;font-size:10px;padding:7px 5px;min-height:32px;border-radius:7px;color:var(--accent);background:var(--soft)}
+.recognition-status{font-size:11px!important;line-height:1.45;margin:8px 0 0;min-height:16px;color:var(--muted)}
+.chapter-batch-tools{position:sticky;top:0;z-index:2;background:var(--card);padding:6px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.chapter-batch-tools label{display:flex;align-items:center;gap:5px;font-size:12px}.chapter-batch-tools select{padding:5px 7px;font-size:12px}.chapter-batch-count{font-size:11px;color:var(--muted);margin-left:auto}.chapter-batch-tools .btn{padding:6px 10px;font-size:12px}
+.chapter-row-choice{display:flex;align-items:center;flex:1;min-width:0;font-size:13px;line-height:1.5;gap:7px;padding:8px 4px}.chapter-row-choice span{overflow-wrap:anywhere}.chapter-row-choice input{flex:none}
+.chapter-more{margin:8px 0;min-height:34px}.chapter-apply{min-width:108px}
+.prose [data-chapter],.prose h1,.prose h2,.prose h3,.prose h4,.prose h5,.prose h6{scroll-margin-top:calc(var(--reader-top,56px) + 12px)}

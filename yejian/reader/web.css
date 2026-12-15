@@ -1,0 +1,11 @@
+[data-act=floating],[data-act=floatingControls],[data-act=biometric],[data-act=scan],[data-modal=scan],label:has(#brightness){display:none!important}
+.covered body{visibility:hidden}
+html{overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+.lockscreen{box-sizing:border-box;min-height:100vh;min-height:100dvh;padding:calc(24px + env(safe-area-inset-top)) clamp(16px,6vw,30px) calc(24px + env(safe-area-inset-bottom));grid-template-columns:minmax(0,1fr)}
+.lockcard p.sub{line-height:1.8;margin:20px auto 18px;text-wrap:pretty}
+.web-links{display:flex;align-items:center;justify-content:center;gap:12px}
+.web-links a{font-size:13px;text-decoration:none;color:var(--ink);padding:12px}
+.web-links a+a:before{content:"";border-left:1px solid var(--muted);position:relative;left:-18px;opacity:.5}
+input,textarea,select,[contenteditable=true]{font-size:max(16px,1em)}
+body{margin:auto}
+@media(min-width:840px){#app{max-width:860px;margin:auto}.lockscreen{background:none}}

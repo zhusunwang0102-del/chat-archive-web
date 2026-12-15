@@ -1,0 +1,13 @@
+.brand-copy{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#op-unlock{width:min(365px,calc(100vw - 40px));margin:auto;border:1px solid #cad8da;border-radius:18px;padding:20px;background:#fcfdfb;color:#243f48;box-sizing:border-box;max-height:85dvh;overflow:auto;font:15px/1.6 system-ui,sans-serif;text-align:left}
+#op-unlock:not([open]){display:none}
+#op-unlock::backdrop{background:#152a3e70}
+#op-unlock h2{font-size:19px;margin:0;color:inherit}
+#op-unlock p,#op-unlock label{display:block;margin:10px 0;color:inherit;font-size:14px}
+#op-unlock input[type=password]{display:block;width:100%;min-width:0;box-sizing:border-box;border:1px solid #aebdc5;border-radius:9px;font-size:16px;padding:11px;background:white;color:#203442}
+#op-unlock input[type=checkbox]{width:18px;height:18px;vertical-align:middle}
+#op-unlock footer{display:flex;justify-content:end;gap:10px;position:static;margin:12px 0 0;padding:0;background:none}
+#op-unlock button{background:#e8eff1;color:#18445b;font-size:15px;border:0;border-radius:10px;min-height:43px;padding:8px 15px}
+#op-unlock button[type=submit]{background:#295d6b;color:white}
+#op-unlock [role=status]{font-size:14px;color:#865529}
+html:not(.personal-tools) [data-personal],html.personal-tools [data-basic]{display:none!important}

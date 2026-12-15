@@ -1,0 +1,23 @@
+window.YJStudyEnvironment=(function(){"use strict";const tones={ruby:["#51362f","#2d1d1a","#583b31","#a4774d","#382720","#4d3527","#a27b51"],emerald:["#3c594d","#213731","#344e43","#8a9e88","#263a32","#3d4b40","#829583"],sapphire:["#3a4e69","#223043","#2e3e55","#9a8563","#283242","#3b4350","#828e9c"],honey:["#e6cf9e","#bd9e68","#d1b47e","#a7804c","#b09163","#c5a779","#826241"],modern:["#f0e5d1","#d5c5ad","#e1d4bd","#af9276","#c3af94","#d9c5a8","#9d8167"],candy:["#f6dfeb","#dcbbd1","#eac8db","#ae819c","#bd9cac","#e2bfcd","#a17895"],pop:["#cbd9ed","#95accd","#acbfdf","#687fa8","#8f9caf","#b7c2d6","#6a7da3"],silver:["#e1e8ed","#aabcc9","#ccd9e1","#879eaf","#a0b2be","#bfccd3","#788f9e"]},overrides={paper:tones.modern,rose:["#f3dce2","#d4adbc","#eac5ce","#aa7e8d","#bea0a2","#d7b5b8","#967882"],blue:["#e0eaf3","#aec4d7","#c5d8e7","#7898b2","#8ea7bd","#b8ccdc","#6d89a5"]},wallID="ys2-wall-surface",floorID="ys2-floor-surface",patternID="ys2-wall-pattern",extent=5200,wallEnd=975,wallTop=-extent,bottom=extent;function markup(room,override){const[light,dark,inset,edge,floorDark,floorLight,joint]=overrides[override]||tones[room.id]||tones.ruby,classic=room.family==="classic",mold=classic?`<pattern id="${patternID}" x="-92" y="105" width="390" height="790" patternUnits="userSpaceOnUse">
+       <path d="M0 0V790 M10 0V790 M380 0V790" stroke="${edge}" stroke-opacity=".20" stroke-width="2"/>
+       <rect x="31" y="22" width="328" height="746" rx="16" fill="${inset}" fill-opacity=".34" stroke="${dark}" stroke-width="13"/>
+       <rect x="30" y="21" width="330" height="748" rx="16" fill="none" stroke="${edge}" stroke-opacity=".56" stroke-width="3"/>
+       <rect x="47" y="38" width="296" height="714" rx="9" fill="none" stroke="${edge}" stroke-opacity=".32" stroke-width="2"/>
+       <path d="M195 48l8 11-8 11-8-11z M195 720l8 11-8 11-8-11z" fill="${edge}" opacity=".62"/>
+      </pattern>`:`<pattern id="${patternID}" x="12" y="0" width="288" height="182" patternUnits="userSpaceOnUse">
+       <path d="M0 1H288 M0 91H288 M1 0V91 M145 91V182" fill="none" stroke="${edge}" stroke-width="2.3" opacity=".46"/>
+       <path d="M0 4H288 M0 94H288 M4 3V89 M148 94V180" fill="none" stroke="#fff" stroke-width="2" opacity=".24"/>
+       <path d="M1 91H143V180H1z M147 1H287V90H147z" fill="${inset}" opacity=".26"/>
+       <path d="M18 21H110 M157 110H250" stroke="#fff" stroke-width="6" opacity=".11" stroke-linecap="round"/>
+      </pattern>`,perspective=Array.from({length:39},(_,i)=>{const t=i-19;return`M${500+t*95} ${wallEnd}L${500+t*690} ${bottom}`}).join(""),seams=[1e3,1033,1078,1137,1214,1315,1448,1623,1852,2150,2540,3055,3730,4630].map(y=>`M-${extent} ${y}H${extent}`).join(""),boardColors=classic?[`<rect x="-${extent}" y="938" width="${extent*2}" height="38" fill="${dark}"/>`,`<rect x="-${extent}" y="944" width="${extent*2}" height="4" fill="${edge}" opacity=".78"/>`,`<rect x="-${extent}" y="955" width="${extent*2}" height="10" fill="${inset}"/>`]:[`<rect x="-${extent}" y="948" width="${extent*2}" height="28" fill="${inset}"/>`,`<rect x="-${extent}" y="948" width="${extent*2}" height="3" fill="${edge}" opacity=".60"/>`,`<rect x="-${extent}" y="952" width="${extent*2}" height="3" fill="#fff" opacity=".38"/>`];return`<defs>
+    <linearGradient id="${wallID}" gradientUnits="userSpaceOnUse" x1="0" y1="-480" x2="0" y2="${wallEnd}"><stop stop-color="${dark}"/><stop offset=".58" stop-color="${light}"/><stop offset="1" stop-color="${inset}"/></linearGradient>
+    <linearGradient id="${floorID}" gradientUnits="userSpaceOnUse" x1="0" y1="${wallEnd}" x2="0" y2="1400"><stop stop-color="${floorDark}"/><stop offset=".32" stop-color="${floorLight}"/><stop offset="1" stop-color="${floorDark}"/></linearGradient>
+    <radialGradient id="ys2-room-light" gradientUnits="userSpaceOnUse" cx="500" cy="580" r="870"><stop stop-color="${classic?"#ffdda4":"#fff9ef"}" stop-opacity=".19"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    ${mold}
+   </defs>
+   <rect x="-${extent}" y="${wallTop}" width="${extent*2}" height="${extent+wallEnd}" fill="url(#${wallID})"/>
+   <rect x="-${extent}" y="${wallTop}" width="${extent*2}" height="${extent+wallEnd}" fill="url(#${patternID})"/>
+   <rect x="-${extent}" y="${wallTop}" width="${extent*2}" height="${extent+wallEnd}" fill="url(#ys2-room-light)"/>
+   <rect x="-${extent}" y="${wallEnd}" width="${extent*2}" height="${bottom-wallEnd}" fill="url(#${floorID})"/>
+   <path d="${perspective}${seams}" fill="none" stroke="${joint}" stroke-width="${classic?2:2.4}" opacity="${classic?.34:.45}"/>
+   ${boardColors.join("")}`}return{markup}})();
