@@ -1,4 +1,4 @@
-const CACHE = 'chat-archive-1.1.20-a2b29048fc1a3406';
+const CACHE = 'chat-archive-1.1.28-19acbaf84dfd76b3';
 const PREFIX = 'chat-archive-';
 const ASSETS = ['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',event => {
@@ -11,7 +11,7 @@ self.addEventListener('activate',event => {
 self.addEventListener('fetch',event => {
   const url = new URL(event.request.url);
   if(event.request.method!=='GET'||url.origin!==self.location.origin)return;
-  if(url.pathname.endsWith('/updates.json')||url.pathname.endsWith('.apk'))return;
+  if(url.pathname.startsWith('/yejian/')||url.pathname.endsWith('/updates.json')||url.pathname.endsWith('.apk'))return;
   event.respondWith(caches.open(CACHE).then(async cache => {
     const cached = await cache.match(event.request,{ignoreSearch:true});
     if(cached)return cached;

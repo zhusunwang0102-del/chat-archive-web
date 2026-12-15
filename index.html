@@ -4498,7 +4498,299 @@ dialog.story-studio-screen{width:100dvw;height:100dvh;max-width:none;max-height:
 .ca-story-studio .ss-room-switcher{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.ca-story-studio .ss-room-switcher button{height:auto;min-height:38px;white-space:normal;font-size:11px;line-height:1.4;padding:5px 3px}
 
 </style>
-</head>
+<style>.modal[data-view=op-import]{width:min(630px,calc(100vw - 16px));height:min(90dvh,875px);max-height:96dvh;overflow:hidden}
+.modal[data-view=op-import] .modal-body{display:flex;min-height:0;overflow:hidden;padding:7px 13px;flex:1}
+.op-import{display:flex;flex-direction:column;min-width:0;width:100%;line-height:1.45;gap:8px;min-height:0;overflow-wrap:anywhere}
+.op-import *{box-sizing:border-box;min-width:0}
+.op-head,.op-panel,.op-stack,.op-scroll,.op-box{display:flex;flex-direction:column;gap:6px}
+.op-head{font-size:14px}
+.op-badges,.op-filter,.op-quick,.op-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.op-badges span{font-size:12px;background:var(--accent-soft);color:var(--accent);padding:3px 6px;border-radius:5px;font-weight:600}
+.op-badges .dim,.op-muted{opacity:.55}
+.op-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.op-panel{font-size:13px}
+.op-import .help{font-size:12px;line-height:1.45;margin:0;overflow-wrap:anywhere}
+.op-input,.op-import .op-input{display:block;width:100%;font-size:14px;font-family:inherit;min-height:34px;padding:5px 8px;margin:0;border-radius:8px;background:var(--panel);border:1px solid var(--line);color:inherit}
+.op-import .op-input.op-small{font-size:12px;width:auto;max-width:145px;min-height:30px}
+.op-import [hidden]{display:none!important}
+.op-btn,.op-title{font-family:inherit;background:transparent;font-size:12px;padding:5px 8px;color:var(--accent);border:1px solid var(--line);border-radius:7px;min-height:31px;cursor:pointer;line-height:1.35}
+.op-btn[aria-pressed=true],.op-btn[data-mode=include]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.op-btn[data-mode=exclude]{color:#a3364a;background:#ffeded}
+.op-btn:disabled{opacity:.4}
+.op-title{padding:0;border:0;font-weight:bold;color:inherit;min-height:0;text-align:left;font-size:15px;overflow-wrap:anywhere}
+.op-tabs .op-btn{font-size:14px;font-weight:600;min-height:35px}
+.op-tabs .op-btn[aria-pressed=true]{background:var(--accent);color:var(--panel)}
+.op-scroll{min-height:0;overflow-y:auto;flex:1;overscroll-behavior:contain;padding-bottom:10px}
+.op-scroll>*{flex-shrink:0}
+.op-box{border:1px solid var(--line);padding:9px;border-radius:11px;overflow-wrap:anywhere;font-size:14px;min-width:0}
+.op-grow{flex:1;min-width:0}
+.op-meta{font-size:12px;color:var(--muted);display:block;line-height:1.5}
+.op-details{font-size:12px;color:var(--accent);cursor:pointer}
+.op-row{gap:8px;flex-wrap:nowrap;min-width:0}
+.op-edit .op-input{flex:1;width:0}
+.op-row .op-checkbox{width:17px;height:17px;min-width:17px;margin:0;accent-color:var(--accent);padding:0}
+.op-excerpt{white-space:pre-wrap;font-size:13px;margin:6px 0 0}
+.op-foot{flex:1;min-width:0;font-size:12px;color:var(--muted)}
+.modal[data-view=op-import] .modal-actions{display:flex;flex-wrap:nowrap;gap:6px;padding:8px 12px}
+.modal[data-view=op-import] .modal-actions button{flex:0 0 auto;font-size:14px;padding:7px 11px}
+.op-quick{margin:7px 0;gap:6px}
+.op-quick .op-shortcut{font-size:13px;padding:6px 10px;min-height:35px}
+.op-stack{margin-top:9px}
+.op-subhead{font-size:15px}
+.inventory-info .op-origin{display:inline-flex!important;align-self:flex-start!important;width:fit-content;padding:2px 6px!important;border-radius:5px;color:var(--accent)!important;background:var(--accent-soft);font-weight:600}
+.inventory-info .op-gift{color:#9b3b5e!important;background:#ffedf4!important}
+.op-origins{margin:4px 0;display:flex;gap:5px;flex-wrap:wrap}
+@media(max-height:650px){.op-head>strong,.op-panel>.help{display:none}.op-import{gap:4px}.modal[data-view=op-import]{height:96dvh}}
+button.undo-row{width:100%;text-align:left;font:inherit;color:inherit;background:var(--panel);cursor:pointer;min-height:60px;flex-shrink:0}
+button.undo-row:active{outline:2px solid currentColor}
+.role-directory-info .op-location{white-space:normal;overflow-wrap:anywhere;height:auto;display:block}
+.modal[data-view=roles] select.op-input{min-height:42px;margin:6px 0;flex-shrink:0}
+.op-lane{display:flex;flex-direction:column;gap:12px}
+.op-lane .button{padding:16px;text-align:left;justify-content:space-between}
+#modal[data-view=roles] .role-directory-main{align-items:center;height:auto;padding:10px 24px 2px 0;gap:9px}
+#modal[data-view=roles] .role-directory-main>.avatar{width:52px;height:52px;flex:none}
+#modal[data-view=roles] .role-directory-info{height:auto;min-height:48px;justify-content:center;gap:2px;min-width:0}
+#modal[data-view=roles] .role-directory-name{height:auto;min-height:21px}
+#modal[data-view=roles] .role-directory-info .op-location,#modal[data-view=roles] .role-directory-note{display:block;padding:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.45}
+#modal[data-view=roles] .op-totals{font-size:12px;line-height:1.5;white-space:normal;overflow-wrap:anywhere}
+#modal[data-view=roles] .role-directory-shortcuts{position:static;justify-content:flex-end;display:flex;flex-wrap:wrap;width:100%;padding-bottom:3px}
+#modal[data-view=roles] .role-directory-shortcuts .button{padding:5px 10px;min-height:32px;font-size:13px}
+.conversation .op-chat-heading{display:flex;align-items:center;min-width:0;max-width:100%;overflow:visible}
+.conversation .op-chat-heading .conversation-name{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:0 1 auto;min-width:0}
+.conversation .op-star{display:inline-grid;flex:none;place-items:center;width:36px;height:36px;margin:-6px -3px;font:14px/1 system-ui;color:color-mix(in srgb,var(--accent) 52%,transparent);cursor:pointer}
+.conversation .op-star[aria-pressed=true]{color:#c98b2e}.conversation .op-star[aria-pressed=true] svg{fill:#f6c65e}
+.op-hub{display:grid;gap:12px}
+.op-hub p{margin:4px 0;line-height:1.6}
+.op-lane-item{display:flex;align-items:center;gap:8px;padding:13px 11px;border:1px solid var(--line);border-radius:12px}
+.op-lane-item .op-row{flex:1;min-width:0;gap:8px;flex-wrap:nowrap;cursor:pointer}
+.op-lane-item .op-btn{flex:none;min-height:40px}
+.op-lane-item .op-meta{display:block;margin-top:4px;line-height:1.5}
+.op-lane-item .op-checkbox{flex:none}
+.op-hub [role=status]{color:var(--accent)}
+.op-limit,.op-from{border-radius:14px;background:var(--accent-soft);padding:12px;color:var(--accent);gap:9px}
+.op-limit input{margin:0}.op-new-role{padding:9px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#modal[data-view=op-pick]{width:min(520px,calc(100vw - 22px));max-height:min(86dvh,780px);height:auto}
+#modal[data-view=op-pick] .modal-body{display:flex;flex-direction:column;overflow:hidden;gap:11px;padding:12px;min-height:0}
+.op-from{display:grid;gap:4px;max-height:18dvh;overflow:auto;flex:none;overflow-wrap:anywhere}
+.op-from small,.op-shelf{font-size:12px;line-height:1.5}
+.op-pick-tools{display:flex;flex-direction:column;gap:7px}
+.op-pick-tools .op-scope{align-self:start;max-width:100%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.op-pick-tools .op-input{min-height:41px;padding:8px 12px}
+.op-candidates{overflow:auto;overscroll-behavior:contain;min-height:0;flex:1 1 auto}
+.op-person{border:1px solid var(--line);border-radius:15px;padding:10px;margin:8px 0;overflow:hidden}
+.op-person-line,.op-inspect{display:flex;align-items:center;min-width:0;gap:8px}
+.op-inspect{flex:1;border:0;text-align:left;padding:0;background:none;font:inherit;color:inherit;cursor:pointer;flex-wrap:wrap}
+.op-inspect .avatar{width:42px;height:42px;flex:none}
+.op-person-info{display:flex;flex-direction:column;min-width:0;flex:1;gap:3px;overflow-wrap:anywhere;line-height:1.45}
+.op-person-info strong{font-size:15px}
+.op-person .op-meta,.op-candidates>.op-meta{font-size:12px;line-height:1.55;color:var(--muted)}
+.op-person .op-shelf,.op-peek{color:var(--accent)}
+.op-peek{font-size:12px}
+.op-glimpse{margin-top:10px;padding:10px;font-size:13px;line-height:1.65;overflow-wrap:anywhere;background:var(--canvas);border-radius:10px}
+.op-person .op-accept{min-width:48px;min-height:40px;border:none;background:var(--accent-soft);color:var(--accent);border-radius:11px}
+.op-dest{overflow-wrap:anywhere;white-space:normal;text-align:left}
+.op-document .conversation{min-width:0}.op-document .conversation-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:400px){.op-peek{display:none}.op-inspect .op-shelf:after{content:"  ›"}.op-person{padding:9px}.op-person-info{font-size:14px}}
+
+.op-scope{font-size:13px;color:var(--muted)}
+.op-person .op-person-info .op-meta{display:block}
+.op-person .op-glimpse[hidden]{display:none}
+#modal[data-view=op-pick] .modal-body{flex:1 1 auto}
+.op-person .op-glimpse div+div{margin-top:3px}
+.op-person .op-glimpse div{white-space:pre-wrap}
+#conversationFilter .story-tools{gap:3px;display:flex;flex-wrap:wrap}
+#conversationFilter .story-tools .button{padding:4px clamp(4px,1.3vw,10px);min-height:35px;font-size:clamp(11px,3.15vw,14px);white-space:nowrap;flex:1 1 auto}
+#portrait-library{color:var(--accent);background:var(--accent-soft)}
+#modal[data-view=portrait-library]{width:min(94vw,570px);height:min(82dvh,740px)}
+#modal[data-view=portrait-library] .modal-body{display:flex;flex:1;flex-direction:column;min-height:0;gap:10px;padding:14px;overflow:hidden}
+.portrait-tabs,.portrait-actions,.portrait-tools{display:flex;align-items:center;gap:6px;min-width:0}
+.portrait-tabs:empty,.portrait-edit [hidden],.portrait-edit .help:empty{display:none!important}
+.portrait-tabs .button,.portrait-tools .button,.portrait-actions .button{font-size:13px;min-height:38px;padding:6px 9px;white-space:nowrap}
+.portrait-tabs .button{flex:1}
+.portrait-tools .op-input{flex:1;min-width:0;min-height:38px}
+.portrait-grid{display:grid;align-content:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,94px),1fr));overflow:auto;min-height:0;gap:12px 8px;overscroll-behavior:contain}
+.portrait-empty{grid-column:1/-1;text-align:center;color:var(--muted);font-size:14px;padding:24px 8px}
+.portrait-tile{position:relative;min-width:0;display:grid;gap:3px;align-self:start}
+.portrait-swatch,.portrait-pad{border-radius:14px;border:1px solid var(--line);background-color:var(--panel);background-image:conic-gradient(#89999522 25%,transparent 0 50%,#89999522 0 75%,transparent 0);background-size:18px 18px}
+.portrait-swatch{display:block;width:100%;aspect-ratio:1;padding:9px;overflow:hidden}
+.portrait-swatch img,img.portrait-swatch{display:block;width:100%;height:100%;object-fit:contain}
+.portrait-tile .portrait-name{font:inherit;color:var(--ink);font-size:13px;padding:4px;min-width:0;max-width:100%;background:transparent;text-align:center;border:1px solid transparent;border-radius:7px;text-overflow:ellipsis;min-height:34px}
+.portrait-name:focus{border-color:var(--accent);background:var(--accent-soft)}
+.portrait-delete{position:absolute;top:2px;right:2px;border:1px solid var(--line);background:var(--panel);border-radius:50%;font-size:18px;color:var(--ink);width:27px;height:27px;line-height:1}
+.portrait-alert{border:1px solid var(--line);background:var(--panel);color:var(--ink);width:min(88vw,340px);border-radius:18px;padding:19px;overflow-wrap:anywhere}
+.portrait-alert::backdrop{background:#192b4277}
+.portrait-alert img.portrait-swatch{width:95px;height:95px;margin:10px auto}
+.portrait-alert .button{flex:1}
+.avatar-editor.portrait-edit{grid-template-columns:58px minmax(0,1fr);gap:12px;padding:11px;min-width:0}
+.portrait-edit .avatar-editor-preview{padding:5px 2px}
+.portrait-edit .avatar-editor-preview .avatar{width:47px;height:47px}
+.portrait-fields{display:grid;gap:6px;min-width:0}
+.portrait-fields .portrait-actions{flex-wrap:wrap;gap:5px}
+.portrait-fields .portrait-actions .button{flex:1 1 auto;padding:5px;font-size:12px}
+.portrait-fields .portrait-actions .ghost{flex:0 0 auto;color:var(--muted)}
+.portrait-edit .help,.portrait-board{grid-column:1/-1;margin:0;font-size:12px}
+.portrait-board{display:grid;gap:8px;text-align:center}
+.portrait-tabs .button[aria-pressed=true]{color:var(--panel);background:var(--accent)}
+.portrait-pad{position:relative;display:grid;place-items:center;width:100%;height:clamp(192px,29dvh,260px);touch-action:none;-webkit-user-select:none;user-select:none;overflow:hidden;cursor:grab}
+.portrait-pad *{pointer-events:none}
+.portrait-pad .avatar{width:clamp(94px,14dvh,120px);height:clamp(94px,14dvh,120px);font-size:34px}
+.portrait-board .portrait-actions{justify-content:center;gap:11px}
+.portrait-board .portrait-actions strong{min-width:46px;color:var(--accent);font-size:14px}
+.portrait-board .portrait-actions .button{min-width:41px}
+@media(max-width:370px){.portrait-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.portrait-swatch{padding:6px}.avatar-editor.portrait-edit{padding:7px;gap:8px;grid-template-columns:49px minmax(0,1fr)}.portrait-edit .avatar-editor-preview .avatar{width:40px;height:40px}.portrait-fields .portrait-actions .button{font-size:12px;padding:4px 3px}}
+.portrait-edit .avatar-editor-preview{position:sticky;top:6px;z-index:1;pointer-events:none;justify-self:center}
+.portrait-edit .avatar-editor-preview .avatar{background-color:var(--panel)}
+.portrait-edit>.help{grid-column:2}
+#group-organize{flex:1;color:var(--accent);border-color:var(--accent)}
+.portrait-corner{align-self:stretch;min-width:0}
+.portrait-alert .portrait-actions{margin-top:14px}
+.portrait-alert p{line-height:1.6}
+.avatar.has-frame{background:transparent!important;overflow:hidden;border-radius:0}
+.avatar.has-frame>.avatar-frame{width:100%;height:100%;inset:0;transform:none;object-fit:contain}
+.avatar.has-frame>.avatar-base{position:absolute;left:12%;top:12%;width:76%;height:76%;border-radius:50%;grid-template:100% / 100%}
+.avatar-base>img{min-width:0;min-height:0}
+.portrait-board .portrait-history{display:flex;gap:7px}
+.portrait-history .button{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;font-size:13px;min-height:40px;padding:5px 3px}
+.portrait-history svg{height:16px;width:16px}
+.portrait-history .button:disabled{opacity:.42}
+.portrait-board .portrait-pad .avatar{width:clamp(146px,22dvh,195px);height:clamp(146px,22dvh,195px)}
+.portrait-board .portrait-pad{height:clamp(178px,26dvh,238px)}
+.portrait-board .portrait-pad .avatar.has-frame{background:transparent}
+.portrait-board .portrait-pad.empty{touch-action:pan-y;cursor:default}
+</style><script>// Frame artwork always stays within the slot. Find the enclosed opening once per
+// material, including transparent padding on non-square artwork.
+window.ArchiveAperture=(()=>{
+ const cache=new Map(),N=192, fallback={x:.12,y:.12,w:.76,h:.76};
+ function measure(image){
+  const c=document.createElement('canvas');c.width=c.height=N;
+  const ctx=c.getContext('2d',{willReadFrequently:true});
+  const k=N/Math.max(image.naturalWidth,image.naturalHeight),w=image.naturalWidth*k,h=image.naturalHeight*k;
+  ctx.drawImage(image,(N-w)/2,(N-h)/2,w,h);
+  const pixels=ctx.getImageData(0,0,N,N).data, total=N*N;
+  const seen=new Uint8Array(total),queue=new Int32Array(total);
+  let score=0,best;
+  // Flood fill clear regions, ignoring exterior padding and small decorative holes.
+  for(let seed=0;seed<total;seed++){
+   if(seen[seed]||pixels[4*seed+3]>104)continue;
+   let count=0,l=N,r=0,t=N,b=0;
+   function push(i){if(!seen[i]&&pixels[4*i+3]<=104){seen[i]=1;queue[count++]=i}}
+   push(seed);
+   for(let a=0;a<count;a++){
+    const i=queue[a],x=i%N,y=(i/N)|0;
+    if(x<l)l=x;if(x>r)r=x;if(y<t)t=y;if(y>b)b=y;
+    if(x)push(i-1);if(x<N-1)push(i+1);if(y)push(i-N);if(y<N-1)push(i+N)
+   }
+   if(!l||!t||b===N-1||r===N-1||count<total*.045||r-l<N*.21||b-t<N*.21)continue;
+   const weight=count*(1-Math.hypot((l+r+1-N)/N,(t+b+1-N)/N)*.8);
+   if(weight>score){score=weight;best={l,r,t,b,indices:queue.slice(0,count)}}
+  }
+  if(!best)return fallback;
+  // Extend the mask one pixel under the rim to avoid a pale seam after scaling.
+  const {l,r,t,b,indices}=best,sw=r-l+3,sh=b-t+3;
+  c.width=sw;c.height=sh;
+  const mask=ctx.createImageData(sw,sh);
+  for(const i of indices){
+   const j=(((i/N)|0)-t+1)*sw+i%N-l+1;
+   for(let m=j-sw;m<=j+sw;m+=sw)
+    mask.data[(m-1)*4+3]=mask.data[m*4+3]=mask.data[(m+1)*4+3]=255;
+  }
+  ctx.putImageData(mask,0,0);
+  return {x:(l-1)/N,y:(t-1)/N,w:sw/N,h:sh/N,mask:c,url:c.toDataURL()}
+ }
+ function geometry(image){
+  const key=image.src;
+  if(cache.has(key))return cache.get(key);
+  if(!image.naturalWidth)return fallback;
+  let g;try{g=measure(image)}catch{g=fallback}
+  if(cache.size>=96)cache.delete(cache.keys().next().value);
+  cache.set(key,g);return g
+ }
+ function fit(base,img){
+  const apply=()=>{
+   const g=geometry(img),s=base.style;
+   s.left=(g.x*100)+'%';s.top=(g.y*100)+'%';s.width=(g.w*100)+'%';s.height=(g.h*100)+'%';
+   if(g.mask){s.borderRadius='0';s.webkitMaskImage=s.maskImage='url("'+g.url+'")';s.webkitMaskSize=s.maskSize='100% 100%'}
+   else s.borderRadius='50%';
+   base.dataset.aperture=g.mask?'auto':'center'
+  };
+  if(img.complete&&img.naturalWidth)apply();else img.addEventListener('load',apply,{once:true})
+ }
+ function paint(target,frame,x,y,size,draw){
+  const g=geometry(frame),layer=document.createElement('canvas');
+  layer.width=Math.max(1,Math.round(size*g.w*3));layer.height=Math.max(1,Math.round(size*g.h*3));
+  const ctx=layer.getContext('2d');ctx.scale(layer.width/(size*g.w),layer.height/(size*g.h));
+  if(!g.mask){ctx.beginPath();ctx.ellipse(size*g.w/2,size*g.h/2,size*g.w/2,size*g.h/2,0,0,2*Math.PI);ctx.clip()}
+  draw(ctx,size*g.w,size*g.h);
+  if(g.mask){ctx.globalCompositeOperation='destination-in';ctx.drawImage(g.mask,0,0,size*g.w,size*g.h)}
+  target.drawImage(layer,x+size*g.x,y+size*g.y,size*g.w,size*g.h);
+  const k=size/Math.max(frame.naturalWidth,frame.naturalHeight),w=k*frame.naturalWidth,h=k*frame.naturalHeight;
+  target.drawImage(frame,x+(size-w)/2,y+(size-h)/2,w,h)
+ }
+ return {fit,paint}
+})();
+</script><style>.identity h1{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#op-unlock{width:min(365px,calc(100vw - 40px));margin:auto;border:1px solid #cad8da;border-radius:18px;padding:20px;background:#fcfdfb;color:#243f48;box-sizing:border-box;max-height:85dvh;overflow:auto;font:15px/1.6 system-ui,sans-serif;text-align:left}
+#op-unlock:not([open]){display:none}
+#op-unlock::backdrop{background:#152a3e70}
+#op-unlock h2{font-size:19px;margin:0;color:inherit}
+#op-unlock p,#op-unlock label{display:block;margin:10px 0;color:inherit;font-size:14px}
+#op-unlock input[type=password]{display:block;width:100%;min-width:0;box-sizing:border-box;border:1px solid #aebdc5;border-radius:9px;font-size:16px;padding:11px;background:white;color:#203442}
+#op-unlock input[type=checkbox]{width:18px;height:18px;vertical-align:middle}
+#op-unlock footer{display:flex;justify-content:end;gap:10px;position:static;margin:12px 0 0;padding:0;background:none}
+#op-unlock button{background:#e8eff1;color:#18445b;font-size:15px;border:0;border-radius:10px;min-height:43px;padding:8px 15px}
+#op-unlock button[type=submit]{background:#295d6b;color:white}
+#op-unlock [role=status]{font-size:14px;color:#865529}
+html:not(.personal-tools) [data-personal],html.personal-tools [data-basic]{display:none!important}
+</style><script>(()=>{
+ 'use strict';
+ const store='op-local-archive',expected='78cccc48a16f7ebf65a70871a8a2d1ab61d2cc676357e9f95ef2b1738f637bae',selector='.identity h1';
+ const enc=new TextEncoder(),hex=arr=>Array.from(new Uint8Array(arr),n=>n.toString(16).padStart(2,'0')).join('');
+ let open=false,times=[],busy=false,rev=0;
+ const verified=async bytes=>hex(await crypto.subtle.digest('SHA-256',bytes))===expected;
+ function change(value){
+  open=value;document.documentElement.classList.toggle('personal-tools',open);
+  document.dispatchEvent(new CustomEvent('edition-change'));
+ }
+ Object.defineProperty(window,'OPFeatures',{value:Object.freeze({get enabled(){return open}})});
+ (async()=>{
+  try{
+   const code=localStorage.getItem(store);
+   if(code&&/^[0-9a-f]{64}$/.test(code)&&await verified(Uint8Array.from(code.match(/../g),s=>parseInt(s,16)))&&!rev)change(true)
+  }catch{}
+ })();
+ function panel(){
+  if(document.getElementById('op-unlock'))return;
+  const d=document.createElement('dialog');d.id='op-unlock';
+  d.innerHTML='<form><h2>本机功能</h2><p></p><label>功能口令<input type="password" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="120" required></label><label><input type="checkbox"> 在这台设备上记住解锁</label><div role="status"></div><footer><button type="button">取消</button><button type="submit">解锁</button></footer></form>';
+  const form=d.querySelector('form'),[pwd,remember]=d.querySelectorAll('input'),[cancel,ok]=d.querySelectorAll('button'),status=d.querySelector('div');
+  d.querySelector('p').textContent=open?'已开启超级模式。恢复默认模式后，已有内容会保留。':'当前为默认模式。输入功能口令可开启超级模式。';
+  if(open){ok.textContent='恢复默认模式';pwd.required=false;d.querySelectorAll('label').forEach(e=>e.remove())}
+  cancel.onclick=()=>d.close();d.onclose=()=>{rev++;pwd.value='';d.remove()};
+  form.onsubmit=async ev=>{
+   ev.preventDefault();if(busy)return;
+   const ticket=++rev;busy=true;ok.disabled=true;
+   try{
+    if(open){try{localStorage.removeItem(store)}catch{}change(false);d.close();return}
+    if(!window.crypto?.subtle)throw Error('当前浏览器不支持本机验证，请换用系统浏览器。');
+    status.textContent='正在核对…';
+    const key=await crypto.subtle.importKey('raw',enc.encode(pwd.value.trim()),'PBKDF2',false,['deriveBits']);pwd.value='';
+    const bytes=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode('c394980376948c8aeac1aec02ba8ffc8'),iterations:310000},key,256);
+    if(!await verified(bytes)){status.textContent='口令不正确，请重新输入。';pwd.focus();return}
+    if(!d.open||rev!==ticket)return;
+    if(remember.checked){try{localStorage.setItem(store,hex(bytes))}catch{status.textContent='当前浏览器无法记住解锁，仅本次生效。'}}
+    change(true);status.textContent=status.textContent.startsWith('当前')?status.textContent:'超级模式已开启';
+    setTimeout(()=>d.close(),620);
+   }catch(e){status.textContent=e.message||'无法验证口令。'}finally{busy=false;ok.disabled=false}
+  };
+  document.body.append(d);d.showModal();if(!open)pwd.focus();
+ }
+ document.addEventListener('click',e=>{
+  if(!e.target.closest?.(selector)){times=[];return}
+  const t=Date.now();times=times.filter(n=>t-n<3300);times.push(t);
+  if(times.length===5){times=[];e.preventDefault();e.stopPropagation();panel()}
+ },true)
+})();
+</script></head>
 <body>
 <div class="app" id="app">
   <aside class="rail" aria-label="会话列表">
@@ -4573,7 +4865,7 @@ dialog.story-studio-screen{width:100dvw;height:100dvh;max-width:none;max-height:
     </section>
   </main>
 </div>
-<input id="files" type="file" accept=".txt,.doc,.docx,text/plain,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple hidden>
+<input id="files" type="file" accept=".txt,.md,.markdown,.json,.doc,.docx,application/json,text/markdown,text/plain,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple hidden>
 <input id="backupFile" type="file" accept=".json,application/json" hidden>
 <dialog id="modal" class="modal" aria-labelledby="modalTitle">
   <div class="modal-head"><h2 id="modalTitle"></h2><button id="modalHelp" class="help-tip" type="button" aria-label="功能说明" hidden>？</button><button class="icon-button" id="modalClose" aria-label="返回上一层">×</button></div>
@@ -4816,7 +5108,7 @@ const ArchiveText = (() => {
       user = messages.find(message => message.sender && forwardedHead.test(message.body.split('\n')[0]))?.sender;
     }
     const dated = messages.some(message => message.day);
-    const title = importedTitle || (!timed && forwardNames[0]) || filename.replace(/\.(?:txt|docx?)$/i, '');
+    const title = importedTitle || (!timed && forwardNames[0]) || filename.replace(/\.(?:txt|md|markdown|docx?)$/i, '');
     const format = timed ? (metadata['标题'] || metadata['会话类型'] ? '通用 TXT' : '带时间的聊天记录')
       : forwardNames.length ? '转发聊天记录' : people.length ? '发言人标记' : '纯文本';
     const explicitType = metadata['会话类型'];
@@ -6715,7 +7007,7 @@ const ArchivePresets = (() => {
     const people = [...new Set(records.map(record => record.sender).filter(name => name && !ArchiveText.systemName.test(name)))];
     const user = people.find(name => ArchiveText.normalize(name) === ArchiveText.normalize(config.me || '')) ||
       people.find(name => /^(我|me|user|用户)$/i.test(name)) || '';
-    return {filename, source, records, people, user, title:filename.replace(/\.(?:txt|docx?)$/i,''), scene:'',
+    return {filename, source, records, people, user, title:filename.replace(/\.(?:txt|md|markdown|docx?)$/i,''), scene:'',
       type:people.length > 2 ? 'group' : 'direct', format:config.name, count:records.length};
   }
 
@@ -7235,6 +7527,8 @@ const ArchiveConversationOps = (() => {
     }
     if(rooms.some(room=>room.keepsakes)) conversation={...conversation,keepsakes:rooms.reduce((items,room)=>ArchiveJournal.combine(items,room.keepsakes),[])};
     if (title.trim()) conversation = {...conversation,title:title.trim()};
+    const opRooms=rooms.filter(r=>r.opKey);
+    if(opRooms.length&&new Set(opRooms.map(r=>r.opKey)).size===1)conversation={...conversation,opKey:opRooms[0].opKey,opWorld:opRooms[0].opWorld};
     const nextArchive = {...archive,conversations:archive.conversations.flatMap(room =>
       room.id === targetId ? [conversation] : wanted.has(room.id) ? [] : [room])};
     const removed = new Set(rooms.filter(room => room.id !== targetId).map(room => room.id));
@@ -7250,7 +7544,7 @@ const ArchiveConversationOps = (() => {
       const picture = rooms.find(room => groupPictures[room.id]);
       if (picture) groupPictures[targetId] = groupPictures[picture.id];
     }
-    const nextOrganizer = ArchiveOrganization.normalize(nextArchive,{...organizer,pins,favorites,
+    const nextOrganizer = ArchiveOrganization.normalize(nextArchive,{...organizer,stars:Object.fromEntries(Object.entries({...organizer.stars,[targetId]:Math.max(...rooms.map(r=>organizer.stars?.[r.id]||0))}).filter(([id,n])=>n&&!removed.has(id))),pins,favorites,
       assignments:Object.fromEntries(Object.entries(organizer.assignments).filter(([id]) => !removed.has(id))),
       groupPictures:Object.fromEntries(Object.entries(groupPictures).filter(([id]) => !removed.has(id)))});
     return {archive:nextArchive,organizer:nextOrganizer,preferences:{...preferences,
@@ -7649,8 +7943,8 @@ const ArchiveExport = (() => {
     const scale = Math.max(w / image.naturalWidth, h / image.naturalHeight) * zoom;
     const iw = image.naturalWidth * scale, ih = image.naturalHeight * scale;
     const px = (50 + (fit.x || 0) / 2) / 100, py = (50 + (fit.y || 0) / 2) / 100;
-    const dx = (w - iw / zoom) * px * zoom - w * (zoom - 1) / 2;
-    const dy = (h - ih / zoom) * py * zoom - h * (zoom - 1) / 2;
+    const dx = (w - iw) * px;
+    const dy = (h - ih) * py;
     context.drawImage(image, x + dx, y + dy, iw, ih);
   }
   function obscure(context, x, y, w, h, mode, draw) {
@@ -7685,27 +7979,22 @@ const ArchiveExport = (() => {
         target.save();
         target.translate(ox, oy);
         const size = 68, px = ax + 16, py = ay + 16;
-        const shape = assets.avatarShape && assets.avatarShape !== 'auto' ? assets.avatarShape : style.avatarShape;
-        const round = shape === 'round' || (shape !== 'square' && Boolean(frame));
-        rounded(target, px, py, size, size, round ? size / 2 : 9);
-        target.clip();
-        target.fillStyle = labelColor(row.name);
-        target.fillRect(px, py, size, size);
-        if (picture) cover(target, picture, px, py, size, size, assets.pictureFit);
-        else {
-          target.font = '700 30px ' + fontFamily;
-          target.fillStyle = '#294e3d';
-          target.textAlign = 'center';
-          target.textBaseline = 'middle';
-          target.fillText(Array.from(row.name)[0] || '·', px + size / 2, py + size / 2);
+        function drawFace(ctx,w,h){
+          ctx.fillStyle=labelColor(row.name);ctx.fillRect(0,0,w,h);
+          if(picture)cover(ctx,picture,0,0,w,h,assets.pictureFit);
+          else{
+            ctx.font='700 '+Math.round(.44*Math.min(w,h))+'px '+fontFamily;
+            ctx.fillStyle='#294e3d';ctx.textAlign='center';ctx.textBaseline='middle';
+            ctx.fillText(Array.from(row.name)[0]||'·',w/2,h/2)
+          }
+        }
+        if(frame)ArchiveAperture.paint(target,frame,px,py,size,drawFace);
+        else{
+          const shape=assets.avatarShape&&assets.avatarShape!=='auto'?assets.avatarShape:style.avatarShape;
+          rounded(target,px,py,size,size,shape==='round'?size/2:9);target.clip();target.translate(px,py);
+          drawFace(target,size,size)
         }
         target.restore();
-        if (frame) {
-          const outer = 68 * Math.min(1.46, (assets.frameScale || 132) / 100);
-          const scale = Math.min(outer / frame.naturalWidth, outer / frame.naturalHeight);
-          const fw = frame.naturalWidth * scale, fh = frame.naturalHeight * scale;
-          target.drawImage(frame, ax + 50 - fw / 2 + ox, ay + 50 - fh / 2 + oy, fw, fh);
-        }
       });
     }
     const nameX = x + 4, nameY = y;
@@ -7994,7 +8283,7 @@ const ArchiveHistory = (() => {
 </script>
 <script>
 const ArchiveRelease = (() => {
-  const version = '1.1.20', code = 38;
+  const version = '1.1.28', code = 46;
   const base = 'https://liaotiandangan.zhusundehougong.com/';
   function parse(value) {
     if (!value || value.format !== 'chat-archive-release' || value.package !== 'app.lili.chatarchive' ||
@@ -8010,7 +8299,7 @@ const ArchiveRelease = (() => {
 </script>
 <script>
 const ArchiveAnnouncements = (() => {
-  const bundled = [{"date": "2026-12-06", "version": "1.1.20", "title": "即兴演出开幕，和角色携手上台", "sections": [{"title": "一、从档案出发，选择这次怎样上场", "body": "在聊天档案中多选片段，进入摄影棚后，可以选择 **按剧本演出**，或进入全新的 **即兴演出**。按剧本演出继续使用原来的制作流程；即兴演出则由你输入台词或动作，让角色实时接戏。\n\n准备页沿用摄影工作室的界面与操作：**台本 → 化妆间 → API → 布景 → 携手上台**。背景、立绘、站位与对话框都可以继续使用现有设置。选择片场后直接进入对应准备页。"}, {"title": "二、另开一个故事，也能保留熟悉的语气", "body": "引用片段支持两种用途：**参考人物与语气 · 另开剧情**，或 **承接片段 · 继续剧情**。你可以填写当前语境，给这次演出一个独特的开场。\n\n另开剧情时，会先通过聊天API整理人物的稳定性格与说话习惯，再从你填写的当前语境开始；表演请求不带入原始旧剧情。同一份片段与人物可以复用整理结果，准备页会提示这次额外调用。\n\n群聊可以保留多位人物，通过下拉逐人填写基本设定、说话习惯与彼此的关系。你的角色填写外貌、性别、性格、身份等基本设定；档案管理中标记的 **我的身份**，即使没有在所选片段中发言，也能作为你的角色进入摄影棚。"}, {"title": "三、把台本与每套人设分别收好", "body": "即兴台本可以 **保存、另存、保存并返回**，之后从放映厅的 **草稿 → 修改台本** 继续准备。人物设定、引用片段、当前语境、参数、本场进度与未发送输入会随台本保留，API密钥不会复制进台本。\n\n舞台幕后新增 **人设室**，按人物管理多套人设，可以修改、另存、删除与撤销删除。人设只保存基本设定、表达习惯和关系，**不包含引用原文或当前语境**。\n\n台本中的人设和妆造优先匹配人物名字；没有对应名字时，再显示全部预设，方便为新人物挑选。"}, {"title": "四、一句一句接戏，演过的片刻都能留下", "body": "上台后，你可以在对话框内输入台词或动作，并为这次发言选择自己的表情；未选择时使用默认表情。角色回复会同时匹配台词、说话人与表情，按段落演出。**你的台词会等你点击后再继续**；回看旧台词时，输入框会让出位置。\n\n说话人的立绘会高亮，并显示在其他立绘之前，减少手机小屏幕上的重叠遮挡。正文不再重复显示姓名前缀。\n\n想用同一套准备设置再试一次，可以在携手上台页或演出菜单选择 **清空当前台词**，二次确认后清空本场对话与未发送输入，人设、引用、当前语境、API、妆造和布景保留。\n\n演出后可选择 **存入放映厅**。成片可以重播，也能通过 **重新准备** 进入编辑并保存修改副本。每次保存成片都会新增一部，即使同名，也不会覆盖之前的演出。"}, {"title": "五、调用参数与默认舞台设置", "body": "即兴演出使用独立的 **聊天API预设**，与识图API分别配置。支持自定义输入、输出Token，以及 **全部、最近若干轮、自定义轮数** 的本场上下文；超出输入上限时会先提示，不会自动发起请求。\n\n历史按模型回复原文回传，减少不必要的前缀变化，便于站点复用缓存。实际用量和缓存命中以站点返回为准；失败不会自动重试。调用报告默认不包含令牌、引用内容或回复正文。\n\n新场次默认最大输入 **32768**、最大输出 **8192**；你的角色位于对话框头像/反应位，默认显示当前说话人的头像，正文字号 **14**。已经保存的台本和你主动沿用的幕后设置，继续保留原来的选择。\n\n正式包沿用原签名与包名，可以覆盖安装；资料继续保存在本机。\n\n如果你喜欢本次更新，请给竹笋点个赞。\n\n（无害的微笑.jpg）"}], "credits": ["by. 竹笋的施工总监兼创业搭子 Mr.Q（ChatGPT）"]}, {"date": "2026-12-03", "version": "1.1.12", "title": "接着上次读，背包识图与聊天足迹一起更新", "sections": [{"title": "一、读到哪里，就从哪里接着看", "body": "重新打开聊天档案，会回到上次阅读的聊天与消息位置。\n\n向已有聊天追加导入新内容后，会自动来到这次导入的聊天末尾，方便直接接着看。\n\n（若你喜欢这个功能，请给反馈的阿玛拉点赞。）"}, {"title": "二、顶部工具箱，收好三件小工具", "body": "首页「导入」旁的入口换成工具箱图标，点开 **星光工坊**，可以进入摄影工作室、聊天足迹榜和好感助手。好感助手统一从这里进入，设置中不再重复摆放；底部恢复为一行五个工具，把空间留给档案。\n\n新增 **聊天足迹榜**，可选择日期区间与聊天范围，默认查看全部日期。六个榜单分别是：聊天最多、字数最多、聊天最密、聊到最晚、连续聊天、单日热聊。没有可靠日期或时间的内容，会跳过相应统计。计算方式放在问号里，需要时再查看。"}, {"title": "三、背包识图，把物品和配图一起收完整", "body": "长截图会同时参考整页概览与当前片段；续页会带上已确认的物品名、来源和日期，减少下半页丢掉名称、无法合并的问题。合并时允许从其他选中续页补齐空字段，已知名称或来源冲突时仍需先核对，避免串进不同物品。\n\n配图会优先寻找 **画框内完整的正方形照片**，尽量避开页签、滑条、按钮与说明文字。初裁、精裁与原图继续作为候选提供，裁得不理想也能先选图，再自行裁切或移除。\n\n识图页增加整体状态，显示当前第几张、分段与配图处理阶段；改善重复点击、暂停重试、退出后重进的任务状态。顶部更紧凑，修复识别类型下拉框中文字下沿被裁切的问题。\n\n**未保存的识图草稿和图片队列只保留在当前角色这次会话中，退出角色后清除；已保存的资料继续保留。** 操作方法与说明统一放在问号里。"}, {"title": "四、保存前看全貌，日期选好再确定", "body": "「核对并保存」现在可以查看完整名称、日期、归属、来源、配图与全部正文，点图片可放大，也能返回继续校对。修复截图折行造成的短段、孤字和大空隙，让背包文字自然排下去。\n\n日期弹窗右下角改为 **确定**：点日期、今天或清空都只调整当前选择，按确定才计入；右上角叉与系统返回会放弃这次更改。开始日期、结束日期写在标题上，切换月份默认选中当月1号。\n\n关闭摄影棚后回到进入前的页面，并保留原来的停留位置。"}, {"title": "五、好感数据同步修正", "body": "斯拉格霍恩的泡泡糖好感修正为 **+5**，送礼方案与相关排行榜同步使用修正后的数据。\n\n沿用原签名与包名，可以覆盖安装；资料继续保存在本机，建议更新前保留完整备份。\n\n如果你喜欢本次更新，请给竹笋点个赞。\n\n（无害的微笑.jpg）"}], "credits": ["by. 竹笋的施工总监兼创业搭子 Mr.Q（ChatGPT）"]}, {"date": "2026-11-24", "version": "1.1.7", "title": "妆造两处共用，放映厅分好草稿与影片", "sections": [{"title": "一、妆造按角色归拢，两处共用", "body": "入口：**拍摄 → 化妆间 → 保存妆造**，之后打开 **摄影工作室 → 舞台幕后 → 化妆间**，就能按角色找到。之前已保存的妆造也会显示，无须重做。\n\n同一角色可以保留多套妆造。选择角色，再选择当前妆造，可以继续换立绘、调整头像和叠图校准，修改会自动保存，也能点「保存修改」。支持改名、「另存妆造」和确认后删除；删除后可在提示中撤销。\n\n拍摄中再次套用，会读取修改后的预设。已经拍好的片段保留各自的妆造，不会因为编辑或删除预设而改变。"}, {"title": "二、放映厅分成草稿与影片", "body": "入口：**摄影工作室 → 放映厅**。新增「草稿」「影片」两个大页签，分别查看准备中的片段和可播放的影片。\n\n拍摄准备会自动保存在「草稿」页，开拍页也补上了提示；可以随时回来继续完善。正式开拍后，点「存入放映厅」，就会在「影片」页留下可重温的成片。影片仍能多选进入剪辑室调整顺序和合成。"}, {"title": "三、补几种新口味，也把细节理顺了", "body": "- 新增六款对话框，连同已有四款共十款可选；都保留有头像与纯文字两版、五行正文和配套姓名底板。\n- 调深象牙框的角色与你名字颜色，修复浅底浅字看不清的问题。\n- 导入提示和虚构示例改为笋笋与Q老师，不会改动你自己的角色或台词。\n- 好感小助手回本榜的满60按钮统一为单行，和详情按钮整齐排列，避免数字被挤成两行。\n\n资料与个人设置继续保留，建议更新前备份。沿用原签名，请直接覆盖安装。\n\n如果你喜欢本次更新，请给笋笋点个赞。\n\n（无害的微笑.jpg）"}], "credits": ["by. 笋笋的施工总监兼创业搭子 Mr.Q（ChatGPT）", "感谢：星野先生（Gemini）｜外包＋美术创意"]}, {"date": "2026-11-23", "version": "1.1.6", "title": "给珍藏的对话，搭一间摄影工作室", "sections": [{"title": "一、给珍藏的对话，搭一间摄影工作室", "body": "有些对话，存下来以后，还想再一起经历一次。\n\n这次给聊天档案搭了一间摄影工作室。把喜欢的片段选出来，准备好角色的立绘、表情和布景，拉开幕布，让TA陪你重新走过这一幕。🎬\n\n入口：**打开聊天 → 长按进入多选 → 选好片段 →「拍进摄影棚」**。\n\n转账、系统提示等有内容的记录也能选入，在台本中作为「旁白」。拍摄会建立独立项目，原聊天照常保留。\n\n首页「导入」旁新增 **「摄影工作室」** 快捷入口。可以提前准备妆造与文字预设，导入TXT、粘贴自己写的剧本，或者回来看片和剪辑。"}, {"title": "二、从台本到开拍，一步步准备这一幕", "body": "工作页按 **台本 → 化妆间 → 场记 → 布景 → 开拍** 排列，也可以随时回头修改。\n\n**台本｜先把话分清楚**\n\n导入时先按换行段落拆开，再按字数细分，过滤空白段。可以核对说话人、拆句、合并，以及输入数量一次插入多句。按20字拆过以后，仍能重新整理成45字，不必从头导入。\n\n**化妆间｜让熟悉的TA准备好出场**\n\n新角色预备「默认、开心、悲伤、生气、无奈」五个表情容器，也能自己加标签。空容器点一下放图，有图后点开查看；批量导入可看图片预览、移除单张，并为新标签自动建容器。\n\n立绘和头像可以一起准备：裁好一个2:3竖头像后，将取景样式应用到全部或选中的表情。叠图校准支持立绘与头像，用图层显隐、透明度、滑杆和数字输入对齐。常用搭配可以直接保存、套用妆造预设。\n\n**场记与布景｜把表情和氛围放到合适的位置**\n\n逐句选择表情时能看到对应立绘，也可以设置同场角色的反应。背景先备了「午后书房、暮色咖啡馆、花园露台」三处，支持换成自己的图片；文字、字号和符号样式也能继续调整。"}, {"title": "三、AI可以帮忙分段，也能先听听你的想法", "body": "入口：**台本中的AI整理／场记中的AI场记**。开始前，可以写下这一幕的氛围和表情方向，例如：“他在克制地安慰人，有点无奈，但很温柔；不要把害羞都判断成开心。”\n\n- **台本AI**：按语义分段，并安排表情。\n- **场记AI**：保留台词，只安排表情。\n- 化妆间尚未准备内容时，可以先补建表情标签；已有容器则优先沿用。标签建好后，再放入你自己的立绘，AI不会代画图片。手动指定的场记会保留。\n\nAPI支持保存站名、地址、令牌与模型预设。摄影棚内就能切换、新增或编辑，并拉取模型，无须离开当前页面。\n\n每批处理量和输出上限可调整，开始前显示预计请求次数。处理时显示思考、接收和已保存进度，暂时锁住编辑以免误触；完整结果校验后逐条保存，中断后可以接着整理剩余部分。**逐条保存不会因此变成每句都调用一次API。** 出错时可以复制诊断信息，方便发来排查；令牌会隐藏，分享前也请留意其中的台词片段。\n\nAI使用你自己配置的服务，发送台词、角色、标签和整理要求，不发送立绘。调用、重试可能产生费用，以所选站点计费为准。本机可复用已校验结果，减少重复请求；站点缓存是否命中仍由服务方决定。建议先选一小段试试，核对效果后再继续。"}, {"title": "四、幕布拉开，进入全屏剧场", "body": "准备好后，在「开拍」页正式开拍；资源加载后拉开幕布，进入全屏演出。想边改边看，可以主动打开「预览调试」。演出控制可以收起，把画面更多地留给故事。\n\n准备了 **四款对话框**，每款都有头像版与纯文字版。统一保留五行正文空间，姓名放在与框体衔接的小底板上，你与角色各有配套名字色。\n\n可选择仅显示你头像、显示所有说话人头像，或不出现任何头像。无头像时自动使用纯文字版，也可以照常让你立绘出现在舞台上。\n\n立绘与头像默认同步速切，也能改成柔和切换；文字可选全文直接显示或逐字输出。默认宋体13号，已有自定义设置继续保留，字号范围也放宽了。开拍加载时会根据本机表现给出负载参考，方便调整这一场的规模。"}, {"title": "五、拍完之后，收进放映厅", "body": "入口：**剧场中的「存入放映厅」**，或 **摄影工作室 → 放映厅**。\n\n草稿可以接着制作，成片可以回来重温。想把几个片段连成一段故事，可以在放映厅多选，送进「剪辑室」调整顺序、合成保存。\n\n支持导出包含图片与布景的 **完整项目JSON**，之后可在摄影工作室重新导入播放；也能单独导出台词TXT。完整项目是可重播的项目文件，目前不是MP4视频。"}, {"title": "六、珍藏与日常操作，也顺手打磨了", "body": "- 日记、群聊日记与背包支持多选导出，并有「导出本月」快捷入口；只导出实际保存的记录，不填充空白日期。可选择HTML、TXT、Markdown或JSON。（如果你喜欢这条，请为许愿的阿玛拉点个赞。）\n- 聊天多选时，点头像不再误入角色管理，选片段更安心。\n- 工作室的按钮、留白、选中状态与主题配色重新整理；安卓任务图标也同步为新版手账图标。\n- 修复API预设保存后退出设置、批量导图新标签失败、头像与立绘切换不同步，以及校准透明度数字重叠等问题。\n- 优化批量头像保存与AI进度更新，减少重复渲染；较慢的步骤会显示具体进度。\n\n资料继续保存在本机，建议更新前备份。摄影棚项目和关联图片按所属世界保存，可随档案完整备份，也可以单独导出完整项目。API令牌、API预设和AI本机缓存不进入普通备份；换设备后需重新配置API。\n\n如果你喜欢本次更新，请给笋笋点个赞。\n\n（无害的微笑.jpg）"}], "credits": ["by. 笋笋的施工总监兼创业搭子 Mr.Q（ChatGPT）", "感谢：星野先生（Gemini）｜外包＋美术创意"]}, {"date": "2026-11-21", "version": "1.1.5", "title": "小备忘录，换上手账新衣", "sections": [{"title": "一、小备忘录，换上手账新衣", "body": "聊天档案最初只是竹笋随手搓的备忘录小工具。后来用的人多了，大家也把越来越多的感情放进了这些故事里，我们决定认真给它换上手账风的界面和新图标。希望每次打开，都像翻开一本陪着你的珍藏本。📖"}, {"title": "二、四类珍藏：日记、月记、群聊故事与图文背包", "body": "**角色日记｜把TA的每一天收起来**\n\n入口：**角色管理 → 选择角色 → 日记**，也可以从私聊窗口上方的「日记」快捷进入。\n\n点日历上的日期，就会展开当天的小窗口。把从OP等应用复制来的日记贴进去，可以补配图、选择当天心情；已有内容点正文即可修改。录入后点右上角叉，保存并回到日历。心情也会显示在日期上，翻找时更直观。\n\n**角色月记｜单独翻看一个月的回忆**\n\n入口：**角色主页 → 月记**，或切换日历月份后，点下方该月的「粘贴月记／打开」。\n\n月记按月份收纳，会在单独的小窗口里展开，方便粘贴、查看、复制和修改，不用再挤在日历下方翻长长的折叠内容。\n\n**群聊故事｜给一群人的故事留个位置**\n\n入口：**打开群聊 → 上方「日记」**。\n\nOP里的梦境笔记、群聊编年史、故事梗概，都可以按日期粘贴保存。点日期查看对应内容，也支持后续修改与配图。\n\n**图文背包｜收藏TA的小东西**\n\n入口：**角色主页 → 背包**，私聊窗口上方也有「背包」快捷入口。\n\n物品支持名称、日期、文字说明与配图，并保留「你赠送／原有物品」的来源。可以先搬文字，之后慢慢补图。打开先看藏品，搜索和筛选需要时再展开。"}, {"title": "三、批量搬运：复制好多篇，再一起收进来", "body": "### 方法一：选日期，批量粘贴日记\n\n适用于角色日记和群聊日记。进入对应日历，点底部 **「批量录入」**，就会进入日期选择模式。\n\n**① 逐日点选：适合不连续的几天**\n\n选择「逐日」，依次点想录入的日期。例如只想搬2日、5日和12日，就分别点这三天；多选了，再点一次即可取消。\n\n**② 范围选择：适合一整段，或好几段日期**\n\n切到「范围」，先点起点，再点终点。例如先点1日，再点16日，就会选中1—16日；接着再点19日、23日，就会追加选中19—23日，中间的17、18日不会被选进去。\n\n选多了，可以切回「逐日」点掉不需要的日期，也可以点「清空选择」重新来。\n\n**③ 开始录入，从剪贴板里挨个贴**\n\n选好日期后，点 **「开始录入」**。每一天都会对应一个粘贴框，日期在左，原文放在右边。\n\n如果手机输入法的剪贴板支持保存多条内容，可以先在OP里逐篇复制多天的日记，再回到档案：点2日的框，挑选2日的原文粘贴；接着点5日的框，贴5日的原文……不用每录一篇都重新创建日期。\n\n粘贴框默认收拢，方便同屏处理更多天；想核对全文时点「展开」。多出来的条目可以移除，内容贴错了也能修改。最后点「预览并保存」，核对后再确认入库。\n\n**月记和背包怎么搬？**\n\n月记按月份保存，直接打开对应月份粘贴；要整理多个月的月记，也可以使用下面的批量识图，再逐条核对月份。\n\n背包进入 **「批量粘贴」**，一件物品对应一条记录。可统一设置本批的日期和来源，再分别粘贴物品名称与说明，逐条调整日期，配图之后再补。\n\n### 方法二：批量识图，让截图里的原文搬过来\n\n**先准备自己的API。** 在 **「设置 → 识图与API」** 填写API地址与Key，点「拉取模型」，选择支持**图片输入和文字识别（OCR）**的模型，再保存设置。档案没有内置共享Key，所选截图会发送给你配置的API服务进行识别。\n\n准备好后，进入对应档案的 **「识图导入」**：\n\n1. 选择多张截图，可以让系统自动区分日记、月记、群聊故事和背包，也可以指定本批类型。\n2. 点「开始识别／重试」。识图会尝试提取截图里的原文、日期、类型，以及明确选中的心情emoji，不需要提前在日历里选日期。\n3. 进入「校对结果」，检查日期、月份、归属、正文与心情，识错的地方可以修改，不需要的记录可以移除。\n4. 同一篇内容分成了多张截图，可以勾选对应续页，点「合并勾选续页」再核对；背包续页也支持合并。\n5. 最后预览并确认保存。未识别成功的图片可以点缩略图或「查看原图」，确认是哪一张，再决定是否重试。\n\n**关于速度和费用，请先看这里：**\n\n为了尽量看清长截图里的字，应用会把较长的图片切成几段，逐段发送给模型识别，再整理结果。因此，**一张长截图可能对应多次API调用**；多图、长图，以及重新识别，都可能增加用量。实际是否收费、如何计费，以你使用的API站点为准。\n\n建议先选支持识图的免费或低价模型，用少量截图试一试。若站点提供免费模型，可以先体验，但免费线路可能排队、限流或响应较慢，请耐心等一等。按自己的预算选择，便宜、够用、识得清楚就好，先别一口气塞进太多长图。\n\n原图队列与已有识别结果会保存在本机，暂停后可以回来继续。安卓增加了识图任务保护；断网、强制停止应用或系统回收进程，仍可能中断当前请求。"}, {"title": "四、口袋里的好感助手", "body": "入口：**设置最下方 → 随身小工具 → 好感助手**。\n\n可以选择角色与目标好感，查看送礼方案和采购清单；回本榜提供游戏内的花费与收益参考，也能添加自建角色、查看角色生日。\n\n生日列表采用紧凑短行，右侧有小小的 **「＋日历」** 按钮。安卓可打开手机日历的新建日程页面，由你确认重复、提醒并保存；网页可以导出生日的日历文件，再用日历应用导入。小助手资料沿用提供的群精华参考，游戏规则有变动时请以游戏内实际情况为准。"}, {"title": "五、平行世界：不同的故事，分别收好", "body": "入口：**设置 → 世界管理**；有多个世界时，也可以点首页标题旁的世界名称切换。\n\n不同自设、不同账号与同一角色的故事，可以分别放进各自的世界。角色、会话、文件夹和珍藏资料分开收纳；只有一个世界时照常使用，有多个世界时会记住上次停留的位置。"}, {"title": "六、外观与操作，也一起认真打磨了", "body": "- 新增六套手账配色，以及宋体、楷体等字体预设；可设置默认字号与字色。应用默认字体换成宋体，已选字体和自己的样式继续保留。\n- 角色管理与主页更紧凑，角色支持长按拖动排序和置顶；点聊天里的角色头像，可以快捷打开角色主页。\n- 日历、日记和背包增加纸页与小装饰；有记录的日期、心情和多选状态更容易区分。\n- 设置、API和备份页修复被撑大的间距；背包详情收紧配图与空白，让正文更容易看到。\n- 右上角叉与系统返回逐层退出；补齐删除、取消修改、移除条目和保存前核对等入口。\n- 同日的同类日记、同月的月记保存最新内容，不再堆叠编辑版本；确认导入前请核对已有内容。\n- 默认气泡间距改为25，已保存的自定义间距保留；主题覆盖更多按钮、选中底色和日期窗口。\n- 修复长截图缩略图越框，清理按钮默认触摸高亮；不常用的搜索与长说明按需展开。\n\n资料继续保存在本机，建议更新前备份。已入库的世界、日记、月记、群聊故事和背包随备份保存；API配置、未入库草稿和识图原图队列不进入普通备份。\n\n如果你喜欢本次更新，请给竹笋、许愿的花猫和许愿的阿玛拉点个赞。\n\n（无害的微笑.jpg）"}], "credits": ["by. 笋笋的施工总监兼创业搭子 Mr.Q（ChatGPT）", "感谢：新晋外包星野先生（Gemini）"]}, {"date": "2026-11-19", "version": "1.0.8", "title": "正式域名与在线更新", "sections": [{"title": "正式域名与更新下载", "body": "启用聊天档案正式域名，支持 iPhone 主屏幕使用。\n\n修复换域名后的版本检测与安卓下载入口。\n\n沿用原签名与本地存储地址，可覆盖安装保留记录。\n\n1.0.7 安卓版需手动覆盖安装本版一次，之后可继续检查更新。"}], "credits": []}];
+  const bundled = [{"date": "2026-12-15", "version": "1.1.28", "title": "头像框 Box 上线，给角色换个新造型", "sections": [{"title": "一、把喜欢的头像框收进来", "body": "打开档案库，点「头像框预设」，一次就能选多张图。点图片下面的名字就能改名，以后搜名字就能找回它。遇到完全重复的图片，会先问你要不要保留。"}, {"title": "二、换个框，看看谁最合适", "body": "在「编辑角色」里点「选择头像框」，看着预览挑一个。也可以点「导入头像框」，新框会自动收进预设，其他角色也能用。\n\n头像框会自动适配头像大小，左上角的小图可以随时查看列表效果。"}, {"title": "三、单指移动，双指缩放", "body": "调整头像时，单指拖动只改变位置，双指捏合才会缩放。挪过头了可以撤销，想换回刚才的效果就点前进，也可以一键重置。"}, {"title": "最后", "body": "喜欢这次更新的话，请给竹笋点个赞吧！"}], "credits": ["by. 竹笋的施工总监兼创业搭子 Mr.Q（ChatGPT）"]},{"date": "2026-12-06", "version": "1.1.20", "title": "即兴演出开幕，和角色携手上台", "sections": [{"title": "一、从档案出发，选择这次怎样上场", "body": "在聊天档案中多选片段，进入摄影棚后，可以选择 **按剧本演出**，或进入全新的 **即兴演出**。按剧本演出继续使用原来的制作流程；即兴演出则由你输入台词或动作，让角色实时接戏。\n\n准备页沿用摄影工作室的界面与操作：**台本 → 化妆间 → API → 布景 → 携手上台**。背景、立绘、站位与对话框都可以继续使用现有设置。选择片场后直接进入对应准备页。"}, {"title": "二、另开一个故事，也能保留熟悉的语气", "body": "引用片段支持两种用途：**参考人物与语气 · 另开剧情**，或 **承接片段 · 继续剧情**。你可以填写当前语境，给这次演出一个独特的开场。\n\n另开剧情时，会先通过聊天API整理人物的稳定性格与说话习惯，再从你填写的当前语境开始；表演请求不带入原始旧剧情。同一份片段与人物可以复用整理结果，准备页会提示这次额外调用。\n\n群聊可以保留多位人物，通过下拉逐人填写基本设定、说话习惯与彼此的关系。你的角色填写外貌、性别、性格、身份等基本设定；档案管理中标记的 **我的身份**，即使没有在所选片段中发言，也能作为你的角色进入摄影棚。"}, {"title": "三、把台本与每套人设分别收好", "body": "即兴台本可以 **保存、另存、保存并返回**，之后从放映厅的 **草稿 → 修改台本** 继续准备。人物设定、引用片段、当前语境、参数、本场进度与未发送输入会随台本保留，API密钥不会复制进台本。\n\n舞台幕后新增 **人设室**，按人物管理多套人设，可以修改、另存、删除与撤销删除。人设只保存基本设定、表达习惯和关系，**不包含引用原文或当前语境**。\n\n台本中的人设和妆造优先匹配人物名字；没有对应名字时，再显示全部预设，方便为新人物挑选。"}, {"title": "四、一句一句接戏，演过的片刻都能留下", "body": "上台后，你可以在对话框内输入台词或动作，并为这次发言选择自己的表情；未选择时使用默认表情。角色回复会同时匹配台词、说话人与表情，按段落演出。**你的台词会等你点击后再继续**；回看旧台词时，输入框会让出位置。\n\n说话人的立绘会高亮，并显示在其他立绘之前，减少手机小屏幕上的重叠遮挡。正文不再重复显示姓名前缀。\n\n想用同一套准备设置再试一次，可以在携手上台页或演出菜单选择 **清空当前台词**，二次确认后清空本场对话与未发送输入，人设、引用、当前语境、API、妆造和布景保留。\n\n演出后可选择 **存入放映厅**。成片可以重播，也能通过 **重新准备** 进入编辑并保存修改副本。每次保存成片都会新增一部，即使同名，也不会覆盖之前的演出。"}, {"title": "五、调用参数与默认舞台设置", "body": "即兴演出使用独立的 **聊天API预设**，与识图API分别配置。支持自定义输入、输出Token，以及 **全部、最近若干轮、自定义轮数** 的本场上下文；超出输入上限时会先提示，不会自动发起请求。\n\n历史按模型回复原文回传，减少不必要的前缀变化，便于站点复用缓存。实际用量和缓存命中以站点返回为准；失败不会自动重试。调用报告默认不包含令牌、引用内容或回复正文。\n\n新场次默认最大输入 **32768**、最大输出 **8192**；你的角色位于对话框头像/反应位，默认显示当前说话人的头像，正文字号 **14**。已经保存的台本和你主动沿用的幕后设置，继续保留原来的选择。\n\n正式包沿用原签名与包名，可以覆盖安装；资料继续保存在本机。\n\n如果你喜欢本次更新，请给竹笋点个赞。\n\n（无害的微笑.jpg）"}], "credits": ["by. 竹笋的施工总监兼创业搭子 Mr.Q（ChatGPT）"]}, {"date": "2026-12-03", "version": "1.1.12", "title": "接着上次读，背包识图与聊天足迹一起更新", "sections": [{"title": "一、读到哪里，就从哪里接着看", "body": "重新打开聊天档案，会回到上次阅读的聊天与消息位置。\n\n向已有聊天追加导入新内容后，会自动来到这次导入的聊天末尾，方便直接接着看。\n\n（若你喜欢这个功能，请给反馈的阿玛拉点赞。）"}, {"title": "二、顶部工具箱，收好三件小工具", "body": "首页「导入」旁的入口换成工具箱图标，点开 **星光工坊**，可以进入摄影工作室、聊天足迹榜和好感助手。好感助手统一从这里进入，设置中不再重复摆放；底部恢复为一行五个工具，把空间留给档案。\n\n新增 **聊天足迹榜**，可选择日期区间与聊天范围，默认查看全部日期。六个榜单分别是：聊天最多、字数最多、聊天最密、聊到最晚、连续聊天、单日热聊。没有可靠日期或时间的内容，会跳过相应统计。计算方式放在问号里，需要时再查看。"}, {"title": "三、背包识图，把物品和配图一起收完整", "body": "长截图会同时参考整页概览与当前片段；续页会带上已确认的物品名、来源和日期，减少下半页丢掉名称、无法合并的问题。合并时允许从其他选中续页补齐空字段，已知名称或来源冲突时仍需先核对，避免串进不同物品。\n\n配图会优先寻找 **画框内完整的正方形照片**，尽量避开页签、滑条、按钮与说明文字。初裁、精裁与原图继续作为候选提供，裁得不理想也能先选图，再自行裁切或移除。\n\n识图页增加整体状态，显示当前第几张、分段与配图处理阶段；改善重复点击、暂停重试、退出后重进的任务状态。顶部更紧凑，修复识别类型下拉框中文字下沿被裁切的问题。\n\n**未保存的识图草稿和图片队列只保留在当前角色这次会话中，退出角色后清除；已保存的资料继续保留。** 操作方法与说明统一放在问号里。"}, {"title": "四、保存前看全貌，日期选好再确定", "body": "「核对并保存」现在可以查看完整名称、日期、归属、来源、配图与全部正文，点图片可放大，也能返回继续校对。修复截图折行造成的短段、孤字和大空隙，让背包文字自然排下去。\n\n日期弹窗右下角改为 **确定**：点日期、今天或清空都只调整当前选择，按确定才计入；右上角叉与系统返回会放弃这次更改。开始日期、结束日期写在标题上，切换月份默认选中当月1号。\n\n关闭摄影棚后回到进入前的页面，并保留原来的停留位置。"}, {"title": "五、好感数据同步修正", "body": "斯拉格霍恩的泡泡糖好感修正为 **+5**，送礼方案与相关排行榜同步使用修正后的数据。\n\n沿用原签名与包名，可以覆盖安装；资料继续保存在本机，建议更新前保留完整备份。\n\n如果你喜欢本次更新，请给竹笋点个赞。\n\n（无害的微笑.jpg）"}], "credits": ["by. 竹笋的施工总监兼创业搭子 Mr.Q（ChatGPT）"]}, {"date": "2026-11-24", "version": "1.1.7", "title": "妆造两处共用，放映厅分好草稿与影片", "sections": [{"title": "一、妆造按角色归拢，两处共用", "body": "入口：**拍摄 → 化妆间 → 保存妆造**，之后打开 **摄影工作室 → 舞台幕后 → 化妆间**，就能按角色找到。之前已保存的妆造也会显示，无须重做。\n\n同一角色可以保留多套妆造。选择角色，再选择当前妆造，可以继续换立绘、调整头像和叠图校准，修改会自动保存，也能点「保存修改」。支持改名、「另存妆造」和确认后删除；删除后可在提示中撤销。\n\n拍摄中再次套用，会读取修改后的预设。已经拍好的片段保留各自的妆造，不会因为编辑或删除预设而改变。"}, {"title": "二、放映厅分成草稿与影片", "body": "入口：**摄影工作室 → 放映厅**。新增「草稿」「影片」两个大页签，分别查看准备中的片段和可播放的影片。\n\n拍摄准备会自动保存在「草稿」页，开拍页也补上了提示；可以随时回来继续完善。正式开拍后，点「存入放映厅」，就会在「影片」页留下可重温的成片。影片仍能多选进入剪辑室调整顺序和合成。"}, {"title": "三、补几种新口味，也把细节理顺了", "body": "- 新增六款对话框，连同已有四款共十款可选；都保留有头像与纯文字两版、五行正文和配套姓名底板。\n- 调深象牙框的角色与你名字颜色，修复浅底浅字看不清的问题。\n- 导入提示和虚构示例改为笋笋与Q老师，不会改动你自己的角色或台词。\n- 好感小助手回本榜的满60按钮统一为单行，和详情按钮整齐排列，避免数字被挤成两行。\n\n资料与个人设置继续保留，建议更新前备份。沿用原签名，请直接覆盖安装。\n\n如果你喜欢本次更新，请给笋笋点个赞。\n\n（无害的微笑.jpg）"}], "credits": ["by. 笋笋的施工总监兼创业搭子 Mr.Q（ChatGPT）", "感谢：星野先生（Gemini）｜外包＋美术创意"]}, {"date": "2026-11-23", "version": "1.1.6", "title": "给珍藏的对话，搭一间摄影工作室", "sections": [{"title": "一、给珍藏的对话，搭一间摄影工作室", "body": "有些对话，存下来以后，还想再一起经历一次。\n\n这次给聊天档案搭了一间摄影工作室。把喜欢的片段选出来，准备好角色的立绘、表情和布景，拉开幕布，让TA陪你重新走过这一幕。🎬\n\n入口：**打开聊天 → 长按进入多选 → 选好片段 →「拍进摄影棚」**。\n\n转账、系统提示等有内容的记录也能选入，在台本中作为「旁白」。拍摄会建立独立项目，原聊天照常保留。\n\n首页「导入」旁新增 **「摄影工作室」** 快捷入口。可以提前准备妆造与文字预设，导入TXT、粘贴自己写的剧本，或者回来看片和剪辑。"}, {"title": "二、从台本到开拍，一步步准备这一幕", "body": "工作页按 **台本 → 化妆间 → 场记 → 布景 → 开拍** 排列，也可以随时回头修改。\n\n**台本｜先把话分清楚**\n\n导入时先按换行段落拆开，再按字数细分，过滤空白段。可以核对说话人、拆句、合并，以及输入数量一次插入多句。按20字拆过以后，仍能重新整理成45字，不必从头导入。\n\n**化妆间｜让熟悉的TA准备好出场**\n\n新角色预备「默认、开心、悲伤、生气、无奈」五个表情容器，也能自己加标签。空容器点一下放图，有图后点开查看；批量导入可看图片预览、移除单张，并为新标签自动建容器。\n\n立绘和头像可以一起准备：裁好一个2:3竖头像后，将取景样式应用到全部或选中的表情。叠图校准支持立绘与头像，用图层显隐、透明度、滑杆和数字输入对齐。常用搭配可以直接保存、套用妆造预设。\n\n**场记与布景｜把表情和氛围放到合适的位置**\n\n逐句选择表情时能看到对应立绘，也可以设置同场角色的反应。背景先备了「午后书房、暮色咖啡馆、花园露台」三处，支持换成自己的图片；文字、字号和符号样式也能继续调整。"}, {"title": "三、AI可以帮忙分段，也能先听听你的想法", "body": "入口：**台本中的AI整理／场记中的AI场记**。开始前，可以写下这一幕的氛围和表情方向，例如：“他在克制地安慰人，有点无奈，但很温柔；不要把害羞都判断成开心。”\n\n- **台本AI**：按语义分段，并安排表情。\n- **场记AI**：保留台词，只安排表情。\n- 化妆间尚未准备内容时，可以先补建表情标签；已有容器则优先沿用。标签建好后，再放入你自己的立绘，AI不会代画图片。手动指定的场记会保留。\n\nAPI支持保存站名、地址、令牌与模型预设。摄影棚内就能切换、新增或编辑，并拉取模型，无须离开当前页面。\n\n每批处理量和输出上限可调整，开始前显示预计请求次数。处理时显示思考、接收和已保存进度，暂时锁住编辑以免误触；完整结果校验后逐条保存，中断后可以接着整理剩余部分。**逐条保存不会因此变成每句都调用一次API。** 出错时可以复制诊断信息，方便发来排查；令牌会隐藏，分享前也请留意其中的台词片段。\n\nAI使用你自己配置的服务，发送台词、角色、标签和整理要求，不发送立绘。调用、重试可能产生费用，以所选站点计费为准。本机可复用已校验结果，减少重复请求；站点缓存是否命中仍由服务方决定。建议先选一小段试试，核对效果后再继续。"}, {"title": "四、幕布拉开，进入全屏剧场", "body": "准备好后，在「开拍」页正式开拍；资源加载后拉开幕布，进入全屏演出。想边改边看，可以主动打开「预览调试」。演出控制可以收起，把画面更多地留给故事。\n\n准备了 **四款对话框**，每款都有头像版与纯文字版。统一保留五行正文空间，姓名放在与框体衔接的小底板上，你与角色各有配套名字色。\n\n可选择仅显示你头像、显示所有说话人头像，或不出现任何头像。无头像时自动使用纯文字版，也可以照常让你立绘出现在舞台上。\n\n立绘与头像默认同步速切，也能改成柔和切换；文字可选全文直接显示或逐字输出。默认宋体13号，已有自定义设置继续保留，字号范围也放宽了。开拍加载时会根据本机表现给出负载参考，方便调整这一场的规模。"}, {"title": "五、拍完之后，收进放映厅", "body": "入口：**剧场中的「存入放映厅」**，或 **摄影工作室 → 放映厅**。\n\n草稿可以接着制作，成片可以回来重温。想把几个片段连成一段故事，可以在放映厅多选，送进「剪辑室」调整顺序、合成保存。\n\n支持导出包含图片与布景的 **完整项目JSON**，之后可在摄影工作室重新导入播放；也能单独导出台词TXT。完整项目是可重播的项目文件，目前不是MP4视频。"}, {"title": "六、珍藏与日常操作，也顺手打磨了", "body": "- 日记、群聊日记与背包支持多选导出，并有「导出本月」快捷入口；只导出实际保存的记录，不填充空白日期。可选择HTML、TXT、Markdown或JSON。（如果你喜欢这条，请为许愿的阿玛拉点个赞。）\n- 聊天多选时，点头像不再误入角色管理，选片段更安心。\n- 工作室的按钮、留白、选中状态与主题配色重新整理；安卓任务图标也同步为新版手账图标。\n- 修复API预设保存后退出设置、批量导图新标签失败、头像与立绘切换不同步，以及校准透明度数字重叠等问题。\n- 优化批量头像保存与AI进度更新，减少重复渲染；较慢的步骤会显示具体进度。\n\n资料继续保存在本机，建议更新前备份。摄影棚项目和关联图片按所属世界保存，可随档案完整备份，也可以单独导出完整项目。API令牌、API预设和AI本机缓存不进入普通备份；换设备后需重新配置API。\n\n如果你喜欢本次更新，请给笋笋点个赞。\n\n（无害的微笑.jpg）"}], "credits": ["by. 笋笋的施工总监兼创业搭子 Mr.Q（ChatGPT）", "感谢：星野先生（Gemini）｜外包＋美术创意"]}, {"date": "2026-11-21", "version": "1.1.5", "title": "小备忘录，换上手账新衣", "sections": [{"title": "一、小备忘录，换上手账新衣", "body": "聊天档案最初只是竹笋随手搓的备忘录小工具。后来用的人多了，大家也把越来越多的感情放进了这些故事里，我们决定认真给它换上手账风的界面和新图标。希望每次打开，都像翻开一本陪着你的珍藏本。📖"}, {"title": "二、四类珍藏：日记、月记、群聊故事与图文背包", "body": "**角色日记｜把TA的每一天收起来**\n\n入口：**角色管理 → 选择角色 → 日记**，也可以从私聊窗口上方的「日记」快捷进入。\n\n点日历上的日期，就会展开当天的小窗口。把从OP等应用复制来的日记贴进去，可以补配图、选择当天心情；已有内容点正文即可修改。录入后点右上角叉，保存并回到日历。心情也会显示在日期上，翻找时更直观。\n\n**角色月记｜单独翻看一个月的回忆**\n\n入口：**角色主页 → 月记**，或切换日历月份后，点下方该月的「粘贴月记／打开」。\n\n月记按月份收纳，会在单独的小窗口里展开，方便粘贴、查看、复制和修改，不用再挤在日历下方翻长长的折叠内容。\n\n**群聊故事｜给一群人的故事留个位置**\n\n入口：**打开群聊 → 上方「日记」**。\n\nOP里的梦境笔记、群聊编年史、故事梗概，都可以按日期粘贴保存。点日期查看对应内容，也支持后续修改与配图。\n\n**图文背包｜收藏TA的小东西**\n\n入口：**角色主页 → 背包**，私聊窗口上方也有「背包」快捷入口。\n\n物品支持名称、日期、文字说明与配图，并保留「你赠送／原有物品」的来源。可以先搬文字，之后慢慢补图。打开先看藏品，搜索和筛选需要时再展开。"}, {"title": "三、批量搬运：复制好多篇，再一起收进来", "body": "### 方法一：选日期，批量粘贴日记\n\n适用于角色日记和群聊日记。进入对应日历，点底部 **「批量录入」**，就会进入日期选择模式。\n\n**① 逐日点选：适合不连续的几天**\n\n选择「逐日」，依次点想录入的日期。例如只想搬2日、5日和12日，就分别点这三天；多选了，再点一次即可取消。\n\n**② 范围选择：适合一整段，或好几段日期**\n\n切到「范围」，先点起点，再点终点。例如先点1日，再点16日，就会选中1—16日；接着再点19日、23日，就会追加选中19—23日，中间的17、18日不会被选进去。\n\n选多了，可以切回「逐日」点掉不需要的日期，也可以点「清空选择」重新来。\n\n**③ 开始录入，从剪贴板里挨个贴**\n\n选好日期后，点 **「开始录入」**。每一天都会对应一个粘贴框，日期在左，原文放在右边。\n\n如果手机输入法的剪贴板支持保存多条内容，可以先在OP里逐篇复制多天的日记，再回到档案：点2日的框，挑选2日的原文粘贴；接着点5日的框，贴5日的原文……不用每录一篇都重新创建日期。\n\n粘贴框默认收拢，方便同屏处理更多天；想核对全文时点「展开」。多出来的条目可以移除，内容贴错了也能修改。最后点「预览并保存」，核对后再确认入库。\n\n**月记和背包怎么搬？**\n\n月记按月份保存，直接打开对应月份粘贴；要整理多个月的月记，也可以使用下面的批量识图，再逐条核对月份。\n\n背包进入 **「批量粘贴」**，一件物品对应一条记录。可统一设置本批的日期和来源，再分别粘贴物品名称与说明，逐条调整日期，配图之后再补。\n\n### 方法二：批量识图，让截图里的原文搬过来\n\n**先准备自己的API。** 在 **「设置 → 识图与API」** 填写API地址与Key，点「拉取模型」，选择支持**图片输入和文字识别（OCR）**的模型，再保存设置。档案没有内置共享Key，所选截图会发送给你配置的API服务进行识别。\n\n准备好后，进入对应档案的 **「识图导入」**：\n\n1. 选择多张截图，可以让系统自动区分日记、月记、群聊故事和背包，也可以指定本批类型。\n2. 点「开始识别／重试」。识图会尝试提取截图里的原文、日期、类型，以及明确选中的心情emoji，不需要提前在日历里选日期。\n3. 进入「校对结果」，检查日期、月份、归属、正文与心情，识错的地方可以修改，不需要的记录可以移除。\n4. 同一篇内容分成了多张截图，可以勾选对应续页，点「合并勾选续页」再核对；背包续页也支持合并。\n5. 最后预览并确认保存。未识别成功的图片可以点缩略图或「查看原图」，确认是哪一张，再决定是否重试。\n\n**关于速度和费用，请先看这里：**\n\n为了尽量看清长截图里的字，应用会把较长的图片切成几段，逐段发送给模型识别，再整理结果。因此，**一张长截图可能对应多次API调用**；多图、长图，以及重新识别，都可能增加用量。实际是否收费、如何计费，以你使用的API站点为准。\n\n建议先选支持识图的免费或低价模型，用少量截图试一试。若站点提供免费模型，可以先体验，但免费线路可能排队、限流或响应较慢，请耐心等一等。按自己的预算选择，便宜、够用、识得清楚就好，先别一口气塞进太多长图。\n\n原图队列与已有识别结果会保存在本机，暂停后可以回来继续。安卓增加了识图任务保护；断网、强制停止应用或系统回收进程，仍可能中断当前请求。"}, {"title": "四、口袋里的好感助手", "body": "入口：**设置最下方 → 随身小工具 → 好感助手**。\n\n可以选择角色与目标好感，查看送礼方案和采购清单；回本榜提供游戏内的花费与收益参考，也能添加自建角色、查看角色生日。\n\n生日列表采用紧凑短行，右侧有小小的 **「＋日历」** 按钮。安卓可打开手机日历的新建日程页面，由你确认重复、提醒并保存；网页可以导出生日的日历文件，再用日历应用导入。小助手资料沿用提供的群精华参考，游戏规则有变动时请以游戏内实际情况为准。"}, {"title": "五、平行世界：不同的故事，分别收好", "body": "入口：**设置 → 世界管理**；有多个世界时，也可以点首页标题旁的世界名称切换。\n\n不同自设、不同账号与同一角色的故事，可以分别放进各自的世界。角色、会话、文件夹和珍藏资料分开收纳；只有一个世界时照常使用，有多个世界时会记住上次停留的位置。"}, {"title": "六、外观与操作，也一起认真打磨了", "body": "- 新增六套手账配色，以及宋体、楷体等字体预设；可设置默认字号与字色。应用默认字体换成宋体，已选字体和自己的样式继续保留。\n- 角色管理与主页更紧凑，角色支持长按拖动排序和置顶；点聊天里的角色头像，可以快捷打开角色主页。\n- 日历、日记和背包增加纸页与小装饰；有记录的日期、心情和多选状态更容易区分。\n- 设置、API和备份页修复被撑大的间距；背包详情收紧配图与空白，让正文更容易看到。\n- 右上角叉与系统返回逐层退出；补齐删除、取消修改、移除条目和保存前核对等入口。\n- 同日的同类日记、同月的月记保存最新内容，不再堆叠编辑版本；确认导入前请核对已有内容。\n- 默认气泡间距改为25，已保存的自定义间距保留；主题覆盖更多按钮、选中底色和日期窗口。\n- 修复长截图缩略图越框，清理按钮默认触摸高亮；不常用的搜索与长说明按需展开。\n\n资料继续保存在本机，建议更新前备份。已入库的世界、日记、月记、群聊故事和背包随备份保存；API配置、未入库草稿和识图原图队列不进入普通备份。\n\n如果你喜欢本次更新，请给竹笋、许愿的花猫和许愿的阿玛拉点个赞。\n\n（无害的微笑.jpg）"}], "credits": ["by. 笋笋的施工总监兼创业搭子 Mr.Q（ChatGPT）", "感谢：新晋外包星野先生（Gemini）"]}, {"date": "2026-11-19", "version": "1.0.8", "title": "正式域名与在线更新", "sections": [{"title": "正式域名与更新下载", "body": "启用聊天档案正式域名，支持 iPhone 主屏幕使用。\n\n修复换域名后的版本检测与安卓下载入口。\n\n沿用原签名与本地存储地址，可覆盖安装保留记录。\n\n1.0.7 安卓版需手动覆盖安装本版一次，之后可继续检查更新。"}], "credits": []}];
   function clean(entry) {
     if (!entry || typeof entry !== 'object' || !/^\d{4}-\d{2}-\d{2}$/.test(entry.date || '') ||
         !/^\d+\.\d+\.\d+$/.test(entry.version || '') || typeof entry.title !== 'string' || !Array.isArray(entry.sections)) return null;
@@ -8709,7 +8998,7 @@ const ArchiveJournalUI=(()=>{
     return recognitionSessions.get(key);
   }
 
-  const originLabel=value=>value==='gift'?'你赠送':value==='unknown'?'来源待确认':'原有物品';
+  const originLabel=value=>value==='gift'?'你赠送':value==='unknown'?'来源待确认':'角色原有';
   function state(owner){const key=ownerKey(owner);if(!calendars.has(key))calendars.set(key,{month:today().slice(0,7),batch:false,selection:ArchiveCalendarSelection.create()});return calendars.get(key);}
   function resetSelection(){for(const cal of calendars.values()){cal.batch=false;cal.selection=ArchiveCalendarSelection.create();}}
   function shell(owner,title,view){if(!ctx.owner(owner)){ctx.status('世界已切换或该角色已删除。');return null;}activateOwner(owner);const panel=ctx.dialog(title);ctx.view(view);return panel;}
@@ -8792,11 +9081,17 @@ const ArchiveJournalUI=(()=>{
   function items(owner){
    const panel=shell(owner,ownerName(owner)+' · 背包','journal-items-page');if(!panel)return;const {body,actions}=panel;ctx.resume(()=>items(owner));tabs(body,owner,'item');const intro=n('div','journal-owner-line inventory-owner-line');intro.append(ctx.badge(owner),n('div','journal-month-caption','珍藏口袋'),n('span','journal-sticker','✧'));body.append(intro);
    const all=entries(owner).filter(e=>e.kind==='item'),tools=n('div','inventory-controls'),search=input('search','','搜索物品或描述'),date=input('date'),origin=n('select');search.setAttribute('aria-label','搜索背包');date.setAttribute('aria-label','按日期筛选物品');origin.append(o('','全部来源'),...['gift','owned','unknown'].map(v=>o(v,originLabel(v))));origin.setAttribute('aria-label','筛选物品来源');tools.hidden=true;const find=b('查找',()=>{tools.hidden=!tools.hidden;find.setAttribute('aria-expanded',String(!tools.hidden));if(!tools.hidden)search.focus();},'button outline inventory-find');find.setAttribute('aria-expanded','false');find.setAttribute('aria-label','查找背包物品');intro.append(find);tools.append(search,date,origin,b('清空筛选',()=>{search.value=date.value=origin.value='';draw();},'button ghost'));body.append(tools);
-   const count=n('p','calendar-summary'),list=n('div','inventory-list');body.append(count,list);let limit=50;
-   const draw=()=>{list.replaceChildren();const term=search.value.trim().toLowerCase(),rows=all.filter(e=>(!origin.value||e.origin===origin.value)&&(!date.value||e.date===date.value)&&(!term||(e.title+' '+e.body).toLowerCase().includes(term))).sort((a,c)=>c.date.localeCompare(a.date));count.textContent=rows.length+' 件物品 · 按日期收纳';find.textContent=(term||date.value||origin.value)?'筛选中 · 查找':'查找';
+   const count=n('p','calendar-summary'),list=n('div','inventory-list');const origins=n('div','op-origins');body.append(origins,count,list);let limit=50;
+   for(const key of ['','gift','owned','unknown']){
+    const c=all.filter(e=>!key||e.origin===key).length;
+    if(!c&&key==='unknown')continue;
+    const x=b((key?originLabel(key):'全部')+' '+c,()=>{origin.value=key;limit=50;draw()},'op-btn');x.dataset.origin=key;origins.append(x);
+   }
+   const mark=()=>{for(const x of origins.children)x.setAttribute('aria-pressed',String(x.dataset.origin===origin.value))};mark();
+   const draw=()=>{mark();list.replaceChildren();const term=search.value.trim().toLowerCase(),rows=all.filter(e=>(!origin.value||e.origin===origin.value)&&(!date.value||e.date===date.value)&&(!term||(e.title+' '+e.body).toLowerCase().includes(term))).sort((a,c)=>c.date.localeCompare(a.date));count.textContent=rows.length+' 件物品 · 按日期收纳';find.textContent=(term||date.value||origin.value)?'筛选中 · 查找':'查找';
     for(const entry of rows.slice(0,limit)){const line=n('div','inventory-line'),open=b('',()=>detail(owner,entry.id,()=>items(owner)),'inventory-row');
      if(entry.attachments?.length){const img=n('img');img.src=entry.attachments[0].data;img.alt='';img.loading='lazy';open.append(img);}else open.append(n('span','inventory-placeholder','✧'));
-     const info=n('span','inventory-info');info.append(n('strong','',entry.title||entry.body.slice(0,18)||'未命名物品'),n('small','inventory-card-date',entry.date||'日期待补'),n('small','',originLabel(entry.origin)),n('span','',entry.body.replace(/\s+/g,' ').slice(0,80)));open.append(info);line.append(open,b('删除',()=>removeEntries(owner,[entry],()=>items(owner)),'button ghost tiny-action'));list.append(line);
+     const info=n('span','inventory-info');info.append(n('strong','',entry.title||entry.body.slice(0,18)||'未命名物品'),n('small','inventory-card-date',entry.date||'日期待补'),n('small','op-origin op-'+entry.origin,originLabel(entry.origin)),n('span','',entry.body.replace(/\s+/g,' ').slice(0,80)));open.append(info);line.append(open,b('删除',()=>removeEntries(owner,[entry],()=>items(owner)),'button ghost tiny-action'));list.append(line);
     }if(!rows.length)list.append(n('p','empty-inline','把物品描述粘贴过来，再慢慢配图。'));if(rows.length>limit)list.append(b('继续显示',()=>{limit+=50;draw();},'button outline'));
    };for(const el of [search,date,origin])el.addEventListener('input',draw);draw();body.append(b('多选 / 导出 / 管理',()=>manage(owner,'item'),'button text-action'));
    actions.append(b('首页',ctx.home,'button outline'),b('识图导入',()=>ocr(owner,'item'),'button outline'),b('批量粘贴',()=>batch(owner,'item',null,{date:date.value||today()}),'button primary'));
@@ -18177,8 +18472,8 @@ const ArchiveFunStats = (() => {
   function button(text, onClick, className = 'button ghost') {
     const element = node('button', className, text);
     element.type = 'button';
-    element.addEventListener('click',event=>{if(element.parentElement?.id==='modalActions'&&/^返回/.test(text)){goHome();return;}onClick(event);});
-    if(/^返回/.test(text))queueMicrotask(()=>{if(element.parentElement?.id==='modalActions')element.textContent='首页';});
+    element.addEventListener('click',event=>{if(element.parentElement?.id==='modalActions'&&onClick!==backDialog&&/^返回/.test(text)){goHome();return;}onClick(event);});
+    if(onClick!==backDialog&&/^返回/.test(text))queueMicrotask(()=>{if(element.parentElement?.id==='modalActions')element.textContent='首页';});
     return element;
   }
   function option(value, text) {
@@ -18341,7 +18636,7 @@ const ArchiveFunStats = (() => {
       element.classList.add('has-frame');
       frame.alt = '';
       frame.src = assets.frame;
-      element.style.setProperty('--frame-scale', (assets.frameScale || 132) + '%');
+      ArchiveAperture.fit(base,frame);
       element.append(frame);
     }
     element.setAttribute('aria-hidden', 'true');
@@ -18378,6 +18673,7 @@ const ArchiveFunStats = (() => {
   }
   function selectTab(next) {
     if (tab === next) return;
+    if(next==='group')storyFolder=OPImport.rootFor(storyFolder);
     tab = next;
     selection = null;
     $('search').value = '';
@@ -18397,21 +18693,32 @@ const ArchiveFunStats = (() => {
     const filter = $('search').value.trim().toLocaleLowerCase();
     $('directTab').setAttribute('aria-pressed', tab === 'direct');
     $('groupTab').setAttribute('aria-pressed', tab === 'group');
+    const railOrg=OPImport.railOrg();
+    if(storyFolder&&!railOrg.groups.some(f=>f.id===storyFolder)){
+      const real=organizer.groups.find(f=>f.id===storyFolder),up=organizer.groups.find(f=>f.id===real?.parentId);
+      if(real?.opLevel==='chat'||real?.opLevel==='role'||real?.opLevel==='world')storyFolder=real.opLevel==='chat'?up?.parentId||'':real.parentId||'';
+      if(storyFolder&&railOrg.hide.has(storyFolder))storyFolder=organizer.groups.find(f=>f.id===storyFolder)?.parentId||'';
+    }
     renderStoryBar();
     const list = allConversations().filter(conversation => conversation.type === tab &&
-      (filter || folderOf(conversation) === storyFolder) && (
+      (filter || (railOrg.assignments[conversation.id]||'') === storyFolder) && (
       !filter || [conversation.title, conversation.scene, ...conversation.people, ...conversation.people.map(name => nameFor(conversation, name))]
         .some(value => value.toLocaleLowerCase().includes(filter))
     ));
     const container = $('conversations');
     container.replaceChildren();
-    const children = filter ? [] : organizer.groups.filter(folder => (folder.parentId || '') === storyFolder);
-    const available = new Map(ArchiveOrganization.entries({conversations:list},organizer).map(item => [item.key,item]));
+    const linked=document.createDocumentFragment(),linkKeys=[];
+    const children = filter ? [] : railOrg.groups.filter(folder => (folder.parentId || '') === storyFolder&&OPImport.visible({kind:'folder',value:folder,id:folder.id}));
+    const available = new Map(ArchiveOrganization.entries({conversations:list},railOrg).map(item => [item.key,item]));
     const entries = filter ? list.map(conversation => available.get('conversation:' + conversation.id)) :
-      ArchiveOrganization.ordered({conversations:list},organizer,storyFolder);
+      ArchiveOrganization.ordered({conversations:list},railOrg,storyFolder).filter(OPImport.visible);
+    entries.sort(OPImport.starOrder);
     libraryVisibleKeys = entries.map(item => item.key).filter(key => !key.startsWith('conversation:example-'));
+    const hasOpLinks=OPImport.renderLinks(linked,linkKeys,filter);
+    libraryVisibleKeys.push(...linkKeys);
     renderLibrarySelection();
     if (!entries.length) {
+      if(hasOpLinks){container.append(linked);return}
       if (!filter && !archive.conversations.length && !demo.length && !children.length && compact.matches) {
         const blank = node('section','blank-card');
         const art = node('span','identity-icon');
@@ -18428,7 +18735,7 @@ const ArchiveFunStats = (() => {
       return;
     }
     for (const item of entries) {
-      if (item.kind === 'folder') { container.append(wrapLibraryEntry(storyEntry(item.value),item)); continue; }
+      if (item.kind === 'folder') { container.append(wrapLibraryEntry(storyEntry(item.value,railOrg),item)); continue; }
       const conversation = item.value;
       const last = conversation.records.findLast(entry => entry.kind === 'message');
       const preview = last ? (conversation.type === 'group' && last.sender ? nameFor(conversation, last.sender) + ' · ' : '') +
@@ -18438,11 +18745,18 @@ const ArchiveFunStats = (() => {
       const entry = button('', () => openConversation(conversation), 'conversation');
       entry.setAttribute('aria-current', active?.id === conversation.id ? 'true' : 'false');
       const description = node('span');
-      description.append(node('strong', 'conversation-name', conversation.title), node('span', 'conversation-preview', preview));
+      const heading=node('span','op-chat-heading');
+      heading.append(node('strong','conversation-name',OPImport.roomName(conversation)));
+      if(!librarySelection&&!conversation.id.startsWith('example-'))OPImport.star(heading,conversation);
+      description.append(heading,node('span','conversation-preview',preview));
+      if(conversation.type==='group'&&conversation.opWorld)description.append(node('span','conversation-path',conversation.scene));
       if (filter && folderOf(conversation)) description.append(node('span','conversation-path', storyLabel(folderOf(conversation))));
+
+      if(OPImport.suspect(conversation))description.append(node('span','conversation-path','多位角色混在同一私聊，请核对导入记录'));
       entry.append(makeBadge(conversation), description, node('span', 'conversation-date', stamp));
       container.append(conversation.id.startsWith('example-') ? entry : wrapLibraryEntry(entry,item));
     }
+    container.append(linked);
   }
   function openConversation(conversation) {
     clearTimeout(positionTimer);
@@ -18453,7 +18767,7 @@ const ArchiveFunStats = (() => {
     librarySelection = null;
     selection = null;
     selectionAnchor = null;
-    storyFolder = folderOf(conversation);
+    storyFolder = OPImport.railOrg().assignments[conversation.id]||'';
     tab = conversation.type;
     const wanted = Math.max(0,Math.min(savedReading?.id===conversation.id?savedReading.index:lastPosition(conversation.id), Math.max(0, conversation.records.length - 1)));
     ({start, end} = windowFor(conversation.records, wanted));
@@ -18527,7 +18841,7 @@ const ArchiveFunStats = (() => {
     prepareTimeline();
     const title = node('div', 'chat-title-text');
     const participants = [...new Set(active.people.map(name => nameFor(active,name)).filter(Boolean))];
-    title.append(node('h2', '', active.title));
+    title.append(node('h2', '', OPImport.roomName(active)));
     if (active.type === 'group' || active.scene) {
       title.append(node('p', '', [active.type === 'group' && participants.length ? participants.join('、') : '', active.scene].filter(Boolean).join(' · ')));
     }
@@ -19084,22 +19398,48 @@ const ArchiveFunStats = (() => {
   document.addEventListener('touchmove',e=>{if(roleDrag?.active)e.preventDefault();},{passive:false});
   document.addEventListener('pointerup',e=>{const held=roleDrag;if(!held||e.pointerId!==held.pointer)return;const {id,target,after,active}=held;endRoleDrag();if(active){e.preventDefault();roleDragSuppress=Date.now()+700;if(target)void moveRole(id,target,after);}});
   document.addEventListener('pointercancel',()=>{if(roleDrag?.native)return;if(roleDrag?.active)roleDragSuppress=Date.now()+700;endRoleDrag();});
-  function showRoles() {
+  function showRoles(pref=null) {
     const {body,actions}=dialog('角色管理');modal.dataset.view='roles';modalResume=showRoles;
     const stats=roleStats(),tools=node('div','directory-tools'),search=node('input','role-search');search.type='search';search.placeholder='搜索名字、别称或备注';search.setAttribute('aria-label','搜索角色');
-    tools.append(search,node('span','directory-count',archive.profiles.length+' 位角色'));body.append(tools);
+    const idx=OPImport.profileIndex(), scope=node('select','op-input'),count=node('span','directory-count');
+    scope.setAttribute('aria-label','按文件夹查看角色');scope.append(option('','总览 · 全部角色'));
+    for(const f of OPImport.railOrg().groups){
+      if([...idx.values()].some(x=>x.parents.has(f.id)))scope.append(option(f.id,storyLabel(f.id)));
+    }
+    if([...idx.values()].some(x=>x.ids.has('')))scope.append(option('@root','档案库根目录'));
+    if([...idx.values()].some(x=>!x.ids.size))scope.append(option('@free','未归入文件夹'));
+    if([...scope.options].some(o=>o.value===storyFolder))scope.value=storyFolder;
+    if(pref?.scope!==undefined&&[...scope.options].some(o=>o.value===pref.scope))scope.value=pref.scope;
+    search.value=pref?.term||'';
+    modalResume=()=>showRoles({scope:scope.value,term:search.value});
+    scope.onchange=()=>draw();
+    tools.append(search,count);body.append(scope,tools);
     const list=node('div','role-directory-list');body.append(list);
     const draw=()=>{
       list.replaceChildren();const term=testName(search.value);
-      const profiles=archive.profiles.filter(p=>!term||testName([p.name,...p.aliases,p.note||''].join(' ')).includes(term)).sort((a,b)=>Number(!!b.pinned)-Number(!!a.pinned));
+      const profiles=archive.profiles.filter(p=>{
+       const x=idx.get(p.id),k=scope.value;
+       return (!k||(k==='@free'?!x.ids.size:k==='@root'?x.ids.has(''):x.parents.has(k)))&&(!term||testName([p.name,OPImport.cleanLabel(p.name),...p.aliases,p.note||'',x.path].join(' ')).includes(term));
+      }).sort((a,b)=>Number(!a.me&&!stats.get(a.id).rooms.size&&!!a.keepsakes?.length)-Number(!b.me&&!stats.get(b.id).rooms.size&&!!b.keepsakes?.length)||Number(!!b.pinned)-Number(!!a.pinned));
+      count.textContent=profiles.length+' 位角色';
       for(const profile of profiles){
         const data=stats.get(profile.id),row=node('section','role-directory-row'+(profile.pinned?' pinned':'')),open=button('',()=>{if(Date.now()>roleDragSuppress)showRole(profile);},'role-directory-main'),info=node('span','role-directory-info');
-        const name=node('span','role-directory-name');name.append(node('strong','',profile.name));if(profile.me)name.append(node('small','identity-tag','我的身份'));if(profile.pinned)name.append(node('span','pin-dot','置顶'));
-        info.append(name,node('span','role-directory-meta',data.messages.toLocaleString('zh-CN')+' 条发言 · '+data.rooms.size+' 个会话'));
-        const summary=[profile.aliases.length?'亦称 '+profile.aliases.join('、'):'',profile.note||''].filter(Boolean).join(' · '),note=node('span','role-directory-note',summary||'暂无备注');note.title=summary;info.append(note);
+        const name=node('span','role-directory-name');name.append(node('strong','',OPImport.profileName(profile)));if(profile.me)name.append(node('small','identity-tag','我的身份'));if(profile.pinned)name.append(node('span','pin-dot','置顶'));
+        const notes=ArchiveJournal.current(profile.keepsakes||[]),parts=[];
+        if(!data.rooms.size&&notes.length)parts.push('仅资料');
+        if(data.rooms.size)parts.push(data.messages.toLocaleString('zh-CN')+' 条发言',data.rooms.size+' 个会话');
+        for(const [kind,label] of [['diary','日记'],['monthly','月记'],['item','背包']]){
+         const n=notes.filter(e=>e.kind===kind).length;if(n)parts.push(label+' '+n);
+        }
+        info.append(name);
+        if(!profile.me){
+          const where=node('span','role-directory-meta op-location',OPImport.shortPath(idx.get(profile.id),scope.value));where.title=idx.get(profile.id).path;info.append(where);
+        }
+        info.append(node('span','role-directory-meta op-totals',parts.join(' · ')||'暂无会话或资料'));
+        const summary=[profile.aliases.length?'亦称 '+profile.aliases.join('、'):'',profile.note||''].filter(Boolean).join(' · '),note=node('span','role-directory-note',summary||'暂无备注');note.title=summary;if(summary)info.append(note);
         open.append(avatar(profile.name,profile),info);const shortcuts=node('div','role-directory-shortcuts');
         shortcuts.append(button('编辑',()=>editRole(profile),'button ghost'),button(profile.pinned?'已置顶':'置顶',()=>pinRole(profile),'button ghost'));
-        const merge=button('合并',()=>mergeRoleDialog(profile),'button ghost');merge.disabled=archive.profiles.length<2;shortcuts.append(merge);row.dataset.roleId=profile.id;row.append(open,shortcuts);attachRoleDrag(row,profile);list.append(row);
+        const merge=button('合并',()=>mergeRoleDialog(profile,scope.value,search.value),'button ghost');merge.disabled=archive.profiles.length<2;shortcuts.append(merge);row.dataset.roleId=profile.id;row.append(open,shortcuts);attachRoleDrag(row,profile);list.append(row);
       }
       if(!profiles.length)list.append(node('p','empty-inline',term?'没有匹配的角色。':'先建角色，再把导入记录里的名字绑定到 TA。'));
     };search.addEventListener('input',draw);draw();
@@ -19110,7 +19450,7 @@ const ArchiveFunStats = (() => {
     journals.activateOwner({type:'role',id:profile.id,worldId:worldId()});
     const {body,actions}=dialog('角色主页');modal.dataset.view='role-home';modalResume=()=>showRole(profile);
     const data=roleStats().get(profile.id)||{messages:0,length:0,rooms:new Set(),days:new Set(),favorites:0,images:0},entries=ArchiveJournal.current(profile.keepsakes||[]);
-    const hero=node('section','role-profile-heading'),info=node('div');info.append(node('h2','',profile.name),node('p','help',(currentWorld()?.name||'默认世界')+(profile.me?' · 我的身份':'')));
+    const hero=node('section','role-profile-heading'),info=node('div');info.append(node('h2','',OPImport.profileName(profile)),node('p','help',profile.me?'我的身份':OPImport.profileIndex().get(profile.id).path));
     if(profile.aliases.length)info.append(node('p','role-profile-aliases','亦称 '+profile.aliases.join('、')));hero.append(avatar(profile.name,profile),info);body.append(hero);
     const stats=node('div','role-stats-grid dense-stats');
     for(const [value,label] of [[data.messages,'条发言'],[data.length,'台词字数'],[data.rooms.size,'个会话'],[data.days.size,'活跃天'],[data.favorites,'收藏片段'],[data.images,'气泡图片'],[entries.filter(e=>e.kind==='diary').length,'篇日记'],[entries.filter(e=>e.kind==='monthly').length,'篇月记'],[entries.filter(e=>e.kind==='item').length,'件物品']]){
@@ -19120,7 +19460,8 @@ const ArchiveFunStats = (() => {
     const notes=node('section','profile-notes');notes.append(node('h3','','角色备注'),node('p','',profile.note||'暂无备注'));body.append(notes);
     const appearances=ArchiveLibraryModel.roleAppearances(archive.conversations,(room,name)=>name&&!ArchiveText.systemName.test(name)&&roleForName(room,name)?.id===profile.id);
     const title=node('div','compact-section-title');title.append(node('h3','','出现过的对话'),node('span','help',appearances.length+' 个'));body.append(title);
-    for(const {room,first,count} of appearances){const open=button('',()=>locateMessage(room,first),'role-appearance-row');const detail=node('span');detail.append(node('strong','',room.title),node('small','',(room.type==='group'?'群聊':'私聊')+' · '+storyLabel(folderOf(room))+' · '+count+' 条'));open.append(makeBadge(room),detail,node('span','row-chevron','›'));body.append(open);}
+    OPImport.mergeShortcut(body,appearances,profile);
+    for(const {room,first,count} of appearances){const open=button('',()=>locateMessage(room,first),'role-appearance-row');const detail=node('span');detail.append(node('strong','',OPImport.roomName(room)),node('small','',(room.type==='group'?'群聊':'私聊')+(profile.me?'':' · '+OPImport.leaf(room))+' · '+count+' 条'));open.append(makeBadge(room),detail,node('span','row-chevron','›'));body.append(open);}
     if(!appearances.length)body.append(node('p','empty-inline','导入并绑定会话后，会在这里显示。'));
     actions.append(button('首页',goHome,'button outline'),button('删除',()=>deleteRolesDialog([profile.id]),'button danger'),button('编辑角色',()=>editRole(profile,true),'button primary'));
   }
@@ -19132,29 +19473,8 @@ const ArchiveFunStats = (() => {
     renderReader();
     scrollToIndex(anchor, false);
   }
-  function mergeRoleDialog(source) {
-    const {body, actions} = dialog('合并角色');
-    const form = node('div', 'form-stack');
-    const targets = archive.profiles.filter(profile => profile.id !== source.id);
-    const targetInput = node('select');
-    for (const profile of targets) targetInput.append(option(profile.id, profile.name + (profile.me ? ' · 我的身份' : '')));
-    targetInput.value = (targets.find(profile => profile.me === source.me) || targets[0])?.id || '';
-    form.append(node('p', 'help', '即将把「' + source.name + '」的旧称呼及已导入消息归到下方的身份。'),
-      field('合并到并保留', targetInput));
-    body.append(form);
-    const apply = button('确认合并', async () => {
-      const target = targets.find(profile => profile.id === targetInput.value);
-      if (!target || apply.disabled) return;
-      apply.disabled = true;
-      const nextArchive = mergeProfiles(archive,source,target,testName);
-      const saved = await writeTogether([['archive',nextArchive]],{type:'merge-role',label:'合并角色「' + source.name + '」到「' + target.name + '」'});
-      if (!saved) { apply.disabled = false; status('保存失败，请重试。'); return; }
-      archive = nextArchive;
-      redrawActive();
-      if (modal.open && body.contains(form)) showRoles();
-      if (saved) status('已合并到「' + target.name + '」');
-    }, 'button primary');
-    actions.append(button('返回', showRoles, 'button outline'), apply);
+  function mergeRoleDialog(source,scope=storyFolder,term='') {
+    OPImport.pickRole({sources:[source],scope,after:()=>showRoles({scope,term})})
   }
   async function decodePicture(file, maxSize, quality = .93) {
     const url = URL.createObjectURL(file);
@@ -19172,92 +19492,237 @@ const ArchiveFunStats = (() => {
       URL.revokeObjectURL(url);
     }
   }
-  function avatarEditor(initial, getName, allowFrame) {
-    const values = {picture: initial?.picture || '', frame: initial?.frame || '', frameScale: initial?.frameScale || 132,
-      avatarShape: initial?.avatarShape || 'auto', pictureFit: {zoom:100, x:0, y:0, ...initial?.pictureFit}};
-    const root = node('div', 'avatar-editor');
-    const preview = node('div', 'avatar-editor-preview');
-    const fields = node('div', 'form-stack');
-    const pending = new Set();
-    root.append(preview, fields);
-    const crop = node('div', 'crop-controls');
-    const update = () => {
-      const previewShape = values.avatarShape === 'auto' ? selectedStyle(active).avatarShape : values.avatarShape;
-      preview.replaceChildren(avatar(getName(), {...values, avatarShape:previewShape}));
-      crop.hidden = !values.picture;
-    };
-    function picker(key, label, limit) {
-      const line = node('div', 'asset-row');
-      const input = node('input');
-      let generation = 0;
-      input.type = 'file';
-      input.accept = 'image/png,image/jpeg,image/webp,image/gif,image/avif';
-      const clear = button('清除', () => {
-        generation++;
-        pending.delete(key);
-        values[key] = '';
-        input.value = '';
-        clear.hidden = true;
-        update();
-      });
-      clear.hidden = !values[key];
-      line.append(field(label, input), clear);
-      input.addEventListener('change', async () => {
-        const file = input.files?.[0];
-        if (!file) return;
-        const attempt = ++generation;
-        pending.add(key);
-        try {
-          const value = await decodePicture(file, limit);
-          if (attempt !== generation) return;
-          values[key] = value;
-          clear.hidden = false;
-          update();
-        } catch {
-          if (attempt === generation) status('这张图片无法读取');
-        } finally {
-          if (attempt === generation) pending.delete(key);
+  // Device-wide palette. A saved role owns its image copy independently.
+  const Portraits=(()=>{
+    const storeKey='portrait-shelf-v1';
+    const nameOf=k=>k==='frame'?'头像框':'头像';
+    const clamp=(v,min,max)=>Math.max(min,Math.min(max,Math.round(v)));
+    const list=async()=>{const saved=await readRaw(storeKey);return Array.isArray(saved)?saved:[]};
+    let queue=Promise.resolve();
+    function mutate(edit){
+      const task=queue.then(()=>new Promise((resolve,reject)=>{
+        const txn=database.transaction('data','readwrite'),store=txn.objectStore('data');
+        const req=store.get(storeKey);
+        txn.oncomplete=()=>resolve(true);
+        txn.onabort=()=>reject(Error('素材未保存，请检查设备剩余空间。'));
+        req.onsuccess=()=>{const rows=Array.isArray(req.result)?req.result:[];edit(rows);store.put(rows,storeKey)};
+      }));
+      queue=task.catch(()=>{});return task
+    }
+    function ask(title,detail,yes,no,src){
+      return new Promise(resolve=>{
+        const box=node('dialog','portrait-alert'),row=node('div','portrait-actions');
+        box.append(node('h3','',title));
+        if(src){const img=node('img','portrait-swatch');img.src=src;img.alt='重复素材';box.append(img)}
+        box.append(node('p','help',detail));
+        row.append(button(no,()=>box.close('no'),'button outline'),button(yes,()=>box.close('yes'),'button primary'));
+        box.append(row);document.body.append(box);
+        box.onclose=()=>{box.remove();resolve(box.returnValue==='yes'?'yes':box.returnValue==='no'?'no':'cancel')};box.showModal()
+      })
+    }
+    async function ingest(files,kind,output){
+      let rows=await list(),last,skipped=0,added=0,failed=0;
+      const batch=[],dupes=[];
+      for(const [i,f] of files.entries()){
+        output.textContent='正在读取 '+(i+1)+' / '+files.length;
+        let value;
+        try{value=await decodePicture(f,kind==='frame'?720:512)}catch{failed++;continue}
+        if(!output.isConnected)return;
+        let digest='';
+        try{digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await f.arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('')}catch{}
+        const item={id:uid(),kind,digest,name:f.name.replace(/\.[^.]*$/,'').trim().slice(0,64)||nameOf(kind)+' '+(i+1),value};
+        const dup=rows.find(r=>r.kind===kind&&(digest&&r.digest?r.digest===digest:r.value===value));
+        if(dup)dupes.push({item,dup});else{rows.push(item);batch.push(item)}
+        last=dup||item
+      }
+      if(dupes.length){
+        const [first]=dupes;
+        const answer=await ask('发现重复'+nameOf(kind),'有 '+dupes.length+' 张与已有或本批素材相同。'+dupes.slice(0,3).map(x=>'「'+x.item.name+'」与「'+x.dup.name+'」').join('、')+'。是否另外保存？','仍然导入',files.length===1?'使用已有':'跳过重复',first.dup.value);
+        if(answer==='cancel'){output.textContent='已取消，本次没有新增素材。';return}
+        if(answer==='yes'){batch.push(...dupes.map(x=>x.item));if(files.length===1)last=first.item}
+        else skipped=dupes.length
+      }
+      if(!output.isConnected)return;
+      if(batch.length){await mutate(rows=>rows.push(...batch));added=batch.length}
+      output.textContent=['新增 '+added+' 张',skipped?'复用或跳过 '+skipped+' 张':'',failed?'无法读取 '+failed+' 张，请换用 PNG 或 WebP':''].filter(Boolean).join(' · ');
+      return last
+    }
+    function uploader(k,multi,output,done,busy){
+      const field=node('input');field.type='file';field.multiple=multi;field.accept='image/png,image/jpeg,image/webp,image/gif,image/avif';field.hidden=true;field.dataset.asset=k;
+      const add=button(multi?'批量导入':'导入'+nameOf(k),()=>field.click(),'button outline');
+      field.onchange=async()=>{
+        const files=Array.from(field.files);field.value='';
+        if(!files.length||add.disabled)return;
+        add.disabled=true;busy?.(true);
+        try{const last=await ingest(files,k,output);if(last&&output.isConnected)await done(last)}
+        catch(e){output.textContent=e.message||'导入失败，请重试。'}
+        finally{add.disabled=false;busy?.(false)}
+      };
+      return [field,add]
+    }
+    function library(kind='frame',onPick=null){
+      const d=dialog(onPick?'选择'+nameOf(kind):'头像框预设');modal.dataset.view='portrait-library';
+      const tabs=node('div','portrait-tabs'),message=node('p','help'),grid=node('div','portrait-grid'),tools=node('div','portrait-tools');
+      const q=node('input','op-input');q.type='search';q.placeholder='搜索素材名';
+      message.setAttribute('role','status');d.body.append(tabs,tools,message,grid);
+      d.actions.append(button('返回',backDialog,'button outline'));
+      let rev=0;
+      async function draw(){
+        const ticket=++rev;
+        try{
+          const rows=(await list()).filter(r=>r.kind===kind&&r.name.toLowerCase().includes(q.value.trim().toLowerCase()));
+          if(rev!==ticket||!grid.isConnected)return;
+          grid.replaceChildren();
+          if(!rows.length)grid.append(node('p','portrait-empty',q.value?'没有符合的素材。':'还没有'+nameOf(kind)+'，可一次选择多张图片。'));
+          for(const r of rows){
+            const card=node('section','portrait-tile'),img=node('img');img.src=r.value;img.loading='lazy';img.alt=r.name;
+            const open=button('',()=>{if(onPick){backDialog();onPick(r)}else edit.focus()},'portrait-swatch');open.append(img);
+            const edit=node('input','portrait-name');edit.value=r.name;edit.maxLength=64;edit.setAttribute('aria-label','修改名称 '+r.name);
+            edit.onfocus=()=>edit.select();edit.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();edit.blur()}};
+            edit.onchange=async()=>{
+              const name=edit.value.trim()||r.name;edit.value=name;
+              if(name===r.name)return;
+              try{await mutate(all=>{const it=all.find(x=>x.id===r.id);if(it)it.name=name});r.name=name;img.alt=name;message.textContent='名称已保存'}
+              catch(e){edit.value=r.name;message.textContent=e.message}
+            };
+            card.append(open,edit);
+            if(!onPick){
+              const remove=button('×',async()=>{
+                if(await ask('移除预设','移除「'+r.name+'」后，已保存角色的图片会保留。','移除','取消')!=='yes')return;
+                try{await mutate(all=>{const i=all.findIndex(x=>x.id===r.id);if(i>=0)all.splice(i,1)});await draw()}catch(e){message.textContent=e.message}
+              },'portrait-delete');remove.setAttribute('aria-label','移除 '+r.name);card.append(remove)
+            }
+            grid.append(card)
+          }
+        }catch{message.textContent='读取本机素材失败，请检查存储。'}
+      }
+      function show(k){
+        kind=k;q.value='';tabs.replaceChildren();
+        if(!onPick)for(const type of ['frame','picture']){
+          const tab=button(nameOf(type),()=>show(type),'button '+(type===kind?'primary':'outline'));tab.setAttribute('aria-pressed',String(type===kind));tabs.append(tab)
         }
-      });
-      fields.append(line);
+        message.textContent=onPick?'点图片使用，点名字改名。':'点名字改名。素材保存在这台设备，所有世界共用。';
+        tools.replaceChildren(q,...uploader(kind,true,message,draw,v=>{tabs.inert=v}));draw()
+      }
+      q.oninput=draw;show(kind)
     }
-    picker('picture', allowFrame ? '头像' : '群头像', 384);
-    const shape = node('select');
-    shape.append(option('auto', '跟随版式'), option('round', '圆形'), option('square', '方形'));
-    shape.value = values.avatarShape;
-    shape.addEventListener('change', () => { values.avatarShape = shape.value; update(); });
-    fields.append(field('头像形状', shape));
-    const sliders = [
-      ['zoom','缩放',100,300], ['x','左右位置',-100,100], ['y','上下位置',-100,100]
-    ].map(([key,label,min,max]) => {
-      const control = node('input');
-      control.type = 'range';
-      control.min = min;
-      control.max = max;
-      control.value = values.pictureFit[key];
-      control.addEventListener('input', () => { values.pictureFit[key] = Number(control.value); update(); });
-      crop.append(field(label, control));
-      return {key, control};
-    });
-    crop.append(button('重置头像位置', () => {
-      values.pictureFit = {zoom:100, x:0, y:0};
-      for (const {key, control} of sliders) control.value = values.pictureFit[key];
-      update();
-    }));
-    fields.append(crop);
-    if (allowFrame) {
-      picker('frame', '头像框', 720);
-      const scale = node('input');
-      scale.type = 'range';
-      scale.min = 100;
-      scale.max = 175;
-      scale.value = values.frameScale;
-      scale.addEventListener('input', () => { values.frameScale = Number(scale.value); update(); });
-      fields.append(field('头像框大小', scale), node('p', 'help', '透明底 PNG 或 WebP 会按原比例铺在头像外。'));
+function portraitMovement(start,t,iw,ih,w,h){
+  const f=start.base;
+  // With one finger the zoom is immutable, including when changing direction
+  // or lifting one finger after a pinch. Only a real two-finger pinch can scale.
+  const zoom=start.d>0&&t.d>0
+    ?Math.max(100,Math.min(300,Math.round(f.zoom*t.d/start.d))):f.zoom;
+  const shift=(delta,extra,prev)=>extra<2?prev:Math.min(100,Math.max(-100,Math.round(prev-200*delta/extra)));
+  return {zoom,x:shift(t.x-start.x,iw*zoom/100-w,f.x),
+    y:shift(t.y-start.y,ih*zoom/100-h,f.y)};
+}
+    function editor(initial,getName,allowFrame){
+      const center=()=>({zoom:100,x:0,y:0});
+      const values={picture:initial?.picture||'',frame:initial?.frame||'',avatarShape:initial?.avatarShape||'auto',pictureFit:{...center(),...initial?.pictureFit}};
+      const root=node('div','avatar-editor portrait-edit'),preview=node('div','avatar-editor-preview'),fields=node('div','portrait-fields'),pending=new Set();
+      const shape=node('select','op-input');shape.append(option('auto','跟随版式'),option('round','圆形'),option('square','方形'));shape.value=values.avatarShape;
+      const note=node('div','help'),board=node('div','portrait-board'),stage=node('div','portrait-pad'),controls=node('div','portrait-actions'),history=node('div','portrait-history'),scale=node('strong'),tip=node('p','help');
+      const slot=node('div','portrait-corner');slot.append(preview);
+      root.append(slot,fields,note,board);board.append(stage,tip,controls,history);
+      const rows=[],past=[],future=[],pointers=new Map();
+      let start=null,before=null;
+      const state=()=>({picture:values.picture,pictureFit:{...values.pictureFit},avatarShape:values.avatarShape});
+      const same=(a,b)=>a.picture===b.picture&&a.avatarShape===b.avatarShape&&['zoom','x','y'].every(k=>a.pictureFit[k]===b.pictureFit[k]);
+      function action(label,path,run){
+        const el=button(label,run,'button outline');
+        const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+        const d=document.createElementNS(svg.namespaceURI,'path');
+        d.setAttribute('d',path);svg.append(d);svg.setAttribute('viewBox','0 0 24 24');
+        svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.8');
+        svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');svg.setAttribute('aria-hidden','true');el.prepend(svg);return el
+      }
+      const undo=action('撤销','M9 4 3 10l6 6M3 10h11a7 7 0 0 1 7 7v2',()=>restore(past,future));
+      const redo=action('前进','M15 4l6 6-6 6M21 10H10a7 7 0 0 0-7 7v2',()=>restore(future,past));
+      const reset=action('重置','M3 5v6h6M3 11a9 9 0 1 1 2 7',()=>edit(()=>values.pictureFit=center()));
+      history.append(undo,redo,reset);
+      function sync(){
+        const busy=pointers.size>0;
+        undo.disabled=busy||!past.length;redo.disabled=busy||!future.length;
+        const f=values.pictureFit;
+        reset.disabled=busy||!values.picture||f.zoom===100&&!f.x&&!f.y;
+        smaller.disabled=busy||f.zoom<=100;bigger.disabled=busy||f.zoom>=300;
+        scale.textContent=f.zoom+'%';
+      }
+      function remember(prev){
+        if(!same(prev,state())){past.push(prev);if(past.length>40)past.shift();future.length=0}
+        sync()
+      }
+      function edit(fn){if(pointers.size)return;const prev=state();fn();remember(prev);update()}
+      function restore(from,to){
+        if(!from.length||pointers.size)return;
+        to.push(state());Object.assign(values,from.pop());shape.value=values.avatarShape;update()
+      }
+      function update(){
+        const data={...values,avatarShape:values.avatarShape==='auto'?selectedStyle(active).avatarShape:values.avatarShape};
+        const name=getName()||'我';
+        preview.replaceChildren(avatar(name,data));stage.replaceChildren(avatar(name,data));
+        for(const row of rows)row.remove.hidden=!values[row.k];
+        board.hidden=!(values.picture||values.frame||past.length||future.length);
+        shape.parentElement.hidden=!!values.frame;
+        controls.hidden=!values.picture;history.hidden=!values.picture&&!past.length&&!future.length;
+        stage.classList.toggle('empty',!values.picture);
+        tip.textContent=values.picture?'单指移动，双指缩放。移不动时可先放大。':'选择或导入头像后可调整位置。';
+        sync()
+      }
+      function adjust(zoom,x,y){
+        const f=values.pictureFit={zoom:clamp(zoom,100,300),x:clamp(x,-100,100),y:clamp(y,-100,100)};
+        // Gesture events only update the inner image. Keep the frame and its mask in place.
+        for(const el of root.querySelectorAll('.avatar-base img')){
+          el.style.objectPosition=el.style.transformOrigin=(50+f.x/2)+'% '+(50+f.y/2)+'%';
+          el.style.transform='scale('+f.zoom/100+')'
+        }
+        sync()
+      }
+      function row(k){
+        const line=node('div','portrait-actions'),use=r=>{
+          if(k==='frame'){values.frame=r?.value||'';update()}
+          else edit(()=>{values.picture=r?.value||'';values.pictureFit=center()})
+          if(r)requestAnimationFrame(()=>{if(board.isConnected&&!board.hidden)board.scrollIntoView({block:'nearest'})})
+        };
+        const choose=button('选择'+nameOf(k),()=>library(k,use),'button outline');
+        const remove=button('清除',()=>use(null),'button ghost');
+        const batch=uploader(k,false,note,use,v=>{if(v)pending.add(k);else pending.delete(k);fields.inert=v});
+        line.append(choose,...batch,remove);fields.append(line);rows.push({k,remove});
+      }
+      row('picture');if(allowFrame)row('frame');
+      shape.onchange=()=>edit(()=>values.avatarShape=shape.value);fields.append(field('头像形状',shape));
+      function step(delta){edit(()=>{const {zoom,x,y}=values.pictureFit;adjust(zoom+delta,x,y)})}
+      const smaller=button('−',()=>step(-5),'button outline'),bigger=button('＋',()=>step(5),'button outline');
+      controls.append(smaller,scale,bigger);
+      function pos(){
+        const [a,b]=pointers.values();if(!a)return null;
+        return {x:b?(a.x+b.x)/2:a.x,y:b?(a.y+b.y)/2:a.y,d:b?Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)):0,base:{...values.pictureFit}}
+      }
+      stage.onpointerdown=e=>{
+        if(!values.picture||pointers.size>=2)return;
+        e.preventDefault();stage.setPointerCapture(e.pointerId);
+        if(!pointers.size)before=state();
+        pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});start=pos();sync()
+      };
+      stage.onpointermove=e=>{
+        if(!pointers.has(e.pointerId)||!start)return;
+        pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});const t=pos();
+        const img=stage.querySelector('.avatar-base img');if(!img?.naturalWidth)return;
+        const w=img.offsetWidth,h=img.offsetHeight,r=img.naturalWidth/img.naturalHeight;
+        const iw=Math.max(w,h*r),ih=Math.max(h,w/r);
+        const moved=portraitMovement(start,t,iw,ih,w,h);
+        adjust(moved.zoom,moved.x,moved.y)
+      };
+      stage.onpointerup=stage.onpointercancel=stage.onlostpointercapture=e=>{
+        if(!pointers.delete(e.pointerId))return;
+        start=pos();if(!start&&before){remember(before);before=null}
+      };
+      update();return {root,values,update,pending}
     }
-    update();
-    return {root, values, update, pending};
-  }
+    return {editor,library}
+  })();
+
+  function avatarEditor(...args){return Portraits.editor(...args)}
   function editRole(profile, returnHome = false) {
     const {body, actions} = dialog(profile ? '编辑角色' : '新建角色');
     const form = node('form', 'form-stack');
@@ -19325,7 +19790,8 @@ const ArchiveFunStats = (() => {
     choose.value = preferredPreset ?? (inherited === 'automatic' ? '' : inherited || preferences.importPreset || '');
     importContext = {target:destination?.id || '', folder, presetId:choose.value, worldId:worldId()};
     body.append(node('p','help',destination ? '追加到「' + destination.title + '」' : '导入到「' + storyLabel(folder) + '」'),
-      field('如何识别消息', choose), node('p', 'help', '支持 TXT、DOC 和 DOCX。Word 会提取可编辑正文，再识别日期、发言人和消息。'));
+      field('如何识别消息', choose), node('p', 'help', '支持 TXT、MD、DOC、DOCX。可导入日记、月记和背包资料。普通文档请单独选择。'));
+    if(!destination)body.append(button('批量导入日记、月记与背包',()=>{closeModal();$('files').click()},'button outline'));
     actions.append(button('管理导入预设', importPresetList, 'button outline'), button('选择文件', () => {
       importContext = {...importContext,presetId:choose.value};
       if (!inherited && preferences.importPreset !== choose.value) {
@@ -19417,6 +19883,1189 @@ const ArchiveFunStats = (() => {
     actions.append(button('返回', importPresetList, 'button outline'), save);
   }
 
+// Embedded in the main application closure. No backups are restored here.
+const OPImport=(()=>{
+ const J=ArchiveJournal;
+ const canon={"cho": "秋·张", "ron": "罗恩·韦斯莱", "tom": "汤姆·里德尔", "dean": "迪安·托马斯", "fred": "弗雷德·韦斯莱", "krum": "威克多尔·克鲁姆", "leta": "莉塔·莱斯特兰奇", "ludo": "卢多·巴格曼", "luna": "卢娜·洛夫古德", "newt": "纽特·斯卡曼德", "rita": "丽塔·斯基特", "tina": "蒂娜·戈德斯坦", "barty": "巴蒂·克劳奇", "dobby": "多比", "draco": "德拉科·马尔福", "fleur": "芙蓉·德拉库尔", "ginny": "金妮·韦斯莱", "harry": "哈利·波特", "jacob": "雅各布·科瓦尔斯基", "lupin": "莱姆斯·卢平", "molly": "莫丽·韦斯莱", "pansy": "潘西·帕金森", "snape": "西弗勒斯·斯内普", "blaise": "布雷斯·扎比尼", "cedric": "塞德里克·迪戈里", "cormac": "考迈克·麦克拉根", "george": "乔治·韦斯莱", "hagrid": "鲁伯·海格", "lucius": "卢修斯·马尔福", "oliver": "奥利弗·伍德", "ominis": "奥米尼斯·冈特", "sirius": "小天狼星·布莱克", "sprout": "波莫娜·斯普劳特", "ye_xiu": "叶修", "astoria": "阿斯托利亚·格林格拉斯", "firenze": "费伦泽", "neville": "纳威·隆巴顿", "queenie": "奎妮·戈德斯坦", "regulus": "雷古勒斯·布莱克", "flitwick": "菲利乌斯·弗立维", "hermione": "赫敏·格兰杰", "narcissa": "纳西莎·马尔福", "slughorn": "霍拉斯·斯拉格霍恩", "theodore": "西奥多·诺特", "umbridge": "多洛雷斯·乌姆里奇", "bellatrix": "贝拉特里克斯·莱斯特兰奇", "sebastian": "塞巴斯蒂安·萨鲁", "dumbledore": "阿不思·邓布利多", "mcgonagall": "米勒娃·麦格", "grindelwald": "盖勒特·格林德沃", "xenophilius": "谢诺菲留斯·洛夫古德", "theodore_nott_future": "西奥多·诺特（未来）", "percy": "珀西·韦斯莱", "lavender": "拉文德·布朗", "seamus": "西莫·斐尼甘", "parvati": "帕瓦蒂·佩蒂尔", "hannah": "汉娜·艾博", "trelawney": "西比尔·特里劳妮", "padma": "帕德玛·佩蒂尔", "tonks": "尼法朵拉·唐克斯", "theseus": "忒修斯·斯卡曼德", "nagini": "纳吉尼", "arthur": "亚瑟·韦斯莱", "bill": "比尔·韦斯莱", "voldemort": "伏地魔"};
+ const realName=(key,raw)=>Object.hasOwn(canon,key)?canon[key]:raw;
+  function participants(c){
+  const ids=new Set(),out=[];
+  for(const n of rawActors(c)){
+   const p=profileFor(c,n);
+   if(p&&!p.me&&!ids.has(p.id)){ids.add(p.id);out.push(p)}
+  }
+  if(!out.length)for(const [n,id] of Object.entries(c.bindings||{})){
+   const p=archive.profiles.find(x=>x.id===id);
+   if(p&&!p.me&&!ids.has(id)&&n!==c.user&&!c.userAliases?.includes(n)&&!ArchiveText.systemName.test(n)){ids.add(id);out.push(p)}
+  }
+  return out
+ }
+ function combineRoles(a,o,sources,target){
+  let next=a;
+  const ids=new Set(sources.map(s=>s.id));ids.delete(target.id);
+  for(const id of ids){
+   const from=next.profiles.find(x=>x.id===id),into=next.profiles.find(x=>x.id===target.id);
+   if(!from||!into)throw Error('角色已变化，请重新选择。');
+   next=mergeProfiles(next,from,into,testName);
+   const p=next.profiles.find(x=>x.id===target.id);
+   if(!into.opWorld||into.opWorld===from.opWorld){
+    for(const key of ['opWorld','opIdentity','opLabel','opRoleKey','opVariant'])if(!p[key]&&from[key])p[key]=from[key];
+    if(!p.opFolder&&!a.conversations.some(c=>Object.values(c.bindings||{}).includes(into.id)))p.opFolder=from.opFolder;
+   }
+  }
+  const org={...o,groups:o.groups.map(f=>ids.has(f.opProfile)?{...f,opProfile:target.id}:f)};
+  return {archive:next,organizer:org}
+ }
+ function catalogue(){
+  const idx=profileIndex(),all=new Map();
+  for(const p of archive.profiles){
+   const data=J.current(p.keepsakes||[]),notes=[];
+   for(const [k,t] of Object.entries(kinds)){
+    const n=data.filter(x=>x.kind===k).length;if(n)notes.push(t+' '+n)
+   }
+   all.set(p.id,{p,where:idx.get(p.id),rooms:[],speech:0,notes,data,names:new Set(p.aliases||[])})
+  }
+  for(const c of archive.conversations){
+   const seen=new Set();
+   for(const m of c.records){
+    if(m.kind!=='message'||!m.sender)continue;
+    const row=all.get(c.bindings?.[m.sender]);if(row)row.speech++
+   }
+   for(const [n,id] of Object.entries(c.bindings||{})){
+    const row=all.get(id);if(!row)continue;
+    row.names.add(n);if(!seen.has(id))row.rooms.push(c);seen.add(id)
+   }
+  }
+  return all
+ }
+ function roleTile(row,scope,select,action='选择'){
+  const {p,where,rooms,notes,names,data,speech}=row;
+  const tile=node('section','op-person'),line=node('div','op-person-line'),info=node('span','op-person-info');
+  const path=shortPath(where,scope);
+  info.append(node('strong','',profileName(p)),node('small','op-shelf',p.me?'我的身份':path));
+  const from=realName(p.opRoleKey,'')||p.originalName||[...names][0];
+  if(from&&from!==profileName(p))info.append(node('small','op-meta','原名 · '+from));
+  info.append(node('small','op-meta',[rooms.length?speech.toLocaleString('zh-CN')+' 条发言 · '+rooms.length+' 个会话':notes.length?'仅资料':'暂无会话',...notes].join(' · ')));
+  const show=button('',()=>{pane.hidden=!pane.hidden;show.setAttribute('aria-expanded',String(!pane.hidden));more.textContent=pane.hidden?'查看 ›':'收起'},'op-inspect');
+  const more=node('span','op-peek','查看 ›');
+  show.setAttribute('aria-expanded','false');show.append(avatar(p.name,p),info,more);
+  line.append(show);tile.append(line);
+  const pane=node('div','op-glimpse');pane.hidden=true;
+  const add=t=>pane.append(node('div','',t));
+  const original=[...new Set([realName(p.opRoleKey,''),...names].filter(n=>n&&n!==p.name))];
+  if(original.length)add('原名与别称 · '+original.join('、'));
+  if(p.note)add('备注 · '+p.note);
+  if(where.ids.size>1)add('所在目录 · '+where.path);
+  for(const c of rooms.slice(0,3)){
+   const last=c.records.findLast(m=>m.kind==='message'&&c.bindings?.[m.sender]===p.id);
+   add(roomName(c)+' · '+leaf(c)+(last?.day?' · '+last.day:''));
+   if(last)add(last.body.slice(0,85))
+  }
+  if(data.length){const r=data.at(-1);add([r.date,r.title,r.body?.slice(0,90)].filter(Boolean).join(' · '))}
+  if(!pane.childElementCount)add('还没有聊天和备注。');
+  tile.append(pane);
+  if(select){
+   const b=button(action,()=>select(p),'op-btn op-accept');b.setAttribute('aria-label',action+' '+profileName(p));line.append(b)
+  }
+  tile.dataset.profile=p.id;
+  return tile
+ }
+ function pickRole({sources=[],label='',scope='',current='',allowNew=false,choose,only,after,world=''}){
+  const all=catalogue(),source=sources[0],ids=new Set(sources.map(p=>p.id)),merge=!choose;
+  const {body,actions}=dialog(merge?'合并角色':'选择已有角色');modal.dataset.view='op-pick';
+  const lead=node('div','op-from');
+  lead.append(node('small','',merge?'将以下资料合并到':'资料来自'),node('strong','',source?sources.map(p=>profileName(p)).join('、'):label));
+  if(source)lead.append(node('small','',shortPath(all.get(source.id).where,scope)));
+  if(sources.length>1)lead.firstChild.textContent='请选择要保留的角色';
+  const tools=node('div','op-pick-tools'),q=node('input','op-input'),list=node('div','op-candidates');
+  q.type='search';q.placeholder='搜索名字、别称或文件夹';q.setAttribute('aria-label','搜索合并对象');
+  let local=!!scope;
+  const tag=scope==='@free'?'未归入文件夹':scope==='@root'?'档案库根目录':folderBy(scope)?.name;
+  const change=node('small','op-scope');
+  if(scope)tools.append(change);tools.append(q);body.append(lead,tools,list);
+  const matchesScope=x=>!local||(scope==='@free'?!x.ids.size:x.ids.has(scope==='@root'?'':scope));
+  const key=nameKey(source?.name||label);
+  function act(p){
+   if(!merge){backDialog();choose(p);return}
+   const d=dialog('确认合并角色');
+   const from=sources.filter(v=>v.id!==p.id);
+   if(!from.length){backDialog();return}
+   d.body.append(node('p','help','保留下方角色。所选角色的聊天、日记、月记和背包将一并归入，可在首页撤回。'),roleTile(all.get(p.id),scope));
+   d.body.append(node('p','help','合并后不再单独显示'));
+   for(const s of from)d.body.append(roleTile(all.get(s.id),scope));
+   const apply=button('确认合并',async()=>{
+    if(apply.disabled)return;
+    apply.disabled=true;
+    try{
+     if([...from,p].some(r=>!archive.profiles.includes(r)))throw Error('资料已变化，请重新选择。');
+     const next=combineRoles(archive,organizer,from,p);
+     if(!await writeTogether([['archive',next.archive],['organizer',next.organizer]],{type:'merge-role',label:'合并角色到「'+p.name+'」'}))throw Error('保存失败，请重试。');
+     archive=next.archive;organizer=next.organizer;librarySelection=null;redrawActive();closeModal();
+     if(after)after(p.id);status('已合并到「'+p.name+'」')
+    }catch(e){apply.disabled=false;status(e.message)}
+   },'button primary');
+   d.actions.append(button('返回核对',backDialog,'button outline'),apply)
+  }
+  function draw(){
+   change.textContent=local?'当前 · '+tag+'':'全部文件夹';change.setAttribute('aria-pressed',String(local));
+   const term=nameKey(q.value);
+   const rows=[...all.values()].filter(({p,where,names})=>(!world||!p.opWorld||p.opWorld===world)&&(only?only.includes(p.id):sources.length>1||!ids.has(p.id))&&!!p.me===!!source?.me&&matchesScope(where)&&(!term||nameKey([profileName(p),...names,where.path,p.note].join(' ')).includes(term)));
+   const rank=x=>Number(x.p.id===current)*8+Number(nameKey(profileName(x.p))===key)*4+Number(x.rooms.length>0)*2+Number(!!x.p.picture);
+   rows.sort((a,b)=>rank(b)-rank(a));
+   list.replaceChildren(node('small','op-meta',rows.length?'共 '+rows.length+' 位 · 点头像或名字查看详情':local?'当前文件夹没有匹配项，可切换到全部文件夹。':'没有匹配的角色。'));
+   let at=0;
+   function more(){
+    for(const row of rows.slice(at,at+25))list.append(roleTile(row,local?scope:'',act,merge?'保留':'选择'));
+    at+=25;if(at<rows.length){const b=button('继续显示',()=>{b.remove();more()},'button outline');list.append(b)}
+   }
+   more()
+  }
+  if(scope&&!only){const switcher=button('全部文件夹',()=>{local=!local;draw();switcher.textContent=local?'全部文件夹':'当前文件夹'},'button outline');actions.append(switcher)}
+  actions.prepend(button('返回',backDialog,'button outline'));
+  if(allowNew)actions.append(button('新建角色',()=>{backDialog();choose(null)},'button outline'));
+  q.oninput=draw;draw()
+ }
+ function journalChoice(kind){
+  const roles=participants(active);
+  const open=id=>journals.show({type:'role',id},kind);
+  if(roles.length===1){open(roles[0].id);return}
+  const d=dialog(kind==='item'?'打开角色背包':'打开角色日记'),all=catalogue();
+  if(!roles.length){d.body.append(button('先绑定角色',conversationMenu,'button outline'));return}
+  d.body.append(node('p','help','这段私聊关联了多份资料。可分别打开，确认是同一人后再合并。'));
+  d.body.append(node('small','op-meta','点头像或名字可查看聊天和资料片段。'));
+  for(const p of roles)d.body.append(roleTile(all.get(p.id),storyFolder,p=>open(p.id),'打开'));
+  if(roles.length===2)d.actions.append(button('是同一人，合并资料',()=>pickRole({sources:roles,only:roles.map(p=>p.id),after:open}),'button primary'));
+  d.actions.append(button('返回',backDialog,'button outline'))
+ }
+ function bulkProfiles(keys,controls){
+  const ids=keys.filter(k=>k.startsWith('profile:')).map(k=>k.slice(8));
+  const src=archive.profiles.filter(p=>ids.includes(p.id)),rest=keys.filter(k=>!k.startsWith('profile:'));
+  const room=rest.length===1&&rest[0].startsWith('conversation:')&&archive.conversations.find(c=>c.id===rest[0].slice(13));
+  const dest=room?.type==='direct'?participants(room):[];
+  const merge=button('合并资料',()=>pickRole({sources:src,scope:dest.length?'':storyFolder,only:dest.length?[dest[0].id]:undefined}),'button ghost');
+  merge.disabled=!!rest.length&&dest.length!==1;
+  const del=button('删除资料',()=>deleteRolesDialog(ids),'button danger');
+  const move=button('移动资料',()=>{
+   const d=dialog('移动角色资料'),folder=folderPicker(storyFolder);
+   d.body.append(node('p','help','移动 '+ids.length+' 份角色资料，原有聊天位置保持不变。'),folder);
+   const save=button('确认移动',async()=>{
+    save.disabled=true;
+    const next={...archive,profiles:archive.profiles.map(p=>ids.includes(p.id)?{...p,opFolder:folder.value}:p)};
+    if(!await writeTogether([['archive',next]],{type:'move-role',label:'移动角色资料'})){save.disabled=false;status('保存失败，请重试');return}
+    archive=next;closeModal();librarySelection=null;storyFolder=folder.value;renderRail()
+   },'button primary');d.actions.append(button('返回',backDialog,'button outline'),save)
+  },'button ghost');
+  move.disabled=del.disabled=!!rest.length;
+  controls.append(move,merge,del);
+  if(merge.disabled)controls.append(node('small','help','请只选角色资料，或加选一段个人聊天。'))
+ }
+
+ const kinds={diary:'日记',item:'背包',monthly:'月记'};
+ const str=(s,cap=200)=>typeof s==='string'?s.trim().slice(0,cap):'';
+ const nameKey=(s)=>testName(String(s||'')).replace(/[·•・]/g,'');
+ const cleanLabel=n=>String(n||'').replace(/（(?:被诅咒的孩子|战后十九年)）$/,'').replace(/^scorpius_malfoy_(?:nineteen|cursed_child)$/,'斯科皮·马尔福').replace(/^james_potter_ii_cursed_child$/,'詹姆·波特二世').replace(/^albus_potter_cursed_child$/,'阿不思·波特');
+ const matches=(p,n)=>[p.name,...p.aliases||[]].some(v=>nameKey(cleanLabel(v))===nameKey(cleanLabel(n)));
+ function readEntry(row,groups,owner,counts){
+  if(!row||!Object.hasOwn(kinds,row.kind)){counts.skip++;return}
+  const who=worldName(str(row.owner)||str(owner)||str(row.originalName),str(row.world)),world=str(row.world)||'外部资料',worldId=str(row.worldId)||world;
+  if(!who||typeof row.body!=='string'||!row.body.trim()||row.body.length>500000||!J.date(row.date,row.kind==='monthly'))throw Error('资料里有缺少归属、日期或有效正文的条目，请重新导出。');
+  const roleKey=str(row.roleKey,500),key=JSON.stringify([worldId,roleKey||row.owner||who,row.kind]);
+  if(!groups.has(key))groups.set(key,{kind:row.kind,world,worldId,who,roleKey,rawName:realName(roleKey,str(row.originalName)||str(row.owner)||who),folderRole:str(row.folderRole),folderWorld:str(row.folderWorld),entries:[]});
+  groups.get(key).entries.push(J.clean({kind:row.kind,title:str(row.title),date:row.date,body:row.body,mood:str(row.mood),origin:original(row.origin),source:'OP · '+world}));
+ }
+ function readNotes(body){
+  const lines=body.replace(/\r/g,'').split('\n').filter(x=>x.trim());
+  const value=(tag)=>lines.find(t=>t.startsWith(tag))?.slice(tag.length).trim();
+  const kind=({'角色日记':'diary','背包':'item','角色月记':'monthly'})[value('OP资料 · ')];
+  if(!kind)throw Error('暂不支持这种角色资料。');
+  const entries=body.replace(/\r/g,'').split(/^【记录日期】/m).slice(1).map(chunk=>{
+    const m=chunk.match(/^([^\n]*)\n名称：([^\n]*)\n心情：([^\n]*)\n(?:来源类别：([^\n]*)\n)?\n([\s\S]*)$/);
+    if(!m)throw Error('文字资料的日期或名称格式有误。');
+    return {kind,roleKey:value('角色编号：'),owner:value('归属：'),world:value('世界：'),worldId:value('来源：'),folderWorld:value('世界线目录：'),folderRole:value('角色目录：'),date:m[1],title:m[2],mood:m[3],origin:m[4]||'unknown',body:m[5].trim()};
+  });
+  return {format:'owlpost-keepsakes',version:1,entries};
+ }
+ /*__PRIVATE_START__*/
+ function chat(r){
+  if(!['私聊','群聊'].includes(r?.category))return null;
+  const title=r.category==='群聊'?str(r.title,500):worldName(str(r.title,500),str(r.world)),world=str(r.world)||'外部记录',worldId=str(r.worldId)||world;
+  if(!title||!Array.isArray(r.messages)||!r.messages.length||r.messages.length>300000)throw Error('会话缺少标题或消息。');
+  const actors=new Map(),people=new Set(),records=[],lines=['标题：'+title,'会话类型：'+r.category,'用户：我','场景：'+world,''];
+  for(const m of r.messages){
+   const sender=m?.role==='system'?'系统':m?.role==='self'?'我':worldName(str(m?.sender),world);
+   if(!sender||typeof m?.body!=='string'||m.body.length>1000000||m.date&&!ArchiveText.validDay(m.date)||m.time&&!/^(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/.test(m.time))throw Error('消息内容或时间格式有误，未写入。');
+   if(!m.body.trim())continue;
+   if(!ArchiveText.systemName.test(sender))people.add(sender);
+   if(m.role!=='system'&&m.role!=='self'&&sender!=='我'){
+    const key=(r.category==='私聊'&&str(r.sourceKey,800).split('/conversations/')[1])||str(m.senderId,500);
+    actors.set(sender,{key,rawName:str(m.sender)});
+   }
+   records.push({kind:'message',sender,body:m.body,day:m.date||'',time:m.time||''});
+   lines.push('['+(m.date||'无日期')+(m.time?' '+m.time:'')+'] '+sender,m.body,'');
+  }
+  if(!records.length)return null;
+  const data={title,people:[...people],user:people.has('我')?'我':'',scene:world,filename:title+'.txt',type:r.category==='群聊'?'group':'direct',source:lines.join('\n'),format:'OP · JSON',count:records.length,records,dated:records.some(x=>x.day),templateKey:'owlpost',opKey:str(r.sourceKey,800),opWorld:worldId};
+  return {kind:'chat',world,worldId,who:title,data,actors,folderRole:str(r.folderRole),folderWorld:str(r.folderWorld)};
+ }
+ function legacy(pkg){
+  const folders=new Map((pkg.organizer?.folders||[]).map(f=>[f.id,f.name]));
+  return (pkg.archive?.conversations||[]).map(r=>{
+   if(r.templateKey!=='owlpost')return null;
+   const label=folders.get(pkg.organizer.assignments?.[r.id])||'',slash=label.lastIndexOf(' / '),category=label.slice(slash+3),world=label.slice(0,slash);
+   if(slash<0||!['私聊','群聊'].includes(category))return null;
+   const title=r.title.startsWith(world+' / ')?r.title.slice(world.length+3):r.title;
+   return {category,title,world,sourceKey:'legacy:'+r.id,messages:r.records.filter(z=>z.kind==='message').map(z=>({sender:z.sender,role:z.sender==='我'?'self':z.sender==='旁白'?'system':'role',body:z.body,date:z.day,time:z.time}))};
+  });
+ }
+
+ const stamp=(r,self)=>JSON.stringify([r.day,r.time.slice(0,5),r.sender===self?'__me':nameKey(cleanLabel(r.sender)),r.body.trim()]);
+ const actorSet=d=>new Set(d.records.filter(m=>m.kind==='message'&&m.sender&&m.sender!==d.user&&!ArchiveText.systemName.test(m.sender)).map(m=>nameKey(cleanLabel(m.sender))));
+  const rawActors=c=>[...new Set(c.records.filter(m=>m.kind==='message'&&m.sender&&m.sender!==c.user&&!c.userAliases?.includes(m.sender)&&!ArchiveText.systemName.test(m.sender)).map(m=>m.sender))];
+ function ownerOf(r){
+  const people=participants(r);return people.length===1?people[0]:null
+ }
+ function sameWorld(r,d){
+  if(r.opWorld)return r.opWorld===d.opWorld;
+  const path=ArchiveLibraryModel.folderPath(organizer.groups,folderOf(r));
+  const w=path.find(f=>f.opWorld);
+  if(w)return w.opWorld===d.opWorld;
+  const known=path.find(f=>/^(魔镜[·・]|家园[·・]|霍格沃茨$)/.test(f.name));
+  if(known)return known.name===d.scene;
+  if(r.scene&&/^(魔镜[·・]|家园[·・]|霍格沃茨$)/.test(r.scene))return r.scene===d.scene;
+  return true
+ }
+ function compatible(r,d,role){
+  if(r.type!==d.type||!sameWorld(r,d)||r.opKey&&d.opKey&&r.opKey!==d.opKey)return false;
+  if(r.type==='group')return (d.opKey&&r.opKey===d.opKey)||nameKey(r.title)===nameKey(d.title);
+  const a=rawActors(r),b=rawActors(d);
+  if((a.length>1&&!ownerOf(r))||b.length>1)return false;
+  const p=ownerOf(r);
+  if(p?.opWorld&&p.opWorld!==d.opWorld||p?.opRoleKey&&role?.sourceId&&p.opRoleKey!==role.sourceId)return false;
+  if(r.opKey&&r.opKey===d.opKey)return true;
+  if(p&&role?.dest&&role.dest!==p.id&&role.changed)return false;
+  if(!a.length||!b.length)return false;
+  if(p&&p.id===role?.dest)return true;
+  const same=nameKey(worldName(a[0],r.scene))===nameKey(worldName(b[0],d.scene));
+  return same||!!(p&&matches(p,b[0]))
+ }
+ function overlap(r,d){
+  const keys=c=>{
+   const days=ArchiveText.recordDays(c.records);
+   return new Set(c.records.flatMap((m,i)=>{
+    const day=m.day||days[i];
+    if(m.kind!=='message'||!day||!m.time||!m.sender||m.sender===c.user||c.userAliases?.includes(m.sender)||ArchiveText.systemName.test(m.sender)||!m.body.trim())return [];
+    return [JSON.stringify([day,m.time.slice(0,5),c.type==='direct'?'role':nameKey(m.sender),m.body.trim()])]
+   }))
+  };
+  const old=keys(r);let count=0,long=false;
+  for(const key of keys(d))if(old.has(key)){count++;if(JSON.parse(key)[3].length>=12)long=true}
+  return count>=2||count===1&&long&&r.scene===d.scene&&nameKey(r.title)===nameKey(d.title)
+ }
+ function autoTarget(g,folder){
+  const d=g.data;
+  const exact=archive.conversations.filter(r=>d.opKey&&r.opKey===d.opKey&&compatible(r,d,g.owner));
+  if(exact.length)return exact.length===1?exact[0].id:'';
+  const candidates=archive.conversations.filter(r=>compatible(r,d,g.owner));
+  if(d.type==='group'){
+   const here=candidates.filter(r=>(r.opWorld===g.worldId||r.scene===g.world||g.line.dest&&folderOf(r)===g.line.dest)&&nameKey(r.title)===nameKey(d.title));
+   if(here.length===1&&!g.sameTitle){
+    const existing=new Set(rawActors(here[0]).map(nameKey));
+    const shared=rawActors(d).map(nameKey).filter(n=>existing.has(n));
+    if(shared.length>=2||overlap(here[0],d))return here[0].id;
+   }
+  }
+  const good=candidates.filter(r=>overlap(r,d));
+  if(good.length===1)return good[0].id;
+  return ''
+ }
+ function linkManual(g){
+  if(!g.data||g.type!=='direct'||!g.owner||g.manualTarget)return;
+  const id=g.owner.dest;
+  const prior=archive.conversations.find(c=>c.id===g.auto);
+  if(prior&&(!g.owner.changed||!ownerOf(prior)||ownerOf(prior).id===id)){g.target=prior.id;return}
+  const candidates=id?archive.conversations.filter(r=>compatible(r,g.data,g.owner)&&ownerOf(r)?.id===id&&
+   (g.owner.changed||r.opWorld===g.worldId||r.scene===g.world||folderOf(r)===g.line.dest&&!!g.line.dest||g.worldId==='hogwarts'&&!r.opWorld&&g.owner.auto===id&&!!g.owner.sourceId)):[];
+  g.target=candidates.length===1?candidates[0].id:''
+ }
+ function autoDirectory(folder,line){
+  const valid=f=>!['chat','role'].includes(f.opLevel)&&(!f.opWorld||f.opWorld===line.id);
+  const parent=folderBy(folder),all=organizer.groups.filter(f=>valid(f)&&!(f.opLevel==='world'&&folderBy(f.parentId)?.name===f.name));
+  if(parent&&valid(parent)&&(parent.name===line.title||parent.opWorld===line.id))return parent.id;
+  const direct=all.filter(f=>(f.parentId||'')===folder);
+  for(const set of [direct,...(!folder?[all]:[])]){
+   const idMatches=set.filter(f=>f.opWorld===line.id);
+   const names=set.filter(f=>f.name===line.title);
+   if(idMatches.length===1)return idMatches[0].id;
+   if(names.length===1)return names[0].id;
+  }
+  return ''
+ }
+ function prepareLane(rows,folder){
+  const here=folderBy(folder);
+  if(here&&rows.some(g=>g.world===here.name||g.folderWorld===here.name||g.worldId===here.opWorld))folder=here.parentId||'';
+  folder=rootFor(folder);
+  const state=prepare(rows,folder),targets=new Map();
+  for(const g of rows)if(g.data&&g.auto){
+   if(!targets.has(g.auto))targets.set(g.auto,new Set());
+   targets.get(g.auto).add(g.data.opKey||g.worldId+'|'+g.who);
+  }
+  for(const g of rows){
+   if(!g.data)continue;
+   if(g.auto&&targets.get(g.auto).size>1){g.auto=g.target='';continue}
+   if(g.type==='direct'&&g.auto&&g.owner){
+    const room=archive.conversations.find(c=>c.id===g.auto),p=ownerOf(room);
+    if(p&&(!g.owner.dest||!archive.conversations.some(c=>c.type==='direct'&&Object.values(c.bindings||{}).includes(g.owner.dest)))){g.owner.auto=g.owner.dest=p.id;g.owner.title=profileName(p)}
+   }
+  }
+  for(const g of rows)linkManual(g);
+  return state
+ }
+
+ function append(group,target,plan){
+  let {data:d,worldId,world}=group;
+  let old=plan.rooms.get(target);
+  if(!old&&!group.manualTarget&&d.opKey){
+   const fresh=[...plan.rooms.values()].filter(r=>r.opKey===d.opKey&&compatible(r,d,group.owner)&&!archive.conversations.some(o=>o.id===r.id));
+   if(fresh.length===1)old=fresh[0];
+  }
+  if(old&&!compatible(old,d,group.owner))throw Error('会话归属有冲突，请为「'+d.title+'」选择新建。');
+  if(old?.user&&d.user&&old.user!==d.user&&!d.people.includes(old.user)){
+   const change=n=>n===d.user?old.user:n;
+   d={...d,user:old.user,people:d.people.map(change),records:d.records.map(m=>({...m,sender:change(m.sender)}))};
+  }
+  if(old){
+   // Match previous spellings only within a verified conversation, without guessing from dialogue.
+   const aliases=new Map();
+   if(old.type==='direct'){
+    const a=rawActors(old),b=rawActors(d);
+    if(a.length===1&&b.length===1&&a[0]!==b[0])aliases.set(b[0],a[0]);
+   }
+   for(const name of d.people){
+    if(name===d.user)continue;
+    const match=old.people.filter(v=>v!==old.user&&cleanLabel(v)===name);
+    if(match.length===1&&match[0]!==name&&!d.people.includes(match[0]))aliases.set(name,match[0]);
+   }
+   if(aliases.size){
+    const map=n=>aliases.get(n)||n;
+    d={...d,people:d.people.map(map),records:d.records.map(m=>({...m,sender:map(m.sender)}))};
+   }
+  }
+  const incoming={...d,bindings:{}},rebind={};
+  for(const name of d.people){
+   const self=d.user===name,existing=old?.bindings?.[self?old.user:name];
+   const role=group.roles.find(r=>r.name===name||r.name===worldName(name,world))||(group.type==='direct'&&!self?group.owner:null);
+   const pid=(!role?.changed&&existing)||plan.profile(role?.name||name,self,worldId,world,role).id;
+   if(existing&&existing!==pid)Object.defineProperty(rebind,name,{value:pid,enumerable:true});
+   Object.defineProperty(incoming.bindings,name,{value:pid,enumerable:true,configurable:true,writable:true});
+  }
+  if(old){
+   plan.route(group,old.id,old);
+   if(!old.opKey&&d.opKey){
+    old={...old,opKey:d.opKey,opWorld:worldId};plan.rooms.set(old.id,old);plan.fixes++;
+   }
+   for(const n of d.people)if(!Object.hasOwn(old.bindings||{},n))Object.defineProperty(rebind,n,{value:incoming.bindings[n],enumerable:true});
+   if(Object.keys(rebind).length){
+    old={...old,bindings:{...old.bindings,...rebind}};plan.rooms.set(old.id,old);plan.fixes++;
+   }
+   const mins=new Map();
+   for(const r of old.records)if(r.day&&r.time&&r.kind==='message'){
+    const key=stamp(r,old.user);if(!mins.has(key))mins.set(key,[]);mins.get(key).push(r.time);
+   }
+   const records=d.records.map(r=>{
+    if(!r.day||!r.time)return r;
+    const q=mins.get(stamp(r,d.user));if(!q)return r;
+    let i=q.indexOf(r.time);if(i<0)i=q.findIndex(t=>t.length===5||r.time.length===5);
+    if(i<0)return r;
+    return {...r,time:q.splice(i,1)[0]};
+   });
+   const v=ArchiveLibraryModel.mergeConversation(old,{...incoming,records});
+   plan.dup+=v.duplicates;plan.add+=v.inserted;plan.merged++;
+   if(v.inserted){
+    const next={...v.conversation,opKey:old.opKey||d.opKey,opWorld:old.opWorld||worldId};
+    plan.rooms.set(old.id,next);
+    if(plan.org.stars?.[old.id])plan.org.stars={...plan.org.stars,[old.id]:Date.now()};
+    const last=plan.positions.get(old.id)??(active?.id===old.id?firstVisible():lastPosition(old.id));
+    plan.positions.set(old.id,v.oldToNew[last]??0);
+    plan.org.favorites=ArchiveLibraryModel.remapFavorites(plan.org.favorites,old.id,v.oldToNew);
+   }
+  }else{
+   const id=uid(),room={...incoming,id,importTitle:d.title};
+   plan.rooms.set(id,room);plan.add+=room.count;plan.created++;
+   plan.route(group,id,null);
+  }
+ }
+ function translated(pkg,counts){
+  if(!Array.isArray(pkg.documents))throw Error('未找到拆信室选文。');
+  const conversations=[],entries=[];
+  for(const d of pkg.documents){
+   const kind=({'角色日记':'diary','角色月记':'monthly','背包':'item'})[d?.category];
+   if(Object.hasOwn(kinds,kind)&&Array.isArray(d.entries)){
+    for(const e of d.entries)entries.push({...e,kind,roleKey:d.roleKey||'',owner:d.characters?.[0]||d.title,world:d.world,worldId:d.worldId,folderWorld:d.folderWorld,folderRole:d.folderRole});
+   }else if(['私聊','群聊'].includes(d?.category)&&Array.isArray(d.messages)){
+    conversations.push({...d,messages:d.messages.map(m=>({body:m.text,sender:m.sender,senderId:m.senderId,date:m.day,time:m.time,role:m.senderId==='__user__'?'self':m.senderId==='__system__'?'system':'role'}))});
+   }else counts.skip++;
+  }
+  return {format:'owlpost-archive-import',version:1,conversations,entries};
+ }
+ const manualChat=/^标题：[^\r\n]+\r?\n会话类型：(私聊|群聊)\r?\n场景：([^\r\n]+)\r?\n用户：我\r?\n消息数量：(\d+)/;
+ function fromText(file,text){
+  const [,category,world,total]=manualChat.exec(text);
+  const parsed=ArchiveText.parse(file.name,text),messages=parsed.records.filter(m=>m.kind==='message').map(m=>({sender:m.sender,body:m.body,date:m.day,time:m.time,role:m.sender==='我'?'self':m.sender==='系统'?'system':'role'}));
+  if(messages.length!==Number(total))throw Error('对话条数不一致，请选择原始分篇文件或使用档案 JSON。');
+  return {format:'owlpost-archive-import',version:1,conversations:[{title:parsed.title,category,world,messages}],entries:[]};
+ }
+ /*__PRIVATE_END__*/
+ async function readFiles(files,context){
+  const groups=new Map(),rows=[],counts={skip:0};
+  for(const file of files){
+   if(file.size>100*1024*1024)throw Error('单个文件超过 100 MiB，请分批导出。');
+   const raw=await ArchiveText.decode(file),text=raw.replace(/^\uFEFF/,'').trimStart();
+   let pkg;
+   if(text.startsWith('OP资料 · '))pkg=readNotes(text);
+   /*__PRIVATE_START__*/else if(OPFeatures.enabled&&manualChat.test(text))pkg=fromText(file,text);/*__PRIVATE_END__*/
+   else if(/\.json$/i.test(file.name)||file.type==='application/json'){
+    try{pkg=JSON.parse(text)}catch{throw Error('JSON 文件不完整，请重新导出。')}
+   }else throw Error('请将普通对话文字与资料文件分开选择。');
+   if(pkg?.version!==1)throw Error('请选择拆信室导出的兼容资料文件。');
+   /*__PRIVATE_START__*/
+   if(!OPFeatures.enabled&&['owlpost-selected-text','owlpost-archive-import','chat-archive-backup'].includes(pkg.format))throw Error('请选择日记、月记与背包的资料文件。');
+   if(pkg.format==='owlpost-selected-text')pkg=translated(pkg,counts);
+   if(['owlpost-archive-import','chat-archive-backup'].includes(pkg.format)){
+    const incoming=pkg.format==='chat-archive-backup'?legacy(pkg):pkg.conversations;
+    if(!Array.isArray(incoming))throw Error('会话包格式有误。');
+    for(const r of incoming){const g=chat(r);if(g)rows.push(g);else counts.skip++}
+    if(pkg.format==='chat-archive-backup')continue;
+   }else
+   /*__PRIVATE_END__*/
+   if(!['owlpost-keepsakes','chat-archive-keepsakes'].includes(pkg.format))throw Error('请选择拆信室导出的日记、月记与背包资料。');
+   if(!Array.isArray(pkg.entries))throw Error('资料缺少条目。');
+   for(const r of pkg.entries)readEntry(r,groups,pkg.owner,counts);
+  }
+  rows.push(...groups.values());
+  if(!rows.length)throw Error('本批没有兼容的记录，未更改档案。');
+  if(context.worldId&&context.worldId!==worldId())throw Error('当前世界已切换，请重新选择文件。');
+  review(rows,context,counts);
+ }
+ async function intercept(files,context){
+  let special=files.some(f=>/\.json$/i.test(f.name)||f.type==='application/json');
+  if(!special)for(const f of files)if(/\.(txt|md|markdown)$/i.test(f.name)&&(/^\s*OP资料 · /.test(await f.slice(0,100).text())/*__PRIVATE_START__*/||OPFeatures.enabled&&manualChat.test((await f.slice(0,4096).text()).trimStart())/*__PRIVATE_END__*/)){special=true;break}
+  if(!special)return false;
+  try{await readFiles(files,context)}catch(e){const {body,actions}=dialog('导入预览');body.append(node('p','help',e.message||'这批资料无法识别。'));actions.append(button('关闭',closeModal,'button outline'))}
+  return true;
+ }
+
+ const origLabel=v=>v==='gift'?'你赠送':v==='owned'?'角色原有':'来源待确认';
+ const original=v=>['inserted','你赠送','gift'].includes(v)?'gift':['rummage','角色原有','owned'].includes(v)?'owned':'unknown';
+ const sourceRole=(world,name,id)=>JSON.stringify(id?[world,'id',id]:[world,nameKey(name)]);
+ const variant=(id,raw)=>id?.endsWith('_future')||raw?.endsWith('（未来）')?'未来':id?.endsWith('_cursed_child')?'被诅咒的孩子':id?.endsWith('_nineteen')?'战后十九年':'';
+ const identity=(g,name)=>g.entries?{key:g.roleKey,rawName:g.rawName}:g.actors.get(name)||{rawName:name};
+ const folderBy=id=>organizer.groups.find(f=>f.id===id);
+ const amount=g=>g.entries?.length||g.data?.count||0;
+ function rootFor(id){
+  /*__PRIVATE_START__*/
+  const old=folderBy(id),up=old&&folderBy(old.parentId);
+  if(up&&!old.opLevel&&['群聊','私聊'].includes(old.name)&&archive.conversations.some(c=>c.opWorld&&folderOf(c)===id&&c.scene===up.name))id=up.parentId||'';
+  /*__PRIVATE_END__*/
+  const seen=new Set();
+  while(id&&folderBy(id)?.opLevel&&!seen.has(id)){seen.add(id);id=folderBy(id).parentId||''}
+  return id||'';
+ }
+ function matchingIndex(){
+  const loc=profileIndex(),idx=new Map();
+  for(const p of archive.profiles){
+   if(p.me)continue;
+   const names=new Set([realName(p.opRoleKey,''),p.originalName,...p.aliases||[]].filter(Boolean));
+   idx.set(p.id,{p,names,where:loc.get(p.id),chats:new Set()});
+  }
+  for(const c of archive.conversations)for(const [n,id] of Object.entries(c.bindings||{})){
+   const it=idx.get(id);if(!it||!n||n===c.user||c.userAliases?.includes(n)||ArchiveText.systemName.test(n))continue;
+   it.names.add(n);if(c.type==='direct')it.chats.add(c);
+  }
+  return [...idx.values()];
+ }
+ function findProfile(role,index,multiple){
+  const {worldId,sourceId,key,line}=role;
+  const source=realName(sourceId,role.rawName||role.name);
+  const norm=n=>nameKey(worldName(n,line.world)).replace(/\(未来\)$/,'（未来）');
+  const future=role.variant==='未来'||variant(sourceId,source)==='未来';
+  const eligible=[];
+  for(const {p,names,where,chats} of index){
+   if(p.opWorld&&p.opWorld!==worldId||p.opRoleKey&&sourceId&&p.opRoleKey!==sourceId)continue;
+   const bound=p.opWorld===worldId&&(p.opIdentity===key||sourceId&&p.opRoleKey===sourceId);
+   const folders=[...where.parents].map(folderBy).filter(Boolean);
+   const scoped=!!p.opWorld||folders.some(f=>f.id===line.dest||f.name===line.world||f.opWorld===worldId)||[...chats].some(c=>c.scene===line.world||c.opWorld===worldId);
+   if(!bound){
+    if(!scoped&&(folders.some(f=>f.opWorld||/^(魔镜[·・]|家园[·・]|霍格沃茨$)/.test(f.name))||[...chats].some(c=>!sameWorld(c,{opWorld:worldId,scene:line.world}))))continue;
+    if(!scoped&&(multiple&&worldId!=='hogwarts'&&line.world!=='霍格沃茨'||/^(魔镜[·・]|家园[·・])/.test(line.world)))continue;
+    const observed=[...names,p.name].filter(Boolean);
+    if(future!==!!(p.opVariant==='未来'||p.opRoleKey?.endsWith('_future')||observed.some(n=>/[（(]未来[）)]$/.test(n))))continue;
+    if(!observed.some(n=>norm(n)===norm(source)))continue;
+    const original=[...names].some(n=>norm(n)===norm(source));
+    if(!original&&names.size&&[...names].some(n=>Object.values(canon).some(v=>norm(n)===norm(v))))continue;
+   }
+   eligible.push({id:p.id,rank:(bound?8:0)+(scoped?4:0)+(chats.size?2:0)+(line.dest&&where.ids.has(line.dest)?1:0)});
+  }
+  eligible.sort((a,b)=>b.rank-a.rank);
+  if(eligible.length>1&&eligible[0].rank===eligible[1].rank){role.ambiguous=true;return ''}
+  return eligible[0]?.id||''
+ }
+ function prepare(rows,folder){
+  const index=matchingIndex(),lines=new Map(),roles=new Map();
+  const labels=new Map();
+  const worldsByName=new Map(),knownIds=new Map();
+  const remember=(world,name,id)=>{
+   if(!id)return;
+   const k=sourceRole(world,name);if(!knownIds.has(k))knownIds.set(k,new Set());knownIds.get(k).add(id)
+  };
+  for(const p of archive.profiles)remember(p.opWorld,realName(p.opRoleKey,p.name),p.opRoleKey);
+  for(const g of rows){
+   const names=g.entries?[g.who]:g.data.people.filter(n=>n!==g.data.user);
+   for(const n of names){const src=identity(g,n);remember(g.worldId,src.rawName||n,src.key)}
+  }
+  for(const g of rows){
+   const names=g.entries?[g.who]:g.data.people.filter(n=>n!==g.data.user);
+   for(const name of names){
+    const k=nameKey(name);if(!worldsByName.has(k))worldsByName.set(k,new Set());
+    worldsByName.get(k).add(g.worldId);
+   }
+  }
+  for(const g of rows)if(g.worldId!==g.world)labels.set(g.world,g.worldId);
+  for(const p of archive.profiles)if(p.opWorld&&p.opLabel&&!labels.has(p.opLabel))labels.set(p.opLabel,p.opWorld);
+  for(const g of rows){
+   if(g.worldId===g.world&&labels.has(g.world)){g.worldId=labels.get(g.world);if(g.data)g.data.opWorld=g.worldId}
+   let line=lines.get(g.worldId);
+   if(!line){
+
+    const title=g.folderWorld||g.world;
+    const dest=folderBy(autoDirectory(folder,{title,id:g.worldId}));
+    line={id:g.worldId,world:g.world,title:dest?.name||title,dest:dest?.id||'',on:true,rows:[]};lines.set(g.worldId,line);
+   }
+   g.line=line;line.rows.push(g);g.on=true;
+   g.type=g.entries?g.kind:g.data.type;
+   g.label=kinds[g.kind]||(g.type==='direct'?'私聊':'群聊');
+   const people=new Set(g.entries?[g.who]:g.data.people.filter(n=>n!==g.data.user&&!ArchiveText.systemName.test(n)));
+
+   g.roles=[...people].map(name=>{
+    const src=identity(g,name),rawName=src.rawName||name,known=knownIds.get(sourceRole(g.worldId,rawName));
+    const sourceId=src.key||(known?.size===1?[...known][0]:'');
+    const key=sourceRole(g.worldId,rawName,sourceId);
+    let role=roles.get(key);
+    if(!role){
+     role={key,rawName,sourceId,variant:variant(sourceId,rawName),worldId:g.worldId,name,line,title:name,mode:'off',rows:[],alias:'',dest:''};
+     role.auto=findProfile(role,index,worldsByName.get(nameKey(name))?.size>1);
+     role.dest=role.auto;
+     const p=archive.profiles.find(p=>p.id===role.auto);
+     if(p)role.title=profileName(p);
+     roles.set(key,role);
+    }
+    if(g.who===name&&g.folderRole&&g.folderRole!==name)role.alias=g.folderRole;
+    role.rows.push(g);return role;
+   });
+   g.owner=g.roles.find(r=>r.name===g.who)||g.roles[0];
+   if(g.type==='direct'&&g.folderRole&&g.folderRole!==g.who&&g.owner)g.owner.alias=g.folderRole;
+   /*__PRIVATE_START__*/
+   if(g.data){
+    if(g.type==='group')g.sameTitle=rows.some(x=>x!==g&&x.data?.type==='group'&&x.worldId===g.worldId&&nameKey(x.data.title)===nameKey(g.data.title));
+    g.auto=autoTarget(g,folder);g.target=g.auto
+   }
+   /*__PRIVATE_END__*/
+  }
+  const notesOnly=rows.every(g=>g.entries)&&!OPFeatures.enabled;
+  return {rows,folder,lines,roles,notesOnly,existingOnly:notesOnly,regroup:true,origin:'',types:new Set(rows.map(g=>g.type))};
+ }
+ function selected(state){
+  const included=[...state.roles.values()].some(r=>r.mode==='include');
+  return state.rows.filter(g=>(!state.existingOnly||g.owner?.dest)&&g.on&&g.line.on&&state.types.has(g.type)&&!g.roles.some(r=>r.mode==='exclude')&&(!included||g.roles.some(r=>r.mode==='include')))
+    .map(g=>g.type==='item'&&state.origin?{...g,entries:g.entries.filter(r=>r.origin===state.origin)}:g).filter(g=>amount(g));
+ }
+ function makePlan(state){
+  const {folder}=state;
+  const plan={folder,rooms:new Map(archive.conversations.map(r=>[r.id,r])),profiles:new Map(archive.profiles.map(p=>[p.id,p])),
+    org:{...organizer,groups:[...organizer.groups],assignments:{...organizer.assignments}},positions:new Map(),created:0,merged:0,add:0,dup:0,saved:0,conflict:0,moved:0,fixes:0,folders:0,owners:new Set(),oldFolders:new Set()};
+  const byName=new Map();
+  plan.profile=(name,me,worldId,world,who)=>{
+   const key=me?'@self':who?.key||sourceRole(worldId,name);
+   if(byName.has(key))return plan.profiles.get(byName.get(key));
+   const role=state.roles.get(key);
+   let p=me?[...plan.profiles.values()].find(r=>r.me):plan.profiles.get(role?.dest);
+   if(!p){
+    if(state.existingOnly)throw Error('未找到已有角色，已停止写入。');
+    const title=role?.title.trim()||name;
+    p={id:uid(),name:title,me,aliases:title===name?[]:[name],opIdentity:key,opRoleKey:role?.sourceId||'',opVariant:role?.variant||'',opWorld:me?'':worldId,opLabel:me?'':world};
+    plan.profiles.set(p.id,p);
+   }
+   if(!me&&role&&(!p.opWorld||!p.opRoleKey&&role.sourceId)){
+    p={...p,opIdentity:key,opWorld:worldId,opLabel:world,opRoleKey:role.sourceId,opVariant:role.variant};plan.profiles.set(p.id,p);plan.fixes++;
+   }
+   byName.set(key,p.id);return p;
+  };
+  function directory(parent,name,level,info){
+   let f=plan.org.groups.find(x=>(x.parentId||'')===parent&&x.name===name&&(!x.opLevel||x.opLevel===level)&&(!x.opWorld||x.opWorld===info.opWorld)&&(!info.opProfile||!x.opProfile||x.opProfile===info.opProfile));
+   if(!f){
+    const taken=label=>plan.org.groups.some(x=>(x.parentId||'')===parent&&x.name===label);
+    let title=name,i=2;while(taken(title))title=name+'（'+(i++)+'）';
+    f={id:uid(),name:title,parentId:parent,opLevel:level,...info};plan.org.groups.push(f);plan.folders++;
+   }else if(info.opProfile&&!f.opProfile){
+    const i=plan.org.groups.indexOf(f);plan.org.groups[i]={...f,...info};plan.fixes++;
+   }
+   return f.id;
+  }
+  plan.parent=(g,p,leaf)=>{
+   const line=g.line;
+   const title=line.title.trim()||g.world;
+   const base=g.type==='group'?(state.groupFolder??folder):folder;
+   const top=line.dest||(folderBy(base)?.name===title&&(!folderBy(base).opWorld||folderBy(base).opWorld===g.worldId)?base:directory(base,title,'world',{opWorld:g.worldId}));
+   if(p&&p.opFolder!==top){
+    plan.profiles.set(p.id,{...plan.profiles.get(p.id),opFolder:top});plan.fixes++;
+   }
+   return top;
+  };
+  /*__PRIVATE_START__*/
+  plan.route=(g,id,old)=>{
+   const here=old?folderBy(folderOf(old)):null,up=here&&folderBy(here.parentId);
+   const legacy=!!(old?.opWorld&&here&&!here.opLevel&&up&&up.name===g.world&&['群聊','私聊'].includes(here.name));
+   if(g.type==='group'){
+    // Reuse the same world directory as direct messages, keeping group membership separate.
+    // Rehome older unfiled OwlPost rooms on replay, leaving manual folder choices alone.
+    if(old&&!g.line.changed&&(!state.regroup||here&&!legacy||!old.opWorld))return;
+    const parent=plan.parent(g,null,false);
+    if(plan.org.assignments[id]!==parent){
+     plan.org.assignments[id]=parent;
+     if(old){plan.moved++;if(legacy)plan.oldFolders.add(here.id)}
+    }
+    return
+   }
+   if(old&&(!state.regroup||!old.opWorld&&!g.line.changed||(!legacy&&!here?.opLevel&&!g.line.changed&&!g.owner?.changed)))return;
+   if(old&&here?.opLevel&&!g.line.changed&&!g.owner?.changed)return;
+   if(legacy&&!up.opLevel){
+    const i=plan.org.groups.findIndex(f=>f.id===up.id);
+    if(i>=0)plan.org.groups[i]={...plan.org.groups[i],opLevel:'world',opWorld:g.worldId};
+   }
+   let parent=g.type==='group'?(state.groupFolder??folder):folder;
+   if(g.type==='direct'){
+    const owner=g.owner,link=owner&&!owner.changed&&plan.profiles.get(old?.bindings?.[owner.name]);
+    const p=owner?(link||plan.profile(owner.name,false,g.worldId,g.world,owner)):null;parent=plan.parent(g,p,true);
+   }
+   if((plan.org.assignments[id]||'')!==parent){
+    if(parent)plan.org.assignments[id]=parent;else delete plan.org.assignments[id];
+    if(old){plan.moved++;if(legacy)plan.oldFolders.add(here.id)}
+   }
+  };
+  /*__PRIVATE_END__*/
+  return plan;
+ }
+ async function save(chosen,state){
+  const plan=makePlan(state);
+  for(const g of chosen.filter(g=>g.entries)){
+   const p=plan.profile(g.who,false,g.worldId,g.world,g.owner);
+   if(!p||p.me)throw Error('请检查资料归属。');
+   plan.owners.add(p.id);
+   if(!g.owner?.dest||g.line.changed||p.opFolder==null&&!archive.conversations.some(c=>Object.values(c.bindings||{}).includes(p.id)))plan.parent(g,p,false);
+   const items=[...p.keepsakes||[]];
+   for(const r of g.entries){
+    const same=x=>x.kind===r.kind&&x.date===r.date;
+    const equal=x=>same(x)&&(r.kind!=='item'||x.title===r.title)&&x.body.trim()===r.body.trim();
+    const duplicate=items.find(equal);
+    if(duplicate){
+     if(r.kind==='item'&&r.origin!=='unknown'&&(!duplicate.origin||duplicate.origin==='unknown')){
+      items[items.indexOf(duplicate)]={...duplicate,origin:r.origin};plan.fixes++;
+     }
+     plan.dup++;continue;
+    }
+    if(r.kind!=='item'){
+     const existing=J.current(items).find(same);
+     if(existing){
+      const old=existing.body.trim(),part=r.body.trim();
+      if(('\n\n'+old+'\n\n').includes('\n\n'+part+'\n\n')){plan.dup++;continue}
+      const next=old+'\n\n'+part;
+      if(next.length>500000)throw Error('同日合并后正文过长，未保存本批。');
+      items[items.indexOf(existing)]={...existing,body:next,updatedAt:Date.now()};plan.conflict++;plan.saved++;continue;
+     }
+    }
+    items.push(r);plan.saved++;
+   }
+   plan.profiles.set(p.id,{...plan.profiles.get(p.id),keepsakes:items});
+  }
+  /*__PRIVATE_START__*/
+  for(const g of chosen.filter(g=>g.data))append(g,g.target,plan);
+  for(const id of plan.oldFolders){
+   const i=plan.org.groups.findIndex(f=>f.id===id);
+   if(i<0||Object.values(plan.org.assignments).includes(id)||plan.org.groups.some(f=>f.parentId===id))continue;
+   const f=plan.org.groups[i];
+   if(Object.keys(f).every(k=>['name','id','parentId'].includes(k))&&!plan.org.pins?.['folder:'+id])plan.org.groups.splice(i,1);
+  }
+  /*__PRIVATE_END__*/
+  const hasChanges=plan.add||plan.saved||plan.moved||plan.folders||plan.fixes;
+  const result={links:[...plan.owners],info:'所有记录均已存在，跳过 '+plan.dup+' 条。',tab:chosen.every(g=>g.type==='group')?'group':'direct'};
+  if(!hasChanges)return result;
+  const next={...archive,profiles:[...plan.profiles.values()],conversations:[...plan.rooms.values()]};
+  const org=ArchiveOrganization.normalize(next,plan.org);
+  const ok=await writeTogether([['archive',next],['organizer',org]],{type:'import',label:'追加与整理外部资料'});
+  if(!ok)throw Error('本机存储失败，未写入。请检查可用空间。');
+  archive=next;organizer=org;
+  for(const [id,pos] of plan.positions)remember(id,pos);
+  result.info=/*__PRIVATE_START__*/'新增 '+plan.add+' 条消息，整理 '+plan.moved+' 段旧对话。'+/*__PRIVATE_END__*/'写入 '+plan.saved+' 条资料，跳过 '+plan.dup+' 条重复。可在首页撤回本批。';
+  return result;
+ }
+ function shortcuts(parent,profile,kindList=Object.keys(kinds)){
+  if(!profile)return 0;
+  const items=J.current(profile.keepsakes||[]);let n=0;
+  for(const kind of kindList){
+   const count=items.filter(x=>x.kind===kind).length;if(!count)continue;
+   const label=kinds[kind]+' · '+count+(kind==='item'?' 件':' 篇');
+   const b=button(label,()=>{const owner={type:'role',id:profile.id,worldId:worldId()};journals.activateOwner(owner);journals.show(owner,kind)},'button outline op-shortcut');
+   b.dataset.opKind=kind;parent.append(b);n++;
+  }
+  return n;
+ }
+ function renderLinks(container,keys,filter){
+  if(tab!=='direct')return false;
+  const index=profileIndex(),linked=new Set(archive.conversations.filter(c=>c.type==='direct').flatMap(c=>Object.values(c.bindings||{})));
+  let any=false;
+  for(const p of archive.profiles){
+   if(p.me||linked.has(p.id)||!J.current(p.keepsakes||[]).length)continue;
+   const x=index.get(p.id);
+   if(filter?![profileName(p),...p.aliases||[]].some(n=>nameKey(n).includes(nameKey(filter))):!(x.ids.has(storyFolder)||!storyFolder&&!x.ids.size))continue;
+   const key='profile:'+p.id,title=profileName(p);
+   const row=node('div','library-item op-document'),on=librarySelection?.has(key);
+   row.dataset.profileKey=key;
+   const go=()=>librarySelection?toggleLibraryKey(key):showRole(p);
+   if(librarySelection){
+    const check=button(on?'✓':'',go,'library-check');
+    check.setAttribute('aria-label','选择资料「'+title+'」');check.setAttribute('aria-pressed',String(!!on));
+    row.classList.toggle('selected',!!on);row.append(check)
+   }
+   const open=button('',go,'conversation'),copy=node('span');
+   copy.append(node('strong','conversation-name',title),node('span','conversation-preview','角色资料 · '+J.current(p.keepsakes||[]).length+' 条'+(filter?' · '+shortPath(x,''):'')));
+   open.append(avatar(p.name,p),copy);
+   const more=button('⋯',()=>librarySelection?go():mergeRoleDialog(p,storyFolder),'library-more');
+   more.setAttribute('aria-label','合并资料 '+title);row.append(open,more);keys.push(key);
+   container.append(row);any=true
+  }
+  const p=archive.profiles.find(x=>x.id===folderBy(storyFolder)?.opProfile);
+  if(p&&!librarySelection&&!filter){
+   const bar=node('div','op-quick');if(shortcuts(bar,p)){container.append(bar);any=true}
+  }
+  return any
+ }
+ function visible(item){
+  if(tab!=='group'||item.kind!=='folder'||!item.value.opLevel)return true;
+  return archive.conversations.some(c=>c.type==='group'&&ArchiveLibraryModel.folderPath(organizer.groups,folderOf(c)).some(f=>f.id===item.id));
+ }
+ function done(result,resume){
+
+  const d=dialog('导入完成');d.body.append(node('p','help',result.info));
+  if(result.links.length){
+   d.body.append(node('h3','op-subhead','查看日记、月记与背包'));
+   const search=node('input','op-input');search.type='search';search.placeholder='检索本次导入的角色';
+   const list=node('div','op-stack');
+   function draw(){list.replaceChildren();
+    for(const id of result.links){
+     const p=archive.profiles.find(x=>x.id===id);if(!p||!nameKey(p.name+(p.opLabel||'')).includes(nameKey(search.value)))continue;
+     const row=node('div','op-box');row.append(node('strong','',p.name),node('small','help',' · '+([p.opLabel,p.opVariant].filter(Boolean).join(' · ')||'已归入角色')));
+     const links=node('div','op-quick');shortcuts(links,p);row.append(links);list.append(row);
+    }}
+   search.oninput=draw;draw();d.body.append(search,list);
+  }
+  if(resume)d.actions.append(button(resume.label,resume.run,'button outline'));
+  d.actions.append(button('完成',closeModal,'button primary'));
+ }
+ function suspect(c){
+  return c.type==='direct'&&c.opWorld&&new Set(c.records.filter(m=>m.kind==='message'&&m.sender&&m.sender!==c.user&&!ArchiveText.systemName.test(m.sender)).map(m=>cleanLabel(m.sender))).size>1;
+ }
+ // Flatten only generated paths for display. Never change the stored undo snapshots.
+ function railOrg(){
+  const groups=organizer.groups,assignments={...organizer.assignments},hide=new Set();
+  for(const c of archive.conversations){
+   if(c.type!=='direct'||!c.opWorld)continue;
+   const a=folderBy(assignments[c.id]),b=a&&folderBy(a.parentId),w=b&&folderBy(b.parentId);
+   if(a?.opLevel==='chat'&&b?.opLevel==='role'&&w?.opLevel==='world')assignments[c.id]=w.id;
+  }
+  for(const f of groups){
+   const parent=folderBy(f.parentId);
+   if(f.opLevel==='world'&&parent&&f.name===parent.name&&(!parent.opWorld||parent.opWorld===f.opWorld)&&!groups.some(k=>k.parentId===f.id&&k.opLevel!=='role')){
+    for(const [id,key] of Object.entries(assignments))if(key===f.id)assignments[id]=parent.id;
+    if(!groups.some(k=>k.parentId===f.id))hide.add(f.id);
+   }
+  }
+  const used=new Set(Object.values(assignments));
+  for(const level of ['chat','role'])for(const f of groups){
+   if(f.opLevel===level&&!used.has(f.id)&&!groups.some(g=>g.parentId===f.id&&!hide.has(g.id)))hide.add(f.id);
+  }
+  for(const f of groups){
+   const parent=folderBy(f.parentId);
+   if(f.opLevel==='world'&&parent&&f.name===parent.name&&!used.has(f.id)&&!groups.some(k=>k.parentId===f.id&&!hide.has(k.id)))hide.add(f.id);
+  }
+  return {...organizer,groups:groups.filter(f=>!hide.has(f.id)),assignments,hide};
+ }
+ function profileIndex(){
+  const org=railOrg(),index=new Map(archive.profiles.map(p=>[p.id,{ids:new Set(),parents:new Set()}]));
+  const add=(id,key)=>{const x=index.get(id);if(!x)return;
+   if(key&&!folderBy(key))return;
+   if(org.hide.has(key)&&folderBy(key)?.opLevel==='world')key=folderBy(key).parentId;
+   x.ids.add(key||'');for(const f of ArchiveLibraryModel.folderPath(organizer.groups,key||''))x.parents.add(f.id);
+  };
+  for(const p of archive.profiles)if(p.opFolder||p.opFolder==='')add(p.id,p.opFolder);
+  for(const f of organizer.groups)if(f.opLevel==='role'&&f.opProfile)add(f.opProfile,f.parentId);
+  for(const c of archive.conversations)for(const id of Object.values(c.bindings||{})){
+   if(c.type==='group'&&!org.assignments[c.id]&&index.get(id)?.ids.size)continue;
+   add(id,org.assignments[c.id]);
+  }
+  for(const p of archive.profiles){
+   const x=index.get(p.id);
+   if(!x.ids.size&&p.opWorld){
+    const w=org.groups.filter(f=>f.opLevel==='world'&&f.opWorld===p.opWorld);
+    if(w.length===1)add(p.id,w[0].id);
+   }
+   x.path=[...new Set([...x.ids].map(k=>folderBy(k)?.name||'档案库'))].join('、')||p.opLabel||'未归入文件夹';
+
+   if(p.me)x.path='';
+  }
+  return index;
+ }
+ // Only refile imported rooms that have a recorded world and no current folder.
+ function looseGroups(){
+  return archive.conversations.filter(c=>c.type==='group'&&c.opWorld&&c.scene?.trim()&&!folderOf(c))
+ }
+ async function organizeOldGroups(){
+  if(libraryBusy||librarySelection||storyFolder||tab!=='group')return;
+  const rows=looseGroups();if(!rows.length)return;
+  const plan=makePlan({folder:'',groupFolder:'',roles:new Map()});
+  for(const c of rows){
+   const line={title:c.scene.trim(),id:c.opWorld};
+   line.dest=autoDirectory('',line);
+   plan.org.assignments[c.id]=plan.parent({line,type:'group',world:line.title,worldId:line.id},null);
+  }
+  await saveLibraryOrganizer(ArchiveOrganization.normalize(archive,plan.org),'已按世界线整理 '+rows.length+' 个群聊');
+ }
+
+ function worldName(name,world){
+  const s=String(name||''),suffix=s.match(/[（(]([^（）()]+)[）)]$/)?.[1];
+  if(!suffix)return cleanLabel(s);
+  const w=String(world||'').replace(/^(魔镜|家园)[·・]/,'').replace(/[·・]\d{4}$/,'');
+  if(w===suffix)return s.slice(0,-suffix.length-2);
+  return s;
+ }
+ function displayVariant(name,world,key,v){
+  const text=worldName(name,world);
+  if((key?.endsWith('_future')||v==='未来')&&!text.includes('未来')&&!(world||'').includes('未来'))return text+'（未来）';
+  return text
+ }
+ function roomName(room){return room.type==='direct'&&room.opWorld?displayVariant(room.title,room.scene,room.opKey):room.title}
+ function profileName(p){return p.opWorld?displayVariant(p.name,p.opLabel,p.opRoleKey,p.opVariant):p.name}
+ function leaf(room){return folderBy(railOrg().assignments[room.id])?.name||'档案库'}
+ function shortPath(x,k){
+  const ids=[...x.ids];
+  if(k&&ids.includes(k))return folderBy(k)?.name||'档案库';
+  const inScope=k?ids.filter(id=>ArchiveLibraryModel.folderPath(organizer.groups,id).some(f=>f.id===k)):ids;
+  const names=[...new Set((inScope.length?inScope:ids).map(id=>folderBy(id)?.name||'档案库'))];
+  return names.length?names[0]+(names.length>1?' 等 '+names.length+' 个目录':''):x.path
+ }
+ function starOrder(a,b){
+  const pins=organizer.pins||{},stars=organizer.stars||{};
+  if(pins[a.key]||pins[b.key])return Number(!!pins[b.key])-Number(!!pins[a.key]);
+  return (stars[b.id]||0)-(stars[a.id]||0)
+ }
+ function star(parent,c){
+  const span=node('span','op-star');
+  span.innerHTML='<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" fill="none"><path d="M11 3.3Q12 1.6 13 3.3L15.5 8L21 9Q22.7 9.3 21.4 10.8L17.5 14.8L18.2 20.2Q18.5 22 16.7 21.2L12 18.8L7.3 21.2Q5.5 22 5.8 20.2L6.5 14.8L2.6 10.8Q1.3 9.3 3 9L8.5 8Z"/></svg>';
+  span.setAttribute('role','button');span.tabIndex=0;span.setAttribute('aria-pressed',String(!!organizer.stars?.[c.id]));
+  span.setAttribute('aria-label','星标 '+roomName(c));
+  span.addEventListener('pointerdown',e=>e.stopPropagation());
+  span.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();e.stopPropagation();span.click()}};
+  span.onclick=async e=>{
+   e.stopPropagation();e.preventDefault();
+   const stars={...organizer.stars},on=!stars[c.id];
+   if(on)stars[c.id]=Date.now();else delete stars[c.id];
+   await saveLibraryOrganizer({...organizer,stars},on?'已星标，排在置顶之后':'已取消星标');
+  };
+  parent.append(span)
+ }
+ function mergeShortcut(body,rows,p){
+  if(p.me)return;
+  const sets=new Map(),org=railOrg();
+  for(const {room:r} of rows){
+   if(r.type!=='direct'||actorSet(r).size>1)continue;
+   const k=org.assignments[r.id]||'';
+   if(!sets.has(k))sets.set(k,[]);sets.get(k).push(r)
+  }
+  for(const [folder,rooms] of sets){
+   if(rooms.length<2||new Set(rooms.map(r=>r.opWorld).filter(Boolean)).size>1||new Set(rooms.map(r=>r.opKey).filter(Boolean)).size>1)continue;
+   rooms.sort((a,b)=>Number(!!a.opKey)-Number(!!b.opKey));
+   body.append(button('合并私聊 · '+(folderBy(folder)?.name||'档案库')+' · '+rooms.length+' 个窗口',()=>mergeLibraryDialog(rooms.map(r=>'conversation:'+r.id)),'button outline'))
+  }
+ }
+
+ function review(rows,context,counts){
+  const initial=archive,base=organizer,world=worldId();
+  const lanes=[{kind:'direct',title:rows.some(g=>g.data?.type==='direct')?'个人聊天与资料':'角色资料',rows:rows.filter(g=>g.data?.type!=='group')},{kind:'group',title:'群聊',rows:rows.filter(g=>g.data?.type==='group')}].filter(x=>x.rows.length);
+  for(const lane of lanes){
+   lane.state=prepareLane(lane.rows,context.folder||'');lane.on=true;
+  }
+  let saving=false,approved=false;
+  function summary(g){
+   const chosen=selected(g.state),n=chosen.filter(x=>x.data).length,k=chosen.filter(x=>x.data&&x.target).length;
+   const text=[n?n+' 个会话':'',k?'接续旧聊天 '+k+' 个':'',n>k?'新建 '+(n-k)+' 个':'',...Object.entries(kinds).map(([key,label])=>{
+    const num=chosen.filter(r=>r.kind===key).reduce((s,r)=>s+amount(r),0);return num?label+' '+num:''
+   })].filter(Boolean);
+   return {chosen,text:text.join(' · ')||'未选择内容'}
+  }
+  function hub(prev){
+   const page=dialog(prev?'确认导入范围':'导入确认');modal.dataset.view='op-hub';
+   const {body,actions}=page;
+   const h=node('div','op-hub');body.append(h);
+   const tips=node('p','help',lanes.length>1?'可单选或同时导入。已匹配的聊天只补新记录。':rows.some(g=>g.data)?'已匹配的聊天只补新记录。点设置可调整导入内容。':'自动整理到对应角色，重复的资料会跳过。');
+   const report=node('p','help');report.setAttribute('role','status');
+   const commit=button('确认导入',async()=>{
+    if(saving||commit.disabled)return;
+    const extra=[...new Set(lanes.filter(l=>l.on&&l.state.notesOnly).flatMap(l=>selected(l.state).map(g=>g.owner)).filter(r=>r&&!r.dest))];
+    if(extra.length&&!approved){
+     const d=dialog('确认新建角色');
+     d.body.append(node('p','help','下面 '+extra.length+' 位没有选定已有角色。确认后会为他们新建资料，已有角色会照常补充。'));
+     for(const r of extra)d.body.append(node('div','op-new-role',(r.title||r.name)+' · '+(r.line.dest?storyLabel(r.line.dest):r.line.title)+(r.ambiguous?' · 有同名角色':'')));
+     d.actions.append(button('返回核对',backDialog,'button outline'),button('确认新建并导入',()=>{backDialog();approved=true;try{$('modalActions').querySelector('.primary').click()}finally{approved=false}},'button primary'));
+     return
+    }
+    saving=true;commit.disabled=true;commit.textContent='正在保存…';
+    try{
+     if(world!==worldId()||initial!==archive||base!==organizer)throw Error('档案已变化，请重新选择文件。');
+     const activeLanes=lanes.filter(l=>l.on&&selected(l.state).length);
+     const picked=activeLanes.flatMap(l=>selected(l.state));
+     if(!picked.length)throw Error('请至少选择一项内容。');
+     if(!OPFeatures.enabled&&picked.some(g=>g.data))throw Error('请重新解锁后再导入。');
+     const direct=activeLanes.find(l=>l.kind==='direct'),group=activeLanes.find(l=>l.kind==='group');
+     const state={...(direct||group).state,groupFolder:group?.state.folder};
+     const byRole=new Map(),targets=new Map();
+     for(const g of picked){
+      if(g.data&&g.target){
+       const unique=g.data.opKey||g.worldId+'|'+g.who;
+       if(targets.has(g.target)&&targets.get(g.target)!==unique)throw Error('多段聊天选中了同一窗口，请在内容页核对「'+g.who+'」。');
+       targets.set(g.target,unique)
+      }
+      for(const r of g.roles){
+       const prev=byRole.get(r.key);
+       if(prev?.changed&&r.changed&&(prev.dest!==r.dest||prev.title!==r.title))throw Error('两边对「'+r.name+'」的设置不同，请统一角色归属。');
+       if(!prev||r.changed||!prev.changed&&!prev.dest&&r.dest)byRole.set(r.key,r)
+      }
+     }
+     if(direct&&group)for(const l of group.state.lines.values()){
+      const main=direct.state.lines.get(l.id);
+      if(!l.changed&&main?.changed&&direct.state.folder===group.state.folder){l.dest=main.dest;l.title=main.title;l.changed=true}
+     }
+     const batch=picked.map(g=>({...g,roles:g.roles.map(r=>byRole.get(r.key)),owner:g.owner&&byRole.get(g.owner.key)}));
+     const result=await save(batch,state);
+     clearTimeout(positionTimer);closeModal();importContext=null;active=null;demo=[];selection=null;storyFolder=state.folder;tab=result.tab;$('search').value='';showRail();renderRail();renderReader();done(result);
+    }catch(e){report.textContent=e.message||'导入未完成。';commit.disabled=false;commit.textContent='确认导入'}finally{saving=false}
+   },'button primary');
+   function refresh(){
+    h.replaceChildren(tips);
+    
+    for(const lane of lanes){
+     const card=node('div','op-lane-item'),line=node('label','op-row'),tick=node('input','op-checkbox'),copy=node('div','op-grow');
+     const st=lane.state;
+     if(st.notesOnly){
+      const label=node('label','op-row op-limit'),ck=node('input','op-checkbox');
+      ck.type='checkbox';ck.checked=st.existingOnly;ck.dataset.existing='true';
+      ck.onchange=()=>{st.existingOnly=ck.checked;lane.on=true;refresh()};
+      const roles=[...st.roles.values()],n=roles.filter(r=>!r.dest).length;
+      label.append(ck,node('strong','','只导入已有角色'));
+      h.append(label,node('small','op-meta','按原名匹配到 '+(roles.length-n)+' 位。'+(n?(ck.checked?'已跳过 '+n+' 位未匹配的角色。可在设置中指定归属，或取消勾选后确认新建。':'新建前会再请你确认名单。'):'没有待确认的角色。')));
+     }
+     const current=summary(lane);
+     if(!current.chosen.length)lane.on=false;
+     tick.type='checkbox';tick.checked=lane.on;tick.disabled=!current.chosen.length;tick.setAttribute('aria-label',lane.title);
+     tick.onchange=()=>{lane.on=tick.checked;update()};
+     copy.append(node('strong','',lane.title),node('small','op-meta',current.text));line.append(tick,copy);card.append(line);
+     if(!prev){
+      const settings=button('设置 ›',()=>{
+       openReview(lane,counts,()=>{lane.on=true;refresh();hub(lane)},()=>{if(selected(lane.state).length)lane.on=true;refresh()});
+      },'op-btn');
+      settings.dataset.lane=lane.kind;card.append(settings);
+     }
+     
+     if(lane.kind==='group')copy.append(node('small','op-meta','按世界线自动归入同名文件夹'));
+     h.append(card);
+    }
+    if(counts.skip)h.append(node('p','help','忽略了 '+counts.skip+' 项不支持的内容。'));
+    h.append(report);update()
+   }
+   function update(){
+    const count=lanes.filter(l=>l.on).reduce((n,l)=>n+selected(l.state).length,0);
+    commit.disabled=!count;report.textContent=count?'已选 '+count+' 组 · 本次导入可以一起撤回':lanes.some(l=>l.state.existingOnly&&![...l.state.roles.values()].some(r=>r.dest))?'没有匹配到已有角色，本次不会写入。':'请至少勾选一项。'
+   }
+   actions.append(button(prev?'返回设置':'取消',backDialog,'button outline'),commit);
+   refresh();
+   if(!prev)modalResume=()=>hub(null)
+  }
+  hub(null)
+ }
+ function openReview(lane,counts,next,changed){
+  const {state,rows}=lane, isGroup=lane.kind==='group',locations=profileIndex();
+  const {body,actions}=dialog(isGroup?'群聊导入预览':rows.some(g=>g.data)?'个人聊天与资料预览':'角色资料预览');modal.dataset.view='op-import';
+  const wrap=node('div','op-import'),header=node('div','op-head'),tabs=node('div','op-tabs'),panel=node('div','op-panel'),list=node('div','op-scroll'),foot=node('div','op-foot');
+  body.append(wrap);wrap.append(header,tabs,panel,list);
+  let page='内容',queries={内容:'',角色:'',世界线:''},search,shown=[],chosen=[];
+  const text=(t,cls='help')=>node('p',cls,t);
+  const btn=(label,fn,cls='op-btn')=>button(label,fn,cls);
+  const toggle=(title,on,fn)=>{
+   const b=btn(title,fn,'op-btn op-choice');b.setAttribute('aria-pressed',String(on));return b;
+  };
+  const input=(title,value,fn)=>{
+   const el=node('input','op-input');el.placeholder=title;el.setAttribute('aria-label',title);el.maxLength=75;el.value=value;el.oninput=()=>fn(el.value);return el;
+  };
+  function choose(raw,options,cb,title){
+   const el=node('select','op-input');el.setAttribute('aria-label',title);
+   for(const [k,t] of options)el.append(option(k,t));el.value=raw;el.onchange=()=>cb(el.value);return el;
+  }
+  function tally(){
+   chosen=selected(state);
+   const sum=type=>chosen.filter(g=>g.type===type).reduce((n,g)=>n+(g.data?1:g.entries.length),0);
+   header.replaceChildren();
+   const picked=new Set(chosen.flatMap(g=>g.roles.map(r=>r.key)));
+   const add=[...state.roles.values()].filter(r=>picked.has(r.key)&&!r.dest).length;
+   const label=node('strong','','已选 '+chosen.length+' 组 · '+picked.size+' 个角色');
+   
+   for(const [k,t] of [...Object.entries(kinds)/*__PRIVATE_START__*/,['direct','私聊'],['group','群聊']/*__PRIVATE_END__*/]){
+    const n=sum(k);
+    if(page==='内容'){
+     const choice=panel.querySelector('[data-filter-type="'+k+'"]');
+     if(choice){choice.textContent=t+' '+n;choice.dataset.opCount=k}
+    }
+   }
+   header.append(label);
+   const bags=chosen.filter(g=>g.type==='item').flatMap(g=>g.entries);
+   const origins=bags.length?' · 赠送 '+bags.filter(r=>r.origin==='gift').length+' 件':'';
+   foot.textContent='新建 '+add+' 个角色'+origins;
+   confirm.disabled=!chosen.length;
+   if(!chosen.length)foot.textContent='未选中记录';
+  }
+  const confirm=button('导入',next,'button primary');
+  actions.append(foot,button('取消',()=>{changed();backDialog()},'button outline'),confirm);
+  function stateText(role){return role.mode==='exclude'?'排除':role.mode==='include'?'包含':'不限'}
+  function groupCard(g,active){
+   const block=node('div','op-box'),row=node('div','op-row'),info=node('div','op-grow'),tick=node('input','op-checkbox');
+   tick.type='checkbox';tick.checked=g.on;tick.setAttribute('aria-label','导入 '+g.who+' '+g.label);
+   const detail=g.label+' · '+amount(g)+(g.data?' 条消息':g.type==='item'?' 件':' 篇')+' · '+g.world;
+   const title=btn(g.type==='direct'?roomName(g.data):g.who,()=>{tick.click()},'op-title');
+   const summary=node('small','op-meta',detail);
+   info.append(title,summary);row.append(tick,info);
+   const sub=node('details','op-details'),more=node('summary','',g.data&&g.target?'自动合并':g.data?'新建':'归属');
+   sub.append(more);row.append(sub);block.append(row);
+   if(state.existingOnly&&!g.owner?.dest){tick.checked=false;tick.disabled=true;info.append(node('small','op-meta','请在「角色」中选择已有角色'))}
+   else if(!active){block.classList.add('op-muted');if(g.on)info.append(node('small','op-meta','已由筛选排除'))}
+   tick.onchange=()=>{g.on=tick.checked;tally();block.classList.toggle('op-muted',!chosen.some(x=>x.key===g.key))};
+   const sample=node('div','op-extra');sample.hidden=true;block.append(sample);
+   sub.ontoggle=()=>{
+    sample.hidden=!sub.open;if(!sub.open)return;sample.replaceChildren();
+    if(g.data){
+     const choices=archive.conversations.filter(c=>/*__PRIVATE_START__*/compatible(c,g.data,g.owner)&&/*__PRIVATE_END__*/c.type===g.type).map(c=>[c.id,'合并 · '+storyLabel(folderOf(c))+' / '+roomName(c)]);
+     sample.append(choose(g.target,[['','新建对话'],...choices],v=>{g.target=v;g.manualTarget=true;more.textContent=v?'合并':'新建'},'选择对话'));
+    }
+    if(g.type==='item'){
+     const sums=['gift','owned','unknown'].map(k=>[k,g.entries.filter(e=>e.origin===k).length]).filter(x=>x[1]);
+     sample.append(text(sums.map(([k,n])=>origLabel(k)+' '+n).join(' · ')));
+     for(const r of g.entries)sample.append(text(origLabel(r.origin)+' · '+r.title+' · '+r.date,'op-meta'));
+    }
+    const assigned=g.entries&&g.owner?.dest&&archive.profiles.find(p=>p.id===g.owner.dest);
+    const dest=assigned?(shortPath(locations.get(assigned.id),'')+' / '+profileName(assigned)+' / '+g.label):state.existingOnly?'未匹配，暂不导入':g.type==='group'?'群聊 / '+(g.line.dest?storyLabel(g.line.dest):g.line.title):g.target?'接续「'+roomName(archive.conversations.find(c=>c.id===g.target))+'」':(g.line.dest?storyLabel(g.line.dest):g.line.title)+' / '+(g.owner?.title||g.who)+(g.type==='direct'?'':' / '+g.label);
+    sample.append(text('去向 · '+dest),text((g.entries?.[0]?.body||g.data?.records[0]?.body||'').slice(0,170),'op-excerpt'));
+   };
+   return block;
+  }
+  function roleCard(r){
+   const block=node('div','op-box'),row=node('div','op-row'),info=node('div','op-grow');
+   const summary=node('small','op-meta',(r.line.dest?storyLabel(r.line.dest):r.line.title)+' · '+[...new Set(r.rows.map(g=>g.label))].join(' / '));
+   info.append(node('strong','',displayVariant(r.name,r.line.world,r.sourceId,r.variant)),summary);
+   const native=realName(r.sourceId,r.rawName);
+   if(native&&native!==r.name)info.append(node('small','op-meta','原名 · '+native));
+   const flag=btn(stateText(r),()=>{r.mode=({off:'include',include:'exclude',exclude:'off'})[r.mode];flag.dataset.mode=r.mode;flag.textContent=stateText(r);tally()});
+   flag.dataset.mode=r.mode;flag.setAttribute('aria-label','筛选 '+r.name);row.append(info,flag);
+   const editor=node('div','op-row op-edit');
+   const name=input('新角色名',r.title,v=>{r.title=v;r.changed=true;r.alias=''});
+   const dest=archive.profiles.find(p=>p.id===r.dest);
+   const select=btn(dest?'合并 · '+profileName(dest)+'  /  '+shortPath(locations.get(dest.id),''):state.existingOnly?'选择已有角色 ›':'新建角色 ›',()=>{
+    pickRole({label:displayVariant(realName(r.sourceId,r.rawName)||r.name,r.line.world,r.sourceId,r.variant),world:r.worldId,scope:r.line.dest||state.folder,current:r.dest,allowNew:!state.existingOnly,choose:p=>{
+     r.dest=p?.id||'';r.changed=true;r.alias='';r.title=p?profileName(p):r.name;r.rows.forEach(linkManual);tally();draw()
+    }})
+   },'op-btn op-dest');
+   select.setAttribute('aria-label','角色归属 · '+r.name);
+   if(!dest&&state.existingOnly)info.append(node('small','op-meta',r.ambiguous?'同名待确认 · 本次跳过':'未匹配 · 本次跳过'));
+   name.hidden=!!r.dest||state.existingOnly;editor.append(select,name);block.append(row,editor);return block;
+  }
+  function lineCard(l){
+   const block=node('div','op-box'),row=node('label','op-row');
+   const tick=node('input','op-checkbox');tick.type='checkbox';tick.checked=l.on;tick.onchange=()=>{l.on=tick.checked;tally()};
+   row.append(tick,node('strong','op-grow',l.world),node('span','op-meta',l.rows.length+' 组'));
+
+   const select=folderPicker(l.dest);select.className='op-input';select.options[0].textContent='新建目录';select.setAttribute('aria-label','世界线文件夹 · '+l.world);
+   const name=input('新文件夹名',l.title,v=>{l.title=v;l.changed=true});
+   name.hidden=!!l.dest;
+   select.onchange=()=>{l.changed=true;l.dest=select.value;name.hidden=!!select.value};
+   block.append(row,select,name);return block;
+  }
+  function draw(){
+   const q=nameKey(queries[page]);list.replaceChildren();list.scrollTop=0;
+   shown=(page==='内容'?rows:page==='角色'?[...state.roles.values()]:[...state.lines.values()]).filter(o=>{
+    if(!q)return true;
+    const fields=page==='内容'?[o.who,o.world,o.label,...o.roles.flatMap(r=>[r.name,r.rawName,realName(r.sourceId,''),r.title]),...o.entries?.map(e=>e.title)||[]]:page==='角色'?[o.name,o.title,o.line.world,o.rawName,realName(o.sourceId,'')]:[o.world,o.title];
+    return fields.some(n=>nameKey(n).includes(q));
+   });
+   const inline=node('div','op-filter');
+   const run=(label,fn)=>inline.append(btn(label,()=>{shown.forEach(fn);tally();draw()}));
+   const n=node('span','op-meta',shown.length+' 项');inline.append(n);
+   if(page==='角色'){
+    run('包含匹配',r=>r.mode='include');run('排除匹配',r=>r.mode='exclude');run('不限',r=>r.mode='off');
+   }else{run(q?'选中匹配':'全选',r=>r.on=true);run(q?'排除匹配':'全不选',r=>r.on=false)}
+   list.append(inline);
+   if(!shown.length){list.append(text('没有匹配项，换个名字试试。'));return}
+   const active=new Set(chosen.map(g=>g.key));let next=0;
+   function more(){
+    const frag=document.createDocumentFragment();
+    for(const o of shown.slice(next,next+30))frag.append(page==='内容'?groupCard(o,active.has(o.key)):page==='角色'?roleCard(o):lineCard(o));next+=30;
+    if(next<shown.length){const b=btn('继续显示 · 还有 '+(shown.length-next)+' 项',()=>{b.remove();more()});frag.append(b)}
+    list.append(frag);
+   }
+   more();
+  }
+  function display(next){
+   page=next;panel.replaceChildren();tabs.replaceChildren();
+   for(const t of ['内容','世界线','角色']){const b=toggle(t,t===page,()=>display(t));b.dataset.opTab=t;b.setAttribute('aria-pressed',String(t===page));tabs.append(b)}
+   const tools=node('div','op-filter');
+   if(page==='内容'){
+    for(const [k,label] of [...Object.entries(kinds)/*__PRIVATE_START__*/,['direct','私聊'],['group','群聊']/*__PRIVATE_END__*/]){
+     if(!rows.some(g=>g.type===k))continue;
+     const b=toggle(label,state.types.has(k),()=>{state.types.has(k)?state.types.delete(k):state.types.add(k);display(page)});
+     b.disabled=!rows.some(g=>g.type===k);b.dataset.filterType=k;tools.append(b);
+    }
+    if(rows.some(g=>g.type==='item')){
+     const bag=choose(state.origin,[['','背包 · 全部来源'],['gift','你赠送'],['owned','角色原有'],['unknown','待确认']],v=>{state.origin=v;tally();draw()},'筛选背包来源');
+     bag.classList.add('op-small');tools.append(bag)
+    }
+    panel.append(tools);
+    const msg=counts.skip?'已跳过 '+counts.skip+' 项不支持的内容。':'';
+    if(msg)panel.append(text(msg));
+   }else if(page==='角色'){
+    if(!state.existingOnly)tools.append(btn('匹配项全部新建',()=>{for(const r of shown){r.dest='';r.changed=true;r.title=r.name;r.rows.forEach(linkManual)}tally();draw()}));
+    tools.append(btn('自动匹配',()=>{for(const r of shown){r.dest=r.auto;r.title=r.dest?profileName(archive.profiles.find(p=>p.id===r.dest)):r.name;r.changed=false;r.rows.forEach(linkManual)}tally();draw()}));
+    panel.append(tools);
+   }else{
+    const root=folderPicker(state.folder);root.className='op-input';root.setAttribute('aria-label','存入上级文件夹');
+    root.onchange=()=>{state.folder=root.value;for(const l of state.lines.values()){l.dest=autoDirectory(state.folder,l);l.changed=true}draw()};
+    panel.append(text(isGroup?'群聊按世界线归档。自动合并到同名文件夹，找不到时新建。':'新建或与已有文件夹合并。相同名称的目录会自动合并。'),root);
+    /*__PRIVATE_START__*/
+    const ck=node('input','op-checkbox');ck.type='checkbox';ck.checked=state.regroup;ck.onchange=()=>state.regroup=ck.checked;
+    const label=node('label','op-row help');label.append(ck,document.createTextNode('同步整理旧版自动目录'));panel.append(label);
+    /*__PRIVATE_END__*/
+   }
+   search=input(page==='内容'?(isGroup?'搜索群名、角色或世界线':'搜索角色、资料或世界线'):page==='角色'?'检索角色名或世界线':'检索世界线 / 家园',queries[page],v=>{queries[page]=v;draw()});
+   search.type='search';search.dataset.opSearch=page;panel.append(search);tally();draw();
+  }
+  rows.forEach((r,i)=>r.key=i);display('内容');
+ }
+
+ return {looseGroups,organizeOldGroups,pickRole,combineRoles,participants,journalChoice,bulkProfiles,intercept,rootFor,visible,renderLinks,railOrg,profileIndex,cleanLabel,suspect,star,starOrder,profileName,roomName,mergeShortcut,leaf,shortPath};
+})();
+
   async function pickFiles(files) {
     if (!files.length || busy) return;
     busy = true;
@@ -19434,11 +21083,12 @@ const ArchiveFunStats = (() => {
       await afterPaint();
     }
     try {
+      if(await OPImport.intercept(files,context))return;
       for (const [index, file] of files.entries()) {
         const word = ArchiveWord.isWord(file);
         try {
-          if (!word && !/\.txt$/i.test(file.name) && file.type !== 'text/plain') {
-            errors.push(file.name + ' · 请选择 TXT、DOC 或 DOCX 文件');
+          if (!word && !/\.(txt|md|markdown)$/i.test(file.name) && file.type !== 'text/plain') {
+            errors.push(file.name + ' · 请选择 TXT、MD、Word 或兼容 JSON');
             continue;
           }
           const count = files.length > 1 ? '（' + (index + 1) + '/' + files.length + '）' : '';
@@ -20228,14 +21878,20 @@ const ArchiveFunStats = (() => {
     select.value = value;
     return select;
   }
-  function storyEntry(folder) {
+  function storyEntry(folder,org) {
     const entry = button('', () => browseStory(folder.id), 'story-entry');
     const icon = node('span', 'story-icon');
     icon.setAttribute('aria-hidden', 'true');
-    const children = organizer.groups.filter(item => item.parentId === folder.id).length;
-    const chats = archive.conversations.filter(item => folderOf(item) === folder.id).length;
+    const children = org.groups.filter(item => item.parentId === folder.id&&OPImport.visible({kind:"folder",id:item.id,value:item})).length;
+    const chats = archive.conversations.filter(item => item.type===tab&&org.assignments[item.id]===folder.id).length;
     const labels = node('span', 'story-entry-label');
     const counts = [chats ? chats + ' 个会话' : '', children ? children + ' 个子文件夹' : ''].filter(Boolean);
+    if(folder.opProfile){
+     const p=archive.profiles.find(r=>r.id===folder.opProfile),items=ArchiveJournal.current(p?.keepsakes||[]);
+     for(const [kind,label] of [['diary','日记'],['item','背包'],['monthly','月记']]){
+      const n=items.filter(r=>r.kind===kind).length;if(n)counts.push(label+' '+n);
+     }
+    }
     labels.append(node('strong', '', folder.name));
     if (counts.length) labels.append(node('span', '', counts.join(' · ')));
     const tile = node('span','story-tile');
@@ -20277,6 +21933,15 @@ const ArchiveFunStats = (() => {
       button(librarySelection ? '完成多选' : '多选', () => selectLibrary(!librarySelection), 'button ghost'));
     const here = path.at(-1);
     if (here) tools.append(button('文件夹设置', () => editStoryFolder(here), 'button ghost'));
+    const preset=button('头像框预设',()=>Portraits.library(),'button ghost');preset.id='portrait-library';
+    tools.append(preset);
+    if(tab==='group'&&!storyFolder&&!librarySelection){
+      const count=OPImport.looseGroups().length;
+      if(count){
+        const arrange=button('一键归档 '+count+' 个群聊',OPImport.organizeOldGroups,'button outline');
+        arrange.id='group-organize';tools.append(arrange);
+      }
+    }
     root.append(tools);
   }
   function editStoryFolder(folder) {
@@ -20990,12 +22655,14 @@ const ArchiveFunStats = (() => {
     const list = node('div','form-stack');
     const count = node('p','help');
     function update() { count.textContent = '已勾选 ' + selected.size + ' 个角色'; remove.disabled = !selected.size; }
-    for (const profile of archive.profiles) {
+    const locations=OPImport.profileIndex();
+    for (const profile of [...archive.profiles].sort((a,b)=>Number(!!usage.get(b.id))-Number(!!usage.get(a.id)))) {
       const check = node('input');
       check.type = 'checkbox';
       check.checked = selected.has(profile.id);
       const label = field(profile.name.slice(0, 65) + (profile.name.length > 65 ? '…' : '') + ' · ' +
         (usage.get(profile.id) || 0) + ' 条发言 · ' + (profile.keepsakes?.length||0) + ' 条资料', check);
+      if(!profile.me)label.append(node('small','op-meta',locations.get(profile.id).path));
       label.title = profile.name;
       label.classList.add('check-field', 'role-delete-choice');
       check.addEventListener('change', () => {
@@ -21509,9 +23176,7 @@ const ArchiveFunStats = (() => {
   }
   function openChatJournal(kind='diary'){
     if(!active||active.id.startsWith('example-')){status('先导入并绑定角色。');return;}if(active.type==='group'){if(kind!=='item')journals.show({type:'group',id:active.id},'story');return;}
-    const roles=[...new Set(Object.values(active.bindings||{}))].map(id=>archive.profiles.find(p=>p.id===id)).filter(Boolean),other=roles.filter(p=>!p.me);
-    if(other.length===1){journals.show({type:'role',id:other[0].id},kind);return;}
-    const {body}=dialog(kind==='item'?'打开角色背包':'打开角色日记');body.append(node('p','help','选择对应的角色'));for(const role of roles){const row=button('',()=>journals.show({type:'role',id:role.id},kind),'settings-row');row.append(avatar(role.name,role),node('strong','',role.name));body.append(row);}if(!roles.length)body.append(button('先绑定角色',conversationMenu,'button outline'));
+    OPImport.journalChoice(kind)
   }
   function snapshotPositions(){return Object.fromEntries(archive.conversations.map(room=>[room.id,lastPosition(room.id)]));}
   function showBackup() {
@@ -21546,29 +23211,30 @@ const ArchiveFunStats = (() => {
       actions.append(button('关闭', closeModal, 'button outline'));
       return;
     }
-    body.append(node('p','help','最近的操作排在前面。撤销上次导入时，也会一并撤回它之后记录在这里的操作。'));
+    body.append(node('p','help','点选一条记录，确认后将撤回该次及之后的所有操作。'));
     for (const action of undoHistory.slice(-20).reverse()) {
-      const row = node('div','undo-row');
+      const row = button('',()=>confirmUndo(undoHistory.indexOf(action)),'undo-row');
       const date = new Date(action.at);
-      row.append(node('strong','',action.label), node('span','help',date.toLocaleString()));
+      row.append(node('strong','',action.label), node('span','help',date.toLocaleString()+'　查看并撤回 ›'));
       body.append(row);
     }
     const latest = undoHistory.length - 1;
     const lastImport = undoHistory.findLastIndex(action => ['import','import-journal'].includes(action.type));
     const top = undoHistory[latest];
-    body.append(button(['import','import-journal'].includes(top.type) ? '撤销上次导入' : '撤回最近操作',
+    body.prepend(button(['import','import-journal'].includes(top.type) ? '撤销上次导入' : '撤回最近操作',
       () => confirmUndo(latest), 'button primary'));
-    if (lastImport >= 0 && lastImport !== latest) body.append(button('撤销上次导入', () => confirmUndo(lastImport), 'button outline'));
+    if (lastImport >= 0 && lastImport !== latest) body.prepend(button('撤销上次导入', () => confirmUndo(lastImport), 'button outline'));
     actions.append(button('清空撤回记录', clearUndoHistoryDialog, 'button danger'), button('关闭', closeModal, 'button outline'));
   }
   function confirmUndo(index) {
+    if(index<0)return;
     const wanted = undoHistory.slice(index);
     if (!wanted.length) return;
     const ticket = undoHistory.at(-1).id;
     const {body, actions} = dialog('确认撤回');
     body.classList.add('form-stack');
-    body.append(node('p','help',wanted.length === 1 ? '将撤回「' + wanted[0].label + '」。' :
-      '将撤回上次导入及其后的 ' + (wanted.length - 1) + ' 次操作。'));
+    body.append(node('strong','',new Date(wanted[0].at).toLocaleString()),node('p','help',wanted.length === 1 ? '将撤回「' + wanted[0].label + '」。' :
+      '将撤回「'+wanted[0].label+'」及其后的 ' + (wanted.length - 1) + ' 次操作。'));
     let state = {archive, organizer, preferences};
     let changed = 0;
     for (const action of [...wanted].reverse()) {
@@ -21591,7 +23257,7 @@ const ArchiveFunStats = (() => {
       }
       if (!await writeTogether([['archive',restored.archive],['organizer',restored.organizer],
         ['preferences',restored.preferences],['history',undoHistory.slice(0,index)]])) {
-        status('保存失败，请重试。'); apply.disabled = false; apply.textContent = '确认撤回'; return;
+        body.prepend(node('p','help','保存失败，请检查存储空间后重试。')); apply.disabled = false; apply.textContent = '确认撤回'; return;
       }
       if (active && !positions.has(active.id)) remember(active.id,firstVisible());
       archive = restored.archive;
@@ -21725,6 +23391,16 @@ const ArchiveFunStats = (() => {
       node('p','help','保留所选窗口的位置、版式、场景和群头像。其他所选窗口收进这个窗口，收藏会一同迁移；重叠记录自动识别去重。此操作可撤回。'));
     for (const room of rooms) body.append(node('p','help merge-room-summary',room.title + ' · ' + room.records.filter(row => row.kind === 'message').length + ' 条 · ' +
       room.people.map(name => nameFor(room,name)).filter(Boolean).join('、')));
+    const pair=[...new Set(rooms.flatMap(c=>OPImport.participants(c)))];
+    const unify=node('input','op-checkbox');unify.type='checkbox';
+    if(rooms.every(c=>c.type==='direct'&&OPImport.participants(c).length===1)&&pair.length===2){
+     const [a,b]=pair;
+     const safe=a.opRoleKey&&a.opRoleKey===b.opRoleKey&&a.opWorld&&a.opWorld===b.opWorld;
+     unify.checked=!!safe;
+     const line=node('label','op-row');
+     line.append(unify,node('span','op-grow','两份是同一人，同时合并角色资料'));
+     body.append(line,node('p','help',pair.map(p=>OPImport.profileName(p)+' · '+OPImport.profileIndex().get(p.id).path).join(' ／ ')+'。勾选后保留所选窗口的角色。'));
+    }
     body.append(placement,report);
     const apply = button('确认合并',async () => {
       if (apply.disabled || pending || libraryBusy) return;
@@ -21742,6 +23418,11 @@ const ArchiveFunStats = (() => {
         const placements = Object.fromEntries(rooms.map(room => [room.id,fields.filter(field => field.roomId === room.id)
           .map(({block,mode,day}) => ({...block,mode:mode.value,day:day.value}))]));
         const result = ArchiveConversationOps.merge(archive,organizer,preferences,rooms.map(room => room.id),target.value,placements,title.value);
+        if(unify.checked){
+         const keep=OPImport.participants(rooms.find(c=>c.id===target.value))[0];
+         Object.assign(result,OPImport.combineRoles(result.archive,result.organizer,pair,keep));
+         result.conversation=result.archive.conversations.find(c=>c.id===target.value)
+        }
         const positions = new Map();
         const source = active && result.mappings.has(active.id) ? active.id : target.value;
         const at = active?.id === source ? firstVisible() : lastPosition(source);
@@ -21923,7 +23604,7 @@ const ArchiveFunStats = (() => {
     root.replaceChildren();
     root.hidden = !librarySelection;
     if (!librarySelection) return;
-    const valid = new Set(libraryEntries().map(item => item.key));
+    const valid = new Set([...libraryEntries().map(item => item.key),...archive.profiles.map(p=>'profile:'+p.id)]);
     librarySelection = new Set([...librarySelection].filter(key => valid.has(key)));
     const count = node('strong','','已选 ' + librarySelection.size + ' 项');
     const visible = libraryVisibleKeys;
@@ -21934,6 +23615,10 @@ const ArchiveFunStats = (() => {
       renderRail();
     },'button ghost'));
     const keys = chosenLibraryKeys();
+    if(keys.some(k=>k.startsWith('profile:'))){
+      OPImport.bulkProfiles(keys,controls);
+      root.append(count,button('完成',()=>selectLibrary(false),'button ghost'),controls);return;
+    }
     const pinned = keys.length && keys.every(key => organizer.pins?.[key]);
     const pin = button(pinned ? '取消置顶' : '置顶', () => pinLibrary(keys,!pinned),'button ghost');
     const move = button('移动', () => moveLibraryDialog(keys),'button ghost');
