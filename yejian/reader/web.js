@@ -4,7 +4,7 @@ const enc=new TextEncoder(), dec=new TextDecoder(), subtle=crypto.subtle, rand=n
 const b64=data=>{let a=new Uint8Array(data),s='';for(let i=0;i<a.length;i+=24576)s+=String.fromCharCode(...a.subarray(i,i+24576));return btoa(s)};
 const un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 let key,salt,revision,conn,hiddenAt,screenLock,files=new Map(),pdf,parts=[],prefs={theme:'sage',timeout:300000,lockOnScreen:false};
-const state=()=>({...prefs,exists:!!revision,version:'网页版 0.2.54'});
+const state=()=>({...prefs,exists:!!revision,version:'网页版 0.2.55'});
 function connect(){return conn??=new Promise((resolve,reject)=>{
  const req=indexedDB.open('yejian-web-v1',1);
  req.onupgradeneeded=()=>req.result.createObjectStore('vault');
@@ -111,6 +111,80 @@ async function show(){
 }
 document.addEventListener('visibilitychange',()=>document.hidden?hide():show());
 window.addEventListener('pageshow',show);
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});
 return call
+})();
+
+;(()=>{
+ const local={
+  "app": "yejian-web",
+  "version": "0.2.55",
+  "code": 55,
+  "announcements": [
+    {
+      "version": "0.2.55",
+      "date": "2026-12-15",
+      "title": "网页也能查看更新公告了",
+      "body": "在「个人」右上角打开更新公告，点「检查更新」即可查看网页版新版本。离线时，仍然能翻看已保存的公告。\n\n在 iPhone 上用 Safari 打开页间，可以从分享菜单添加到主屏幕。文库保存在本机，请定期导出加密备份。\n\n喜欢这次更新，请给竹笋点个赞！\n制作 · Mr.Q"
+    },
+    {
+      "version": "0.2.54",
+      "date": "2026-12-15",
+      "title": "回到刚才读到的地方",
+      "body": "从文章返回文库时，保留阅读前的列表位置、筛选和排序。「＋」移到底栏中间，最后一篇的菜单也能点到了。\n给发现这两个问题的阿玛拉点个赞！"
+    }
+  ]
+},version=local.version;
+ let dialog;
+ function dot(){
+  try{document.documentElement.classList.toggle('yj-new',localStorage.getItem('yj.seenWeb')!==version)}catch{}
+ }
+ dot();
+ document.addEventListener('click',ev=>{
+  const btn=ev.target.closest('[data-web-announcements]');if(!btn)return;
+  ev.preventDefault();ev.stopImmediatePropagation();if(dialog?.open)return;
+  const create=(tag,text,parent=dialog)=>{const n=document.createElement(tag);if(text)n.textContent=text;parent.append(n);return n};
+  dialog=document.createElement('dialog');dialog.className='yj-news';document.body.append(dialog);
+  const header=create('header'),title=create('strong','更新公告',header),close=create('button','关闭',header);
+  title.id='yj-news-title';dialog.setAttribute('aria-labelledby',title.id);close.className='text-button';close.onclick=()=>dialog.close();
+  const badge=create('small','页间网页版 · '+version),list=create('div'),note=create('p',''),controls=create('footer');
+  note.setAttribute('role','status');
+  const check=create('button','检查更新',controls),refresh=create('button','保存并刷新',controls);
+  check.className='btn';refresh.className='btn primary';refresh.hidden=true;refresh.style.display='none';
+  function draw(data){
+   list.replaceChildren();
+   data.announcements.forEach((a,i)=>{
+    const d=create('details','',list);d.open=!i;create('summary',a.title,d);
+    create('small',a.date+' · '+a.version,d);create('p',a.body,d)
+   })
+  }
+  draw(local);
+  try{localStorage.setItem('yj.seenWeb',version);dot()}catch{}
+  const current=dialog;dialog.onclose=()=>{current.remove();btn.focus()};dialog.showModal();
+  check.onclick=async()=>{
+   if(check.disabled)return;check.disabled=true;note.textContent='正在检查网页版…';
+   const control=new AbortController(),timeout=setTimeout(()=>control.abort(),12000);
+   try{
+    const res=await fetch('./web-updates.json',{cache:'no-store',signal:control.signal});
+    if(!res.ok)throw Error();
+    const data=await res.json();
+    if(data.app!=='yejian-web'||!Number.isSafeInteger(data.code)||!/^\d+\.\d+\.\d+$/.test(data.version)||!Array.isArray(data.announcements)||!data.announcements.length)throw Error();
+    if(data.code>=local.code)draw(data);
+    if(data.code<=local.code){note.textContent='当前已是最新网页版。';return}
+    const reg=await navigator.serviceWorker?.getRegistration('./');
+    if(reg?.scope===new URL('./',location.href).href){
+     await reg.update();
+     if(reg.installing)await new Promise((ok,no)=>{
+       const worker=reg.installing;const handle=()=>{if(['activated','redundant'].includes(worker.state)){clearTimeout(t);worker.state==='activated'?ok():no()}};
+       const t=setTimeout(no,90000);worker.addEventListener('statechange',handle);handle()
+     });
+    }
+    note.textContent='网页版 '+data.version+' 已发布。保存后刷新即可使用，可能需要重新解锁。';
+    refresh.hidden=false;refresh.style.display=''
+   }catch{note.textContent='暂时无法检查更新，仍可阅读本机公告。'}finally{clearTimeout(timeout);check.disabled=false}
+  };
+  refresh.onclick=async()=>{
+   refresh.disabled=true;try{flushEditor();await save();location.reload()}catch{note.textContent='未能保存，已取消刷新。请先备份文库。';refresh.disabled=false}
+  }
+ },true)
 })();

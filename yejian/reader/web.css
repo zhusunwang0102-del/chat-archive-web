@@ -9,3 +9,15 @@ html{overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
 input,textarea,select,[contenteditable=true]{font-size:max(16px,1em)}
 body{margin:auto}
 @media(min-width:840px){#app{max-width:860px;margin:auto}.lockscreen{background:none}}
+
+.personal-header [data-web-announcements]{margin-left:auto;margin-right:8px;min-height:40px;position:relative;font-size:14px}
+.yj-new [data-web-announcements]:after{content:"";display:block;position:absolute;width:7px;height:7px;border-radius:50%;background:#da6755;right:0;top:6px}
+.yj-news{font:inherit;color:var(--ink);background:var(--card,#fffdf7);width:min(91vw,430px);max-height:78vh;max-height:78dvh;overflow:auto;border:none;border-radius:22px;padding:20px;text-align:left;line-height:1.6}
+.yj-news::backdrop{background:#0d222677}
+.yj-news header,.yj-news footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.yj-news header strong{font:22px WenKai,serif}
+.yj-news details{padding:12px 0;border-bottom:1px solid #819b9c40}
+.yj-news small{color:var(--muted);font-size:13px}
+.yj-news summary{font-size:16px;font-weight:600;cursor:pointer}
+.yj-news p{font-size:14px;white-space:pre-line;margin:8px 0 5px}
+.yj-news footer{margin-top:14px}
