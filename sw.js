@@ -11,7 +11,7 @@ self.addEventListener('activate',event => {
 self.addEventListener('fetch',event => {
   const url = new URL(event.request.url);
   if(event.request.method!=='GET'||url.origin!==self.location.origin)return;
-  if(url.pathname.startsWith('/yejian/')||url.pathname.endsWith('/updates.json')||url.pathname.endsWith('.apk'))return;
+  if(url.pathname.startsWith('/chaixinshi/')||url.pathname.startsWith('/yejian/')||url.pathname.endsWith('/updates.json')||url.pathname.endsWith('.apk'))return;
   event.respondWith(caches.open(CACHE).then(async cache => {
     const cached = await cache.match(event.request,{ignoreSearch:true});
     if(cached)return cached;
