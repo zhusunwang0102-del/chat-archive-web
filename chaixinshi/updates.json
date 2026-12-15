@@ -1,13 +1,19 @@
 {
   "package": "cn.zhusun.letter",
-  "versionCode": 1,
-  "version": "0.7.2",
-  "sha256": "40b86e163c5f46f446c1f88e7d963b473920c08f4a2a60353858258c8f2d7a63",
+  "versionCode": 2,
+  "version": "0.7.3",
+  "sha256": "926b0a33ef7e444a9d55208de633cef4cf2422680a77552cdc61520c88db7c9a",
   "size": 115217,
   "parts": [
-    "downloads/letter-0.7.2.apk"
+    "downloads/letter-0.7.3.apk"
   ],
   "announcements": [
+    {
+      "version": "0.7.3",
+      "date": "2026-12-15",
+      "title": "导出文件时，能看见保存进度了",
+      "body": "在手机上导出时可查看生成进度，选好保存位置、写完文件后才提示已保存。取消保存也会收到提醒，可以保留之前的选择重新导出。\n喜欢这次更新，请给竹笋点个赞！\n制作 · Mr.Q"
+    },
     {
       "version": "0.7.2",
       "date": "2026-12-15",
