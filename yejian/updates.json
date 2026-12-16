@@ -1,16 +1,19 @@
 {
   "package": "cn.zhusun.yejian.release",
-  "versionCode": 58,
-  "version": "0.2.55",
-  "sha256": "9a6229bc60a33ede838928daccdd4bee5bb711196d0fb9fa273dc8fda51544ce",
-  "size": 27335579,
+  "versionCode": 64,
+  "version": "0.2.61",
+  "sha256": "bf78da1518df09954ae71d73706f19934048d4e107ba3378a450996f97363c2c",
+  "size": 27343971,
   "parts": [
-    "downloads/yejian-0.2.55-00",
-    "downloads/yejian-0.2.55-01",
-    "downloads/yejian-0.2.55-02",
-    "downloads/yejian-0.2.55-03"
+    "downloads/yejian-0.2.61.apk"
   ],
   "announcements": [
+    {
+      "version": "0.2.61",
+      "date": "2026-12-16",
+      "title": "大文库查重复，能查得更多了",
+      "body": "检索重复内容时，取消了累计 600 万有效字符的上限，也优化了长列表和文件夹统计。\n\n有创作时间的文章会在字数旁显示时间。删除后的撤回记录，重新打开应用也能找到。\n\n喜欢这次更新，请给竹笋点个赞！\n制作 · Mr.Q"
+    },
     {
       "version": "0.2.55",
       "date": "2026-12-15",

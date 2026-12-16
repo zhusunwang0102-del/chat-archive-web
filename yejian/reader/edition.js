@@ -8,13 +8,38 @@
   open=value;document.documentElement.classList.toggle('personal-tools',open);
   document.dispatchEvent(new CustomEvent('edition-change'));
  }
- Object.defineProperty(window,'OPFeatures',{value:Object.freeze({get enabled(){return open}})});
- (async()=>{
+ async function restore(vault){
+  const ticket=++rev;
+  let code=vault.settings.editionUnlock;
+  if(!Object.hasOwn(vault.settings,'editionUnlock')){
+   try{code=localStorage.getItem(store)}catch{}
+  }
+  let enabled=false;
   try{
-   const code=localStorage.getItem(store);
-   if(code&&/^[0-9a-f]{64}$/.test(code)&&await verified(Uint8Array.from(code.match(/../g),s=>parseInt(s,16)))&&!rev)change(true)
+   if(typeof code==='string'&&/^[0-9a-f]{64}$/.test(code)){
+    enabled=await verified(Uint8Array.from(code.match(/../g),s=>parseInt(s,16)));
+   }
   }catch{}
- })();
+  if(rev===ticket)change(enabled);
+ }
+ async function rememberOnDevice(code){
+  const vault=db;
+  if(!vault)throw Error('请先打开文库。');
+  const previous=vault.settings.editionUnlock;
+  vault.settings.editionUnlock=code;
+  queueSave();
+  try{await save();}
+  catch(error){
+   if(db===vault){
+    if(previous===undefined)delete vault.settings.editionUnlock;
+    else vault.settings.editionUnlock=previous;
+    queueSave();
+   }
+   throw error;
+  }
+  try{localStorage.removeItem(store)}catch{}
+ }
+ Object.defineProperty(window,'OPFeatures',{value:Object.freeze({get enabled(){return open},restore})});
  function panel(){
   if(document.getElementById('op-unlock'))return;
   const d=document.createElement('dialog');d.id='op-unlock';
@@ -27,16 +52,21 @@
    ev.preventDefault();if(busy)return;
    const ticket=++rev;busy=true;ok.disabled=true;
    try{
-    if(open){try{localStorage.removeItem(store)}catch{}change(false);d.close();return}
-    if(!window.crypto?.subtle)throw Error('当前浏览器不支持本机验证，请换用系统浏览器。');
+    if(open){await rememberOnDevice(null);change(false);d.close();return}
+    if(!window.crypto?.subtle)throw Error('此设备暂时无法进行本机验证。');
     status.textContent='正在核对…';
     const key=await crypto.subtle.importKey('raw',enc.encode(pwd.value.trim()),'PBKDF2',false,['deriveBits']);pwd.value='';
     const bytes=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode('baddbdae65e23aac42990400567ec728'),iterations:310000},key,256);
     if(!await verified(bytes)){status.textContent='口令不正确，请重新输入。';pwd.focus();return}
     if(!d.open||rev!==ticket)return;
-    if(remember.checked){try{localStorage.setItem(store,hex(bytes))}catch{status.textContent='当前浏览器无法记住解锁，仅本次生效。'}}
-    change(true);status.textContent=status.textContent.startsWith('当前')?status.textContent:'超级模式已开启';
-    setTimeout(()=>d.close(),620);
+    let saved=true;
+    if(remember.checked){
+     try{await rememberOnDevice(hex(bytes));}catch{saved=false;}
+    }
+    if(!d.open||rev!==ticket)return;
+    change(true);
+    status.textContent=saved?'超级模式已开启':'已开启。本次未能保存解锁状态。';
+    setTimeout(()=>d.close(),saved?620:1800);
    }catch(e){status.textContent=e.message||'无法验证口令。'}finally{busy=false;ok.disabled=false}
   };
   document.body.append(d);d.showModal();if(!open)pwd.focus();

@@ -1,13 +1,19 @@
 {
   "package": "cn.zhusun.letter",
-  "versionCode": 2,
-  "version": "0.7.3",
-  "sha256": "926b0a33ef7e444a9d55208de633cef4cf2422680a77552cdc61520c88db7c9a",
-  "size": 115217,
+  "versionCode": 7,
+  "version": "0.7.8",
+  "sha256": "76bf05cc1224eb10e91ddace673e43aa4e3353faade473c6b31145f9a496e29a",
+  "size": 123420,
   "parts": [
-    "downloads/letter-0.7.3.apk"
+    "downloads/chaixinshi-0.7.8.apk"
   ],
   "announcements": [
+    {
+      "version": "0.7.8",
+      "date": "2026-12-16",
+      "title": "写作多了也好翻了",
+      "body": "写作可以按角色分文件夹，也可以按世界和创作时间整理。默认再分一层月份，想把文章放一起，就在「看目录」里取消月份分组。导出会带上原有的创作时间。\n\n公告可以从标题栏右侧的小图标打开。\n\n喜欢这次更新，请给竹笋点个赞！\n制作 · Mr.Q"
+    },
     {
       "version": "0.7.3",
       "date": "2026-12-15",

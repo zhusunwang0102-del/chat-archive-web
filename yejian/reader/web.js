@@ -4,22 +4,75 @@ const enc=new TextEncoder(), dec=new TextDecoder(), subtle=crypto.subtle, rand=n
 const b64=data=>{let a=new Uint8Array(data),s='';for(let i=0;i<a.length;i+=24576)s+=String.fromCharCode(...a.subarray(i,i+24576));return btoa(s)};
 const un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 let key,salt,revision,conn,hiddenAt,screenLock,files=new Map(),pdf,parts=[],prefs={theme:'sage',timeout:300000,lockOnScreen:false};
-const state=()=>({...prefs,exists:!!revision,version:'网页版 0.2.55'});
-function connect(){return conn??=new Promise((resolve,reject)=>{
- const req=indexedDB.open('yejian-web-v1',1);
- req.onupgradeneeded=()=>req.result.createObjectStore('vault');
- req.onerror=()=>reject(Error('无法打开本机文库，请使用普通浏览窗口并允许网站存储。'));
- req.onsuccess=()=>{const c=req.result;c.onversionchange=()=>c.close();resolve(c)}
-})}
-async function access(value,expected){
- const c=await connect();return new Promise((resolve,reject)=>{
- let problem,record;const tx=c.transaction('vault',value?'readwrite':'readonly'),store=tx.objectStore('vault'),q=store.get('current');
- q.onsuccess=()=>{record=q.result;if(!value)return;
- if((record?.revision||null)!==expected){problem='文库已在另一窗口更改。请先导出当前备份，再重新打开。';tx.abort();return}
- store.put(value,'current')};
- tx.oncomplete=()=>resolve(value||record);
- tx.onabort=()=>reject(Error(problem||'未能保存，请检查可用空间并导出备份。'))
- })}
+const state=()=>({...prefs,exists:!!revision,version:'网页版 0.2.61'});
+function connect() {
+ if (conn) return conn;
+ const pending = new Promise((resolve, reject) => {
+  let settled = false;
+  const timer = setTimeout(() => fail('读取本机文库超时，请关闭其他页间标签后重试。'), 8500);
+  function fail(message) {
+   if (settled) return;
+   settled = true;
+   clearTimeout(timer);
+   reject(Error(message));
+  }
+  let request;
+  try {
+   request = indexedDB.open('yejian-web-v1', 1);
+  } catch {
+   fail('浏览器无法使用本机存储，请检查网站的存储权限。');
+   return;
+  }
+  request.onupgradeneeded = () => {
+   if (settled) request.transaction.abort();
+   else request.result.createObjectStore('vault');
+  };
+  request.onblocked = () => fail('另一个页间标签页正在使用文库。关闭它后请重试。');
+  request.onerror = () => fail('无法打开本机文库，请检查网站的存储权限。');
+  request.onsuccess = () => {
+   const database = request.result;
+   if (settled) { database.close(); return; }
+   settled = true;
+   clearTimeout(timer);
+   const forget = () => { if (conn === pending) conn = undefined; };
+   database.onversionchange = () => { database.close(); forget(); };
+   database.onclose = forget;
+   resolve(database);
+  };
+ });
+ conn = pending;
+ pending.catch(() => { if (conn === pending) conn = undefined; });
+ return pending;
+}
+async function access(value, expected, startupRead = false) {
+ const database = await connect();
+ return new Promise((resolve, reject) => {
+  let problem, record;
+  const transaction = database.transaction('vault', value ? 'readwrite' : 'readonly');
+  const store = transaction.objectStore('vault');
+  const query = store.get('current');
+  const timer = startupRead ? setTimeout(() => {
+   problem = '读取本机文库超时，请重新加载。';
+   try { transaction.abort(); } catch {}
+   reject(Error(problem));
+  }, 6500) : undefined;
+  query.onsuccess = () => {
+   record = query.result;
+   if (!value) return;
+   if ((record?.revision || null) !== expected) {
+    problem = '文库已在另一窗口更改。请先导出当前备份，再重新打开。';
+    transaction.abort();
+    return;
+   }
+   store.put(value, 'current');
+  };
+  transaction.oncomplete = () => { clearTimeout(timer); resolve(value || record); };
+  transaction.onabort = () => {
+   clearTimeout(timer);
+   reject(Error(problem || (value ? '未能保存，请检查可用空间并导出备份。' : '未能读取本机文库，请重新加载。')));
+  };
+ });
+}
 async function derive(password,s){
  if(!password||password.length<8)throw Error('密码至少需要 8 个字符');
  let raw=await subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']);
@@ -43,7 +96,7 @@ function download(blob,name){
 }
 function choose(mode){
  const input=document.createElement('input');input.type='file';input.multiple=mode==='importBatch';
- input.accept=({image:'image/*',sticker:'image/*',bodyImage:'image/*',font:'.ttf,.otf',pdf:'.pdf,application/pdf',backup:'.yjweb,application/octet-stream'})[mode]||'.txt,.md,.markdown,.html,.htm,.epub,.docx,.pdf'+(window.OPFeatures?.enabled?',.json':'');
+ input.accept=mode==='articleJSON'?'':({image:'image/*',sticker:'image/*',bodyImage:'image/*',font:'.ttf,.otf',pdf:'.pdf,application/pdf',articleJSON:'',backup:'.yjweb,application/octet-stream'})[mode]||'.txt,.md,.markdown,.html,.htm,.epub,.docx,.pdf'+(window.OPFeatures?.enabled?',.json':'');
  if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&!['image','bodyImage','sticker'].includes(mode))input.removeAttribute('accept');
  return new Promise((resolve,reject)=>{
  input.oncancel=()=>reject(Error('已取消选择'));
@@ -72,7 +125,7 @@ let chain=Promise.resolve();
 function serial(fn){let x=chain.then(fn);chain=x.catch(()=>{});return x}
 async function call(action,a={}){
  switch(action){
- case 'status':{if(!subtle||!window.indexedDB)throw Error('请在支持本机存储的浏览器中通过 HTTPS 打开。');const rec=await access();revision=rec?.revision||null;Object.assign(prefs,rec?.prefs);return state()}
+ case 'status':{if(!subtle||!window.indexedDB)throw Error('请在支持本机存储的浏览器中通过 HTTPS 打开。');const rec=await access(undefined, undefined, true);revision=rec?.revision||null;Object.assign(prefs,rec?.prefs);return state()}
  case 'create':return serial(async()=>{if(revision)throw Error('已有文库，请刷新页面');let s=rand(16);await persist(a.data,await derive(a.password,s),s);navigator.storage?.persist?.().catch(()=>{});return {...state(),data:a.data}});
  case 'unlock':return serial(async()=>{const rec=await access();if(!rec)throw Error('文库不存在，请刷新页面');let k=await derive(a.password,rec.salt);const data=await open(rec,k,'yj-web-v1');revision=rec.revision;salt=rec.salt;key=k;Object.assign(prefs,rec.prefs);return {...state(),data}});
  case 'save':return serial(()=>persist(a.data));
@@ -118,9 +171,45 @@ return call
 ;(()=>{
  const local={
   "app": "yejian-web",
-  "version": "0.2.55",
-  "code": 55,
+  "version": "0.2.61",
+  "code": 61,
   "announcements": [
+    {
+      "version": "0.2.61",
+      "date": "2026-12-16",
+      "title": "大文库查重复，能查得更多了",
+      "body": "检索重复内容时，取消了累计 600 万有效字符的上限，也优化了长列表和文件夹统计。\n\n有创作时间的文章会在字数旁显示时间。删除后的撤回记录，重新打开应用也能找到。\n\n喜欢这次更新，请给竹笋点个赞！\n制作 · Mr.Q"
+    },
+    {
+      "version": "0.2.60",
+      "date": "2026-12-16",
+      "title": "大文库排重与列表优化",
+      "body": "排重分块比较，移除累计 600 万有效字符限制。优化长列表和目录统计，兼容拆信室的月份目录。"
+    },
+    {
+      "version": "0.2.59",
+      "date": "2026-12-16",
+      "title": "文章旁边能看见创作时间了",
+      "body": "文章字数旁显示创作时间，兼容系统重命名的文章 JSON。"
+    },
+    {
+      "version": "0.2.58",
+      "date": "2026-12-16",
+      "title": "修复文库撤回记录保存",
+      "body": "删除或恢复内容时同步保存撤回记录。写作导入沿用拆信室选择的目录。"
+    },
+    {
+      "version": "0.2.57",
+      "date": "2026-12-16",
+      "title": "写作专包与文库撤回",
+      "body": "导入拆信室的写作专包后，可以按创作时间排序。文库新增撤回记录，并能修复旧存档里的循环目录。更新公告移至设置的帮助区，安卓安装包可以直接下载。"
+    },
+    {
+      "version": "0.2.56",
+      "date": "2026-12-15",
+      "title": "打开页间时，可以看见进度了",
+      "body": "加载网页和读取本机文库时会分别提示。网络请求或本机存储卡住时，可以直接重新加载。已有文库和备份仍可使用。"
+    },
     {
       "version": "0.2.55",
       "date": "2026-12-15",
@@ -143,24 +232,13 @@ return call
  document.addEventListener('click',ev=>{
   const btn=ev.target.closest('[data-web-announcements]');if(!btn)return;
   ev.preventDefault();ev.stopImmediatePropagation();if(dialog?.open)return;
-  const create=(tag,text,parent=dialog)=>{const n=document.createElement(tag);if(text)n.textContent=text;parent.append(n);return n};
-  dialog=document.createElement('dialog');dialog.className='yj-news';document.body.append(dialog);
-  const header=create('header'),title=create('strong','更新公告',header),close=create('button','关闭',header);
-  title.id='yj-news-title';dialog.setAttribute('aria-labelledby',title.id);close.className='text-button';close.onclick=()=>dialog.close();
-  const badge=create('small','页间网页版 · '+version),list=create('div'),note=create('p',''),controls=create('footer');
-  note.setAttribute('role','status');
-  const check=create('button','检查更新',controls),refresh=create('button','保存并刷新',controls);
-  check.className='btn';refresh.className='btn primary';refresh.hidden=true;refresh.style.display='none';
-  function draw(data){
-   list.replaceChildren();
-   data.announcements.forEach((a,i)=>{
-    const d=create('details','',list);d.open=!i;create('summary',a.title,d);
-    create('small',a.date+' · '+a.version,d);create('p',a.body,d)
-   })
-  }
+  const panel=YJReleaseView.open(btn,'页间网页版',version),note=panel.status;
+  dialog=panel.dialog;
+  const check=panel.action('检查更新'),refresh=panel.action('保存并刷新',true);
+  refresh.hidden=true;
+  const draw=data=>panel.draw(data.announcements);
   draw(local);
   try{localStorage.setItem('yj.seenWeb',version);dot()}catch{}
-  const current=dialog;dialog.onclose=()=>{current.remove();btn.focus()};dialog.showModal();
   check.onclick=async()=>{
    if(check.disabled)return;check.disabled=true;note.textContent='正在检查网页版…';
    const control=new AbortController(),timeout=setTimeout(()=>control.abort(),12000);
@@ -180,7 +258,7 @@ return call
      });
     }
     note.textContent='网页版 '+data.version+' 已发布。保存后刷新即可使用，可能需要重新解锁。';
-    refresh.hidden=false;refresh.style.display=''
+    refresh.hidden=false
    }catch{note.textContent='暂时无法检查更新，仍可阅读本机公告。'}finally{clearTimeout(timeout);check.disabled=false}
   };
   refresh.onclick=async()=>{

@@ -8294,7 +8294,7 @@ const ArchiveHistory = (() => {
 </script>
 <script>
 const ArchiveRelease = (() => {
-  const version = '1.1.32', code = 50;
+  const version = '1.1.36', code = 54;
   const base = 'https://liaotiandangan.zhusundehougong.com/';
   function parse(value) {
     if (!value || value.format !== 'chat-archive-release' || value.package !== 'app.lili.chatarchive' ||
@@ -8310,7 +8310,7 @@ const ArchiveRelease = (() => {
 </script>
 <script>
 const ArchiveAnnouncements = (() => {
-  const bundled = [{"date": "2026-12-15", "version": "1.1.32", "title": "档案自检上线，长引用回到引用框", "sections": [{"title": "一、旧聊天也能自检了", "body": "打开「设置 → 档案自检」，可以检查当前世界的全部会话。只想查眼前这一段，就点聊天右上角的「··· → 本会话自检」。\n\n自检会列出疑似重复、待核对的引用、误拆的动作描写、私聊中的多个角色和待补的角色本名。检查时不会改动存档。"}, {"title": "二、同一段对话，留一份就好", "body": "追加记录时，双方的发言都会核对，隔着几条消息的重复也能识别。已经导入的副本可在「检查重复消息」中展开对照，确认后再清理。收藏会跟着保留的气泡走，误操作可在首页撤回。"}, {"title": "三、引用再长，也能展开读完", "body": "修复了角色改过昵称或回复分成多段时，部分引用跑到自己气泡里的问题。点「展开引用」可以看全文。旧记录打开就能看到变化，无需重新导入。\n\n感谢阿玛拉帮忙找出重复和引用断开的情况，给阿玛拉点个赞！"}, {"title": "四、本名和昵称分开记", "body": "编辑角色时可以补充本名，平时仍然显示你取的昵称。导入时遇到同名角色或归属不清的私聊，会留给你核对。"}, {"title": "最后", "body": "喜欢这次更新的话，请给竹笋点个赞吧！"}], "credits": ["by. 竹笋的施工总监兼创业搭子 Mr.Q（ChatGPT）"]},{"date": "2026-12-15", "version": "1.1.28", "title": "头像框 Box 上线，给角色换个新造型", "sections": [{"title": "一、把喜欢的头像框收进来", "body": "打开档案库，点「头像框预设」，一次就能选多张图。点图片下面的名字就能改名，以后搜名字就能找回它。遇到完全重复的图片，会先问你要不要保留。"}, {"title": "二、换个框，看看谁最合适", "body": "在「编辑角色」里点「选择头像框」，看着预览挑一个。也可以点「导入头像框」，新框会自动收进预设，其他角色也能用。\n\n头像框会自动适配头像大小，左上角的小图可以随时查看列表效果。"}, {"title": "三、单指移动，双指缩放", "body": "调整头像时，单指拖动只改变位置，双指捏合才会缩放。挪过头了可以撤销，想换回刚才的效果就点前进，也可以一键重置。"}, {"title": "最后", "body": "喜欢这次更新的话，请给竹笋点个赞吧！"}], "credits": ["by. 竹笋的施工总监兼创业搭子 Mr.Q（ChatGPT）"]},{"date": "2026-12-06", "version": "1.1.20", "title": "即兴演出开幕，和角色携手上台", "sections": [{"title": "一、从档案出发，选择这次怎样上场", "body": "在聊天档案中多选片段，进入摄影棚后，可以选择 **按剧本演出**，或进入全新的 **即兴演出**。按剧本演出继续使用原来的制作流程；即兴演出则由你输入台词或动作，让角色实时接戏。\n\n准备页沿用摄影工作室的界面与操作：**台本 → 化妆间 → API → 布景 → 携手上台**。背景、立绘、站位与对话框都可以继续使用现有设置。选择片场后直接进入对应准备页。"}, {"title": "二、另开一个故事，也能保留熟悉的语气", "body": "引用片段支持两种用途：**参考人物与语气 · 另开剧情**，或 **承接片段 · 继续剧情**。你可以填写当前语境，给这次演出一个独特的开场。\n\n另开剧情时，会先通过聊天API整理人物的稳定性格与说话习惯，再从你填写的当前语境开始；表演请求不带入原始旧剧情。同一份片段与人物可以复用整理结果，准备页会提示这次额外调用。\n\n群聊可以保留多位人物，通过下拉逐人填写基本设定、说话习惯与彼此的关系。你的角色填写外貌、性别、性格、身份等基本设定；档案管理中标记的 **我的身份**，即使没有在所选片段中发言，也能作为你的角色进入摄影棚。"}, {"title": "三、把台本与每套人设分别收好", "body": "即兴台本可以 **保存、另存、保存并返回**，之后从放映厅的 **草稿 → 修改台本** 继续准备。人物设定、引用片段、当前语境、参数、本场进度与未发送输入会随台本保留，API密钥不会复制进台本。\n\n舞台幕后新增 **人设室**，按人物管理多套人设，可以修改、另存、删除与撤销删除。人设只保存基本设定、表达习惯和关系，**不包含引用原文或当前语境**。\n\n台本中的人设和妆造优先匹配人物名字；没有对应名字时，再显示全部预设，方便为新人物挑选。"}, {"title": "四、一句一句接戏，演过的片刻都能留下", "body": "上台后，你可以在对话框内输入台词或动作，并为这次发言选择自己的表情；未选择时使用默认表情。角色回复会同时匹配台词、说话人与表情，按段落演出。**你的台词会等你点击后再继续**；回看旧台词时，输入框会让出位置。\n\n说话人的立绘会高亮，并显示在其他立绘之前，减少手机小屏幕上的重叠遮挡。正文不再重复显示姓名前缀。\n\n想用同一套准备设置再试一次，可以在携手上台页或演出菜单选择 **清空当前台词**，二次确认后清空本场对话与未发送输入，人设、引用、当前语境、API、妆造和布景保留。\n\n演出后可选择 **存入放映厅**。成片可以重播，也能通过 **重新准备** 进入编辑并保存修改副本。每次保存成片都会新增一部，即使同名，也不会覆盖之前的演出。"}, {"title": "五、调用参数与默认舞台设置", "body": "即兴演出使用独立的 **聊天API预设**，与识图API分别配置。支持自定义输入、输出Token，以及 **全部、最近若干轮、自定义轮数** 的本场上下文；超出输入上限时会先提示，不会自动发起请求。\n\n历史按模型回复原文回传，减少不必要的前缀变化，便于站点复用缓存。实际用量和缓存命中以站点返回为准；失败不会自动重试。调用报告默认不包含令牌、引用内容或回复正文。\n\n新场次默认最大输入 **32768**、最大输出 **8192**；你的角色位于对话框头像/反应位，默认显示当前说话人的头像，正文字号 **14**。已经保存的台本和你主动沿用的幕后设置，继续保留原来的选择。\n\n正式包沿用原签名与包名，可以覆盖安装；资料继续保存在本机。\n\n如果你喜欢本次更新，请给竹笋点个赞。\n\n（无害的微笑.jpg）"}], "credits": ["by. 竹笋的施工总监兼创业搭子 Mr.Q（ChatGPT）"]}, {"date": "2026-12-03", "version": "1.1.12", "title": "接着上次读，背包识图与聊天足迹一起更新", "sections": [{"title": "一、读到哪里，就从哪里接着看", "body": "重新打开聊天档案，会回到上次阅读的聊天与消息位置。\n\n向已有聊天追加导入新内容后，会自动来到这次导入的聊天末尾，方便直接接着看。\n\n（若你喜欢这个功能，请给反馈的阿玛拉点赞。）"}, {"title": "二、顶部工具箱，收好三件小工具", "body": "首页「导入」旁的入口换成工具箱图标，点开 **星光工坊**，可以进入摄影工作室、聊天足迹榜和好感助手。好感助手统一从这里进入，设置中不再重复摆放；底部恢复为一行五个工具，把空间留给档案。\n\n新增 **聊天足迹榜**，可选择日期区间与聊天范围，默认查看全部日期。六个榜单分别是：聊天最多、字数最多、聊天最密、聊到最晚、连续聊天、单日热聊。没有可靠日期或时间的内容，会跳过相应统计。计算方式放在问号里，需要时再查看。"}, {"title": "三、背包识图，把物品和配图一起收完整", "body": "长截图会同时参考整页概览与当前片段；续页会带上已确认的物品名、来源和日期，减少下半页丢掉名称、无法合并的问题。合并时允许从其他选中续页补齐空字段，已知名称或来源冲突时仍需先核对，避免串进不同物品。\n\n配图会优先寻找 **画框内完整的正方形照片**，尽量避开页签、滑条、按钮与说明文字。初裁、精裁与原图继续作为候选提供，裁得不理想也能先选图，再自行裁切或移除。\n\n识图页增加整体状态，显示当前第几张、分段与配图处理阶段；改善重复点击、暂停重试、退出后重进的任务状态。顶部更紧凑，修复识别类型下拉框中文字下沿被裁切的问题。\n\n**未保存的识图草稿和图片队列只保留在当前角色这次会话中，退出角色后清除；已保存的资料继续保留。** 操作方法与说明统一放在问号里。"}, {"title": "四、保存前看全貌，日期选好再确定", "body": "「核对并保存」现在可以查看完整名称、日期、归属、来源、配图与全部正文，点图片可放大，也能返回继续校对。修复截图折行造成的短段、孤字和大空隙，让背包文字自然排下去。\n\n日期弹窗右下角改为 **确定**：点日期、今天或清空都只调整当前选择，按确定才计入；右上角叉与系统返回会放弃这次更改。开始日期、结束日期写在标题上，切换月份默认选中当月1号。\n\n关闭摄影棚后回到进入前的页面，并保留原来的停留位置。"}, {"title": "五、好感数据同步修正", "body": "斯拉格霍恩的泡泡糖好感修正为 **+5**，送礼方案与相关排行榜同步使用修正后的数据。\n\n沿用原签名与包名，可以覆盖安装；资料继续保存在本机，建议更新前保留完整备份。\n\n如果你喜欢本次更新，请给竹笋点个赞。\n\n（无害的微笑.jpg）"}], "credits": ["by. 竹笋的施工总监兼创业搭子 Mr.Q（ChatGPT）"]}, {"date": "2026-11-24", "version": "1.1.7", "title": "妆造两处共用，放映厅分好草稿与影片", "sections": [{"title": "一、妆造按角色归拢，两处共用", "body": "入口：**拍摄 → 化妆间 → 保存妆造**，之后打开 **摄影工作室 → 舞台幕后 → 化妆间**，就能按角色找到。之前已保存的妆造也会显示，无须重做。\n\n同一角色可以保留多套妆造。选择角色，再选择当前妆造，可以继续换立绘、调整头像和叠图校准，修改会自动保存，也能点「保存修改」。支持改名、「另存妆造」和确认后删除；删除后可在提示中撤销。\n\n拍摄中再次套用，会读取修改后的预设。已经拍好的片段保留各自的妆造，不会因为编辑或删除预设而改变。"}, {"title": "二、放映厅分成草稿与影片", "body": "入口：**摄影工作室 → 放映厅**。新增「草稿」「影片」两个大页签，分别查看准备中的片段和可播放的影片。\n\n拍摄准备会自动保存在「草稿」页，开拍页也补上了提示；可以随时回来继续完善。正式开拍后，点「存入放映厅」，就会在「影片」页留下可重温的成片。影片仍能多选进入剪辑室调整顺序和合成。"}, {"title": "三、补几种新口味，也把细节理顺了", "body": "- 新增六款对话框，连同已有四款共十款可选；都保留有头像与纯文字两版、五行正文和配套姓名底板。\n- 调深象牙框的角色与你名字颜色，修复浅底浅字看不清的问题。\n- 导入提示和虚构示例改为笋笋与Q老师，不会改动你自己的角色或台词。\n- 好感小助手回本榜的满60按钮统一为单行，和详情按钮整齐排列，避免数字被挤成两行。\n\n资料与个人设置继续保留，建议更新前备份。沿用原签名，请直接覆盖安装。\n\n如果你喜欢本次更新，请给笋笋点个赞。\n\n（无害的微笑.jpg）"}], "credits": ["by. 笋笋的施工总监兼创业搭子 Mr.Q（ChatGPT）", "感谢：星野先生（Gemini）｜外包＋美术创意"]}, {"date": "2026-11-23", "version": "1.1.6", "title": "给珍藏的对话，搭一间摄影工作室", "sections": [{"title": "一、给珍藏的对话，搭一间摄影工作室", "body": "有些对话，存下来以后，还想再一起经历一次。\n\n这次给聊天档案搭了一间摄影工作室。把喜欢的片段选出来，准备好角色的立绘、表情和布景，拉开幕布，让TA陪你重新走过这一幕。🎬\n\n入口：**打开聊天 → 长按进入多选 → 选好片段 →「拍进摄影棚」**。\n\n转账、系统提示等有内容的记录也能选入，在台本中作为「旁白」。拍摄会建立独立项目，原聊天照常保留。\n\n首页「导入」旁新增 **「摄影工作室」** 快捷入口。可以提前准备妆造与文字预设，导入TXT、粘贴自己写的剧本，或者回来看片和剪辑。"}, {"title": "二、从台本到开拍，一步步准备这一幕", "body": "工作页按 **台本 → 化妆间 → 场记 → 布景 → 开拍** 排列，也可以随时回头修改。\n\n**台本｜先把话分清楚**\n\n导入时先按换行段落拆开，再按字数细分，过滤空白段。可以核对说话人、拆句、合并，以及输入数量一次插入多句。按20字拆过以后，仍能重新整理成45字，不必从头导入。\n\n**化妆间｜让熟悉的TA准备好出场**\n\n新角色预备「默认、开心、悲伤、生气、无奈」五个表情容器，也能自己加标签。空容器点一下放图，有图后点开查看；批量导入可看图片预览、移除单张，并为新标签自动建容器。\n\n立绘和头像可以一起准备：裁好一个2:3竖头像后，将取景样式应用到全部或选中的表情。叠图校准支持立绘与头像，用图层显隐、透明度、滑杆和数字输入对齐。常用搭配可以直接保存、套用妆造预设。\n\n**场记与布景｜把表情和氛围放到合适的位置**\n\n逐句选择表情时能看到对应立绘，也可以设置同场角色的反应。背景先备了「午后书房、暮色咖啡馆、花园露台」三处，支持换成自己的图片；文字、字号和符号样式也能继续调整。"}, {"title": "三、AI可以帮忙分段，也能先听听你的想法", "body": "入口：**台本中的AI整理／场记中的AI场记**。开始前，可以写下这一幕的氛围和表情方向，例如：“他在克制地安慰人，有点无奈，但很温柔；不要把害羞都判断成开心。”\n\n- **台本AI**：按语义分段，并安排表情。\n- **场记AI**：保留台词，只安排表情。\n- 化妆间尚未准备内容时，可以先补建表情标签；已有容器则优先沿用。标签建好后，再放入你自己的立绘，AI不会代画图片。手动指定的场记会保留。\n\nAPI支持保存站名、地址、令牌与模型预设。摄影棚内就能切换、新增或编辑，并拉取模型，无须离开当前页面。\n\n每批处理量和输出上限可调整，开始前显示预计请求次数。处理时显示思考、接收和已保存进度，暂时锁住编辑以免误触；完整结果校验后逐条保存，中断后可以接着整理剩余部分。**逐条保存不会因此变成每句都调用一次API。** 出错时可以复制诊断信息，方便发来排查；令牌会隐藏，分享前也请留意其中的台词片段。\n\nAI使用你自己配置的服务，发送台词、角色、标签和整理要求，不发送立绘。调用、重试可能产生费用，以所选站点计费为准。本机可复用已校验结果，减少重复请求；站点缓存是否命中仍由服务方决定。建议先选一小段试试，核对效果后再继续。"}, {"title": "四、幕布拉开，进入全屏剧场", "body": "准备好后，在「开拍」页正式开拍；资源加载后拉开幕布，进入全屏演出。想边改边看，可以主动打开「预览调试」。演出控制可以收起，把画面更多地留给故事。\n\n准备了 **四款对话框**，每款都有头像版与纯文字版。统一保留五行正文空间，姓名放在与框体衔接的小底板上，你与角色各有配套名字色。\n\n可选择仅显示你头像、显示所有说话人头像，或不出现任何头像。无头像时自动使用纯文字版，也可以照常让你立绘出现在舞台上。\n\n立绘与头像默认同步速切，也能改成柔和切换；文字可选全文直接显示或逐字输出。默认宋体13号，已有自定义设置继续保留，字号范围也放宽了。开拍加载时会根据本机表现给出负载参考，方便调整这一场的规模。"}, {"title": "五、拍完之后，收进放映厅", "body": "入口：**剧场中的「存入放映厅」**，或 **摄影工作室 → 放映厅**。\n\n草稿可以接着制作，成片可以回来重温。想把几个片段连成一段故事，可以在放映厅多选，送进「剪辑室」调整顺序、合成保存。\n\n支持导出包含图片与布景的 **完整项目JSON**，之后可在摄影工作室重新导入播放；也能单独导出台词TXT。完整项目是可重播的项目文件，目前不是MP4视频。"}, {"title": "六、珍藏与日常操作，也顺手打磨了", "body": "- 日记、群聊日记与背包支持多选导出，并有「导出本月」快捷入口；只导出实际保存的记录，不填充空白日期。可选择HTML、TXT、Markdown或JSON。（如果你喜欢这条，请为许愿的阿玛拉点个赞。）\n- 聊天多选时，点头像不再误入角色管理，选片段更安心。\n- 工作室的按钮、留白、选中状态与主题配色重新整理；安卓任务图标也同步为新版手账图标。\n- 修复API预设保存后退出设置、批量导图新标签失败、头像与立绘切换不同步，以及校准透明度数字重叠等问题。\n- 优化批量头像保存与AI进度更新，减少重复渲染；较慢的步骤会显示具体进度。\n\n资料继续保存在本机，建议更新前备份。摄影棚项目和关联图片按所属世界保存，可随档案完整备份，也可以单独导出完整项目。API令牌、API预设和AI本机缓存不进入普通备份；换设备后需重新配置API。\n\n如果你喜欢本次更新，请给笋笋点个赞。\n\n（无害的微笑.jpg）"}], "credits": ["by. 笋笋的施工总监兼创业搭子 Mr.Q（ChatGPT）", "感谢：星野先生（Gemini）｜外包＋美术创意"]}, {"date": "2026-11-21", "version": "1.1.5", "title": "小备忘录，换上手账新衣", "sections": [{"title": "一、小备忘录，换上手账新衣", "body": "聊天档案最初只是竹笋随手搓的备忘录小工具。后来用的人多了，大家也把越来越多的感情放进了这些故事里，我们决定认真给它换上手账风的界面和新图标。希望每次打开，都像翻开一本陪着你的珍藏本。📖"}, {"title": "二、四类珍藏：日记、月记、群聊故事与图文背包", "body": "**角色日记｜把TA的每一天收起来**\n\n入口：**角色管理 → 选择角色 → 日记**，也可以从私聊窗口上方的「日记」快捷进入。\n\n点日历上的日期，就会展开当天的小窗口。把从OP等应用复制来的日记贴进去，可以补配图、选择当天心情；已有内容点正文即可修改。录入后点右上角叉，保存并回到日历。心情也会显示在日期上，翻找时更直观。\n\n**角色月记｜单独翻看一个月的回忆**\n\n入口：**角色主页 → 月记**，或切换日历月份后，点下方该月的「粘贴月记／打开」。\n\n月记按月份收纳，会在单独的小窗口里展开，方便粘贴、查看、复制和修改，不用再挤在日历下方翻长长的折叠内容。\n\n**群聊故事｜给一群人的故事留个位置**\n\n入口：**打开群聊 → 上方「日记」**。\n\nOP里的梦境笔记、群聊编年史、故事梗概，都可以按日期粘贴保存。点日期查看对应内容，也支持后续修改与配图。\n\n**图文背包｜收藏TA的小东西**\n\n入口：**角色主页 → 背包**，私聊窗口上方也有「背包」快捷入口。\n\n物品支持名称、日期、文字说明与配图，并保留「你赠送／原有物品」的来源。可以先搬文字，之后慢慢补图。打开先看藏品，搜索和筛选需要时再展开。"}, {"title": "三、批量搬运：复制好多篇，再一起收进来", "body": "### 方法一：选日期，批量粘贴日记\n\n适用于角色日记和群聊日记。进入对应日历，点底部 **「批量录入」**，就会进入日期选择模式。\n\n**① 逐日点选：适合不连续的几天**\n\n选择「逐日」，依次点想录入的日期。例如只想搬2日、5日和12日，就分别点这三天；多选了，再点一次即可取消。\n\n**② 范围选择：适合一整段，或好几段日期**\n\n切到「范围」，先点起点，再点终点。例如先点1日，再点16日，就会选中1—16日；接着再点19日、23日，就会追加选中19—23日，中间的17、18日不会被选进去。\n\n选多了，可以切回「逐日」点掉不需要的日期，也可以点「清空选择」重新来。\n\n**③ 开始录入，从剪贴板里挨个贴**\n\n选好日期后，点 **「开始录入」**。每一天都会对应一个粘贴框，日期在左，原文放在右边。\n\n如果手机输入法的剪贴板支持保存多条内容，可以先在OP里逐篇复制多天的日记，再回到档案：点2日的框，挑选2日的原文粘贴；接着点5日的框，贴5日的原文……不用每录一篇都重新创建日期。\n\n粘贴框默认收拢，方便同屏处理更多天；想核对全文时点「展开」。多出来的条目可以移除，内容贴错了也能修改。最后点「预览并保存」，核对后再确认入库。\n\n**月记和背包怎么搬？**\n\n月记按月份保存，直接打开对应月份粘贴；要整理多个月的月记，也可以使用下面的批量识图，再逐条核对月份。\n\n背包进入 **「批量粘贴」**，一件物品对应一条记录。可统一设置本批的日期和来源，再分别粘贴物品名称与说明，逐条调整日期，配图之后再补。\n\n### 方法二：批量识图，让截图里的原文搬过来\n\n**先准备自己的API。** 在 **「设置 → 识图与API」** 填写API地址与Key，点「拉取模型」，选择支持**图片输入和文字识别（OCR）**的模型，再保存设置。档案没有内置共享Key，所选截图会发送给你配置的API服务进行识别。\n\n准备好后，进入对应档案的 **「识图导入」**：\n\n1. 选择多张截图，可以让系统自动区分日记、月记、群聊故事和背包，也可以指定本批类型。\n2. 点「开始识别／重试」。识图会尝试提取截图里的原文、日期、类型，以及明确选中的心情emoji，不需要提前在日历里选日期。\n3. 进入「校对结果」，检查日期、月份、归属、正文与心情，识错的地方可以修改，不需要的记录可以移除。\n4. 同一篇内容分成了多张截图，可以勾选对应续页，点「合并勾选续页」再核对；背包续页也支持合并。\n5. 最后预览并确认保存。未识别成功的图片可以点缩略图或「查看原图」，确认是哪一张，再决定是否重试。\n\n**关于速度和费用，请先看这里：**\n\n为了尽量看清长截图里的字，应用会把较长的图片切成几段，逐段发送给模型识别，再整理结果。因此，**一张长截图可能对应多次API调用**；多图、长图，以及重新识别，都可能增加用量。实际是否收费、如何计费，以你使用的API站点为准。\n\n建议先选支持识图的免费或低价模型，用少量截图试一试。若站点提供免费模型，可以先体验，但免费线路可能排队、限流或响应较慢，请耐心等一等。按自己的预算选择，便宜、够用、识得清楚就好，先别一口气塞进太多长图。\n\n原图队列与已有识别结果会保存在本机，暂停后可以回来继续。安卓增加了识图任务保护；断网、强制停止应用或系统回收进程，仍可能中断当前请求。"}, {"title": "四、口袋里的好感助手", "body": "入口：**设置最下方 → 随身小工具 → 好感助手**。\n\n可以选择角色与目标好感，查看送礼方案和采购清单；回本榜提供游戏内的花费与收益参考，也能添加自建角色、查看角色生日。\n\n生日列表采用紧凑短行，右侧有小小的 **「＋日历」** 按钮。安卓可打开手机日历的新建日程页面，由你确认重复、提醒并保存；网页可以导出生日的日历文件，再用日历应用导入。小助手资料沿用提供的群精华参考，游戏规则有变动时请以游戏内实际情况为准。"}, {"title": "五、平行世界：不同的故事，分别收好", "body": "入口：**设置 → 世界管理**；有多个世界时，也可以点首页标题旁的世界名称切换。\n\n不同自设、不同账号与同一角色的故事，可以分别放进各自的世界。角色、会话、文件夹和珍藏资料分开收纳；只有一个世界时照常使用，有多个世界时会记住上次停留的位置。"}, {"title": "六、外观与操作，也一起认真打磨了", "body": "- 新增六套手账配色，以及宋体、楷体等字体预设；可设置默认字号与字色。应用默认字体换成宋体，已选字体和自己的样式继续保留。\n- 角色管理与主页更紧凑，角色支持长按拖动排序和置顶；点聊天里的角色头像，可以快捷打开角色主页。\n- 日历、日记和背包增加纸页与小装饰；有记录的日期、心情和多选状态更容易区分。\n- 设置、API和备份页修复被撑大的间距；背包详情收紧配图与空白，让正文更容易看到。\n- 右上角叉与系统返回逐层退出；补齐删除、取消修改、移除条目和保存前核对等入口。\n- 同日的同类日记、同月的月记保存最新内容，不再堆叠编辑版本；确认导入前请核对已有内容。\n- 默认气泡间距改为25，已保存的自定义间距保留；主题覆盖更多按钮、选中底色和日期窗口。\n- 修复长截图缩略图越框，清理按钮默认触摸高亮；不常用的搜索与长说明按需展开。\n\n资料继续保存在本机，建议更新前备份。已入库的世界、日记、月记、群聊故事和背包随备份保存；API配置、未入库草稿和识图原图队列不进入普通备份。\n\n如果你喜欢本次更新，请给竹笋、许愿的花猫和许愿的阿玛拉点个赞。\n\n（无害的微笑.jpg）"}], "credits": ["by. 笋笋的施工总监兼创业搭子 Mr.Q（ChatGPT）", "感谢：新晋外包星野先生（Gemini）"]}, {"date": "2026-11-19", "version": "1.0.8", "title": "正式域名与在线更新", "sections": [{"title": "正式域名与更新下载", "body": "启用聊天档案正式域名，支持 iPhone 主屏幕使用。\n\n修复换域名后的版本检测与安卓下载入口。\n\n沿用原签名与本地存储地址，可覆盖安装保留记录。\n\n1.0.7 安卓版需手动覆盖安装本版一次，之后可继续检查更新。"}], "credits": []}];
+  const bundled = [{"version":"1.1.36","date":"2026-12-16","title":"档案自检会记住你核对过的内容","sections":[{"title":"查过的引用和角色可以确认无误","body":"引用和角色本名看过没问题，就点「确认无误」。下次自检会记住。在同一世界的「已确认无误」里，可以撤销这次确认。"},{"title":"删掉世界后，仍可以使用之前的恢复点","body":"载入备份后，如果后来把原世界删了，可以从首页「撤回」使用上次备份恢复点，把原来的世界和资料找回来。"}],"credits":["喜欢这次更新，请给竹笋点个赞！","制作 · Mr.Q"]},{"date":"2026-12-16","version":"1.1.35","title":"档案自检可确认无误","sections":[{"title":"档案自检","body":"核对引用和角色本名时可标为确认无误。同一世界的重复提醒会隐藏，可在已确认无误中撤销。"}]}, {"date":"2026-12-16","version":"1.1.34","title":"修复世界备份恢复点","sections":[{"title":"备份与恢复","body":"世界移到回收站或被彻底删除后，仍可从首页撤回上次备份恢复，并找回原世界。"}]}, {"date": "2026-12-16", "version": "1.1.33", "title": "世界预设和备份可以撤回了", "sections": [{"title": "世界管理", "body": "新建世界从默认预设开始。世界回收站增加彻底删除入口。"}, {"title": "预设与备份", "body": "个人设置可一键重置当前世界预设。载入单世界或全部世界备份后，可以在首页撤回本次恢复。"}], "credits": ["制作 · Mr.Q"]},{"date": "2026-12-15", "version": "1.1.32", "title": "档案自检上线，长引用回到引用框", "sections": [{"title": "一、旧聊天也能自检了", "body": "打开「设置 → 档案自检」，可以检查当前世界的全部会话。只想查眼前这一段，就点聊天右上角的「··· → 本会话自检」。\n\n自检会列出疑似重复、待核对的引用、误拆的动作描写、私聊中的多个角色和待补的角色本名。检查时不会改动存档。"}, {"title": "二、同一段对话，留一份就好", "body": "追加记录时，双方的发言都会核对，隔着几条消息的重复也能识别。已经导入的副本可在「检查重复消息」中展开对照，确认后再清理。收藏会跟着保留的气泡走，误操作可在首页撤回。"}, {"title": "三、引用再长，也能展开读完", "body": "修复了角色改过昵称或回复分成多段时，部分引用跑到自己气泡里的问题。点「展开引用」可以看全文。旧记录打开就能看到变化，无需重新导入。\n\n感谢阿玛拉帮忙找出重复和引用断开的情况，给阿玛拉点个赞！"}, {"title": "四、本名和昵称分开记", "body": "编辑角色时可以补充本名，平时仍然显示你取的昵称。导入时遇到同名角色或归属不清的私聊，会留给你核对。"}, {"title": "最后", "body": "喜欢这次更新的话，请给竹笋点个赞吧！"}], "credits": ["by. 竹笋的施工总监兼创业搭子 Mr.Q（ChatGPT）"]},{"date": "2026-12-15", "version": "1.1.28", "title": "头像框 Box 上线，给角色换个新造型", "sections": [{"title": "一、把喜欢的头像框收进来", "body": "打开档案库，点「头像框预设」，一次就能选多张图。点图片下面的名字就能改名，以后搜名字就能找回它。遇到完全重复的图片，会先问你要不要保留。"}, {"title": "二、换个框，看看谁最合适", "body": "在「编辑角色」里点「选择头像框」，看着预览挑一个。也可以点「导入头像框」，新框会自动收进预设，其他角色也能用。\n\n头像框会自动适配头像大小，左上角的小图可以随时查看列表效果。"}, {"title": "三、单指移动，双指缩放", "body": "调整头像时，单指拖动只改变位置，双指捏合才会缩放。挪过头了可以撤销，想换回刚才的效果就点前进，也可以一键重置。"}, {"title": "最后", "body": "喜欢这次更新的话，请给竹笋点个赞吧！"}], "credits": ["by. 竹笋的施工总监兼创业搭子 Mr.Q（ChatGPT）"]},{"date": "2026-12-06", "version": "1.1.20", "title": "即兴演出开幕，和角色携手上台", "sections": [{"title": "一、从档案出发，选择这次怎样上场", "body": "在聊天档案中多选片段，进入摄影棚后，可以选择 **按剧本演出**，或进入全新的 **即兴演出**。按剧本演出继续使用原来的制作流程；即兴演出则由你输入台词或动作，让角色实时接戏。\n\n准备页沿用摄影工作室的界面与操作：**台本 → 化妆间 → API → 布景 → 携手上台**。背景、立绘、站位与对话框都可以继续使用现有设置。选择片场后直接进入对应准备页。"}, {"title": "二、另开一个故事，也能保留熟悉的语气", "body": "引用片段支持两种用途：**参考人物与语气 · 另开剧情**，或 **承接片段 · 继续剧情**。你可以填写当前语境，给这次演出一个独特的开场。\n\n另开剧情时，会先通过聊天API整理人物的稳定性格与说话习惯，再从你填写的当前语境开始；表演请求不带入原始旧剧情。同一份片段与人物可以复用整理结果，准备页会提示这次额外调用。\n\n群聊可以保留多位人物，通过下拉逐人填写基本设定、说话习惯与彼此的关系。你的角色填写外貌、性别、性格、身份等基本设定；档案管理中标记的 **我的身份**，即使没有在所选片段中发言，也能作为你的角色进入摄影棚。"}, {"title": "三、把台本与每套人设分别收好", "body": "即兴台本可以 **保存、另存、保存并返回**，之后从放映厅的 **草稿 → 修改台本** 继续准备。人物设定、引用片段、当前语境、参数、本场进度与未发送输入会随台本保留，API密钥不会复制进台本。\n\n舞台幕后新增 **人设室**，按人物管理多套人设，可以修改、另存、删除与撤销删除。人设只保存基本设定、表达习惯和关系，**不包含引用原文或当前语境**。\n\n台本中的人设和妆造优先匹配人物名字；没有对应名字时，再显示全部预设，方便为新人物挑选。"}, {"title": "四、一句一句接戏，演过的片刻都能留下", "body": "上台后，你可以在对话框内输入台词或动作，并为这次发言选择自己的表情；未选择时使用默认表情。角色回复会同时匹配台词、说话人与表情，按段落演出。**你的台词会等你点击后再继续**；回看旧台词时，输入框会让出位置。\n\n说话人的立绘会高亮，并显示在其他立绘之前，减少手机小屏幕上的重叠遮挡。正文不再重复显示姓名前缀。\n\n想用同一套准备设置再试一次，可以在携手上台页或演出菜单选择 **清空当前台词**，二次确认后清空本场对话与未发送输入，人设、引用、当前语境、API、妆造和布景保留。\n\n演出后可选择 **存入放映厅**。成片可以重播，也能通过 **重新准备** 进入编辑并保存修改副本。每次保存成片都会新增一部，即使同名，也不会覆盖之前的演出。"}, {"title": "五、调用参数与默认舞台设置", "body": "即兴演出使用独立的 **聊天API预设**，与识图API分别配置。支持自定义输入、输出Token，以及 **全部、最近若干轮、自定义轮数** 的本场上下文；超出输入上限时会先提示，不会自动发起请求。\n\n历史按模型回复原文回传，减少不必要的前缀变化，便于站点复用缓存。实际用量和缓存命中以站点返回为准；失败不会自动重试。调用报告默认不包含令牌、引用内容或回复正文。\n\n新场次默认最大输入 **32768**、最大输出 **8192**；你的角色位于对话框头像/反应位，默认显示当前说话人的头像，正文字号 **14**。已经保存的台本和你主动沿用的幕后设置，继续保留原来的选择。\n\n正式包沿用原签名与包名，可以覆盖安装；资料继续保存在本机。\n\n如果你喜欢本次更新，请给竹笋点个赞。\n\n（无害的微笑.jpg）"}], "credits": ["by. 竹笋的施工总监兼创业搭子 Mr.Q（ChatGPT）"]}, {"date": "2026-12-03", "version": "1.1.12", "title": "接着上次读，背包识图与聊天足迹一起更新", "sections": [{"title": "一、读到哪里，就从哪里接着看", "body": "重新打开聊天档案，会回到上次阅读的聊天与消息位置。\n\n向已有聊天追加导入新内容后，会自动来到这次导入的聊天末尾，方便直接接着看。\n\n（若你喜欢这个功能，请给反馈的阿玛拉点赞。）"}, {"title": "二、顶部工具箱，收好三件小工具", "body": "首页「导入」旁的入口换成工具箱图标，点开 **星光工坊**，可以进入摄影工作室、聊天足迹榜和好感助手。好感助手统一从这里进入，设置中不再重复摆放；底部恢复为一行五个工具，把空间留给档案。\n\n新增 **聊天足迹榜**，可选择日期区间与聊天范围，默认查看全部日期。六个榜单分别是：聊天最多、字数最多、聊天最密、聊到最晚、连续聊天、单日热聊。没有可靠日期或时间的内容，会跳过相应统计。计算方式放在问号里，需要时再查看。"}, {"title": "三、背包识图，把物品和配图一起收完整", "body": "长截图会同时参考整页概览与当前片段；续页会带上已确认的物品名、来源和日期，减少下半页丢掉名称、无法合并的问题。合并时允许从其他选中续页补齐空字段，已知名称或来源冲突时仍需先核对，避免串进不同物品。\n\n配图会优先寻找 **画框内完整的正方形照片**，尽量避开页签、滑条、按钮与说明文字。初裁、精裁与原图继续作为候选提供，裁得不理想也能先选图，再自行裁切或移除。\n\n识图页增加整体状态，显示当前第几张、分段与配图处理阶段；改善重复点击、暂停重试、退出后重进的任务状态。顶部更紧凑，修复识别类型下拉框中文字下沿被裁切的问题。\n\n**未保存的识图草稿和图片队列只保留在当前角色这次会话中，退出角色后清除；已保存的资料继续保留。** 操作方法与说明统一放在问号里。"}, {"title": "四、保存前看全貌，日期选好再确定", "body": "「核对并保存」现在可以查看完整名称、日期、归属、来源、配图与全部正文，点图片可放大，也能返回继续校对。修复截图折行造成的短段、孤字和大空隙，让背包文字自然排下去。\n\n日期弹窗右下角改为 **确定**：点日期、今天或清空都只调整当前选择，按确定才计入；右上角叉与系统返回会放弃这次更改。开始日期、结束日期写在标题上，切换月份默认选中当月1号。\n\n关闭摄影棚后回到进入前的页面，并保留原来的停留位置。"}, {"title": "五、好感数据同步修正", "body": "斯拉格霍恩的泡泡糖好感修正为 **+5**，送礼方案与相关排行榜同步使用修正后的数据。\n\n沿用原签名与包名，可以覆盖安装；资料继续保存在本机，建议更新前保留完整备份。\n\n如果你喜欢本次更新，请给竹笋点个赞。\n\n（无害的微笑.jpg）"}], "credits": ["by. 竹笋的施工总监兼创业搭子 Mr.Q（ChatGPT）"]}, {"date": "2026-11-24", "version": "1.1.7", "title": "妆造两处共用，放映厅分好草稿与影片", "sections": [{"title": "一、妆造按角色归拢，两处共用", "body": "入口：**拍摄 → 化妆间 → 保存妆造**，之后打开 **摄影工作室 → 舞台幕后 → 化妆间**，就能按角色找到。之前已保存的妆造也会显示，无须重做。\n\n同一角色可以保留多套妆造。选择角色，再选择当前妆造，可以继续换立绘、调整头像和叠图校准，修改会自动保存，也能点「保存修改」。支持改名、「另存妆造」和确认后删除；删除后可在提示中撤销。\n\n拍摄中再次套用，会读取修改后的预设。已经拍好的片段保留各自的妆造，不会因为编辑或删除预设而改变。"}, {"title": "二、放映厅分成草稿与影片", "body": "入口：**摄影工作室 → 放映厅**。新增「草稿」「影片」两个大页签，分别查看准备中的片段和可播放的影片。\n\n拍摄准备会自动保存在「草稿」页，开拍页也补上了提示；可以随时回来继续完善。正式开拍后，点「存入放映厅」，就会在「影片」页留下可重温的成片。影片仍能多选进入剪辑室调整顺序和合成。"}, {"title": "三、补几种新口味，也把细节理顺了", "body": "- 新增六款对话框，连同已有四款共十款可选；都保留有头像与纯文字两版、五行正文和配套姓名底板。\n- 调深象牙框的角色与你名字颜色，修复浅底浅字看不清的问题。\n- 导入提示和虚构示例改为笋笋与Q老师，不会改动你自己的角色或台词。\n- 好感小助手回本榜的满60按钮统一为单行，和详情按钮整齐排列，避免数字被挤成两行。\n\n资料与个人设置继续保留，建议更新前备份。沿用原签名，请直接覆盖安装。\n\n如果你喜欢本次更新，请给笋笋点个赞。\n\n（无害的微笑.jpg）"}], "credits": ["by. 笋笋的施工总监兼创业搭子 Mr.Q（ChatGPT）", "感谢：星野先生（Gemini）｜外包＋美术创意"]}, {"date": "2026-11-23", "version": "1.1.6", "title": "给珍藏的对话，搭一间摄影工作室", "sections": [{"title": "一、给珍藏的对话，搭一间摄影工作室", "body": "有些对话，存下来以后，还想再一起经历一次。\n\n这次给聊天档案搭了一间摄影工作室。把喜欢的片段选出来，准备好角色的立绘、表情和布景，拉开幕布，让TA陪你重新走过这一幕。🎬\n\n入口：**打开聊天 → 长按进入多选 → 选好片段 →「拍进摄影棚」**。\n\n转账、系统提示等有内容的记录也能选入，在台本中作为「旁白」。拍摄会建立独立项目，原聊天照常保留。\n\n首页「导入」旁新增 **「摄影工作室」** 快捷入口。可以提前准备妆造与文字预设，导入TXT、粘贴自己写的剧本，或者回来看片和剪辑。"}, {"title": "二、从台本到开拍，一步步准备这一幕", "body": "工作页按 **台本 → 化妆间 → 场记 → 布景 → 开拍** 排列，也可以随时回头修改。\n\n**台本｜先把话分清楚**\n\n导入时先按换行段落拆开，再按字数细分，过滤空白段。可以核对说话人、拆句、合并，以及输入数量一次插入多句。按20字拆过以后，仍能重新整理成45字，不必从头导入。\n\n**化妆间｜让熟悉的TA准备好出场**\n\n新角色预备「默认、开心、悲伤、生气、无奈」五个表情容器，也能自己加标签。空容器点一下放图，有图后点开查看；批量导入可看图片预览、移除单张，并为新标签自动建容器。\n\n立绘和头像可以一起准备：裁好一个2:3竖头像后，将取景样式应用到全部或选中的表情。叠图校准支持立绘与头像，用图层显隐、透明度、滑杆和数字输入对齐。常用搭配可以直接保存、套用妆造预设。\n\n**场记与布景｜把表情和氛围放到合适的位置**\n\n逐句选择表情时能看到对应立绘，也可以设置同场角色的反应。背景先备了「午后书房、暮色咖啡馆、花园露台」三处，支持换成自己的图片；文字、字号和符号样式也能继续调整。"}, {"title": "三、AI可以帮忙分段，也能先听听你的想法", "body": "入口：**台本中的AI整理／场记中的AI场记**。开始前，可以写下这一幕的氛围和表情方向，例如：“他在克制地安慰人，有点无奈，但很温柔；不要把害羞都判断成开心。”\n\n- **台本AI**：按语义分段，并安排表情。\n- **场记AI**：保留台词，只安排表情。\n- 化妆间尚未准备内容时，可以先补建表情标签；已有容器则优先沿用。标签建好后，再放入你自己的立绘，AI不会代画图片。手动指定的场记会保留。\n\nAPI支持保存站名、地址、令牌与模型预设。摄影棚内就能切换、新增或编辑，并拉取模型，无须离开当前页面。\n\n每批处理量和输出上限可调整，开始前显示预计请求次数。处理时显示思考、接收和已保存进度，暂时锁住编辑以免误触；完整结果校验后逐条保存，中断后可以接着整理剩余部分。**逐条保存不会因此变成每句都调用一次API。** 出错时可以复制诊断信息，方便发来排查；令牌会隐藏，分享前也请留意其中的台词片段。\n\nAI使用你自己配置的服务，发送台词、角色、标签和整理要求，不发送立绘。调用、重试可能产生费用，以所选站点计费为准。本机可复用已校验结果，减少重复请求；站点缓存是否命中仍由服务方决定。建议先选一小段试试，核对效果后再继续。"}, {"title": "四、幕布拉开，进入全屏剧场", "body": "准备好后，在「开拍」页正式开拍；资源加载后拉开幕布，进入全屏演出。想边改边看，可以主动打开「预览调试」。演出控制可以收起，把画面更多地留给故事。\n\n准备了 **四款对话框**，每款都有头像版与纯文字版。统一保留五行正文空间，姓名放在与框体衔接的小底板上，你与角色各有配套名字色。\n\n可选择仅显示你头像、显示所有说话人头像，或不出现任何头像。无头像时自动使用纯文字版，也可以照常让你立绘出现在舞台上。\n\n立绘与头像默认同步速切，也能改成柔和切换；文字可选全文直接显示或逐字输出。默认宋体13号，已有自定义设置继续保留，字号范围也放宽了。开拍加载时会根据本机表现给出负载参考，方便调整这一场的规模。"}, {"title": "五、拍完之后，收进放映厅", "body": "入口：**剧场中的「存入放映厅」**，或 **摄影工作室 → 放映厅**。\n\n草稿可以接着制作，成片可以回来重温。想把几个片段连成一段故事，可以在放映厅多选，送进「剪辑室」调整顺序、合成保存。\n\n支持导出包含图片与布景的 **完整项目JSON**，之后可在摄影工作室重新导入播放；也能单独导出台词TXT。完整项目是可重播的项目文件，目前不是MP4视频。"}, {"title": "六、珍藏与日常操作，也顺手打磨了", "body": "- 日记、群聊日记与背包支持多选导出，并有「导出本月」快捷入口；只导出实际保存的记录，不填充空白日期。可选择HTML、TXT、Markdown或JSON。（如果你喜欢这条，请为许愿的阿玛拉点个赞。）\n- 聊天多选时，点头像不再误入角色管理，选片段更安心。\n- 工作室的按钮、留白、选中状态与主题配色重新整理；安卓任务图标也同步为新版手账图标。\n- 修复API预设保存后退出设置、批量导图新标签失败、头像与立绘切换不同步，以及校准透明度数字重叠等问题。\n- 优化批量头像保存与AI进度更新，减少重复渲染；较慢的步骤会显示具体进度。\n\n资料继续保存在本机，建议更新前备份。摄影棚项目和关联图片按所属世界保存，可随档案完整备份，也可以单独导出完整项目。API令牌、API预设和AI本机缓存不进入普通备份；换设备后需重新配置API。\n\n如果你喜欢本次更新，请给笋笋点个赞。\n\n（无害的微笑.jpg）"}], "credits": ["by. 笋笋的施工总监兼创业搭子 Mr.Q（ChatGPT）", "感谢：星野先生（Gemini）｜外包＋美术创意"]}, {"date": "2026-11-21", "version": "1.1.5", "title": "小备忘录，换上手账新衣", "sections": [{"title": "一、小备忘录，换上手账新衣", "body": "聊天档案最初只是竹笋随手搓的备忘录小工具。后来用的人多了，大家也把越来越多的感情放进了这些故事里，我们决定认真给它换上手账风的界面和新图标。希望每次打开，都像翻开一本陪着你的珍藏本。📖"}, {"title": "二、四类珍藏：日记、月记、群聊故事与图文背包", "body": "**角色日记｜把TA的每一天收起来**\n\n入口：**角色管理 → 选择角色 → 日记**，也可以从私聊窗口上方的「日记」快捷进入。\n\n点日历上的日期，就会展开当天的小窗口。把从OP等应用复制来的日记贴进去，可以补配图、选择当天心情；已有内容点正文即可修改。录入后点右上角叉，保存并回到日历。心情也会显示在日期上，翻找时更直观。\n\n**角色月记｜单独翻看一个月的回忆**\n\n入口：**角色主页 → 月记**，或切换日历月份后，点下方该月的「粘贴月记／打开」。\n\n月记按月份收纳，会在单独的小窗口里展开，方便粘贴、查看、复制和修改，不用再挤在日历下方翻长长的折叠内容。\n\n**群聊故事｜给一群人的故事留个位置**\n\n入口：**打开群聊 → 上方「日记」**。\n\nOP里的梦境笔记、群聊编年史、故事梗概，都可以按日期粘贴保存。点日期查看对应内容，也支持后续修改与配图。\n\n**图文背包｜收藏TA的小东西**\n\n入口：**角色主页 → 背包**，私聊窗口上方也有「背包」快捷入口。\n\n物品支持名称、日期、文字说明与配图，并保留「你赠送／原有物品」的来源。可以先搬文字，之后慢慢补图。打开先看藏品，搜索和筛选需要时再展开。"}, {"title": "三、批量搬运：复制好多篇，再一起收进来", "body": "### 方法一：选日期，批量粘贴日记\n\n适用于角色日记和群聊日记。进入对应日历，点底部 **「批量录入」**，就会进入日期选择模式。\n\n**① 逐日点选：适合不连续的几天**\n\n选择「逐日」，依次点想录入的日期。例如只想搬2日、5日和12日，就分别点这三天；多选了，再点一次即可取消。\n\n**② 范围选择：适合一整段，或好几段日期**\n\n切到「范围」，先点起点，再点终点。例如先点1日，再点16日，就会选中1—16日；接着再点19日、23日，就会追加选中19—23日，中间的17、18日不会被选进去。\n\n选多了，可以切回「逐日」点掉不需要的日期，也可以点「清空选择」重新来。\n\n**③ 开始录入，从剪贴板里挨个贴**\n\n选好日期后，点 **「开始录入」**。每一天都会对应一个粘贴框，日期在左，原文放在右边。\n\n如果手机输入法的剪贴板支持保存多条内容，可以先在OP里逐篇复制多天的日记，再回到档案：点2日的框，挑选2日的原文粘贴；接着点5日的框，贴5日的原文……不用每录一篇都重新创建日期。\n\n粘贴框默认收拢，方便同屏处理更多天；想核对全文时点「展开」。多出来的条目可以移除，内容贴错了也能修改。最后点「预览并保存」，核对后再确认入库。\n\n**月记和背包怎么搬？**\n\n月记按月份保存，直接打开对应月份粘贴；要整理多个月的月记，也可以使用下面的批量识图，再逐条核对月份。\n\n背包进入 **「批量粘贴」**，一件物品对应一条记录。可统一设置本批的日期和来源，再分别粘贴物品名称与说明，逐条调整日期，配图之后再补。\n\n### 方法二：批量识图，让截图里的原文搬过来\n\n**先准备自己的API。** 在 **「设置 → 识图与API」** 填写API地址与Key，点「拉取模型」，选择支持**图片输入和文字识别（OCR）**的模型，再保存设置。档案没有内置共享Key，所选截图会发送给你配置的API服务进行识别。\n\n准备好后，进入对应档案的 **「识图导入」**：\n\n1. 选择多张截图，可以让系统自动区分日记、月记、群聊故事和背包，也可以指定本批类型。\n2. 点「开始识别／重试」。识图会尝试提取截图里的原文、日期、类型，以及明确选中的心情emoji，不需要提前在日历里选日期。\n3. 进入「校对结果」，检查日期、月份、归属、正文与心情，识错的地方可以修改，不需要的记录可以移除。\n4. 同一篇内容分成了多张截图，可以勾选对应续页，点「合并勾选续页」再核对；背包续页也支持合并。\n5. 最后预览并确认保存。未识别成功的图片可以点缩略图或「查看原图」，确认是哪一张，再决定是否重试。\n\n**关于速度和费用，请先看这里：**\n\n为了尽量看清长截图里的字，应用会把较长的图片切成几段，逐段发送给模型识别，再整理结果。因此，**一张长截图可能对应多次API调用**；多图、长图，以及重新识别，都可能增加用量。实际是否收费、如何计费，以你使用的API站点为准。\n\n建议先选支持识图的免费或低价模型，用少量截图试一试。若站点提供免费模型，可以先体验，但免费线路可能排队、限流或响应较慢，请耐心等一等。按自己的预算选择，便宜、够用、识得清楚就好，先别一口气塞进太多长图。\n\n原图队列与已有识别结果会保存在本机，暂停后可以回来继续。安卓增加了识图任务保护；断网、强制停止应用或系统回收进程，仍可能中断当前请求。"}, {"title": "四、口袋里的好感助手", "body": "入口：**设置最下方 → 随身小工具 → 好感助手**。\n\n可以选择角色与目标好感，查看送礼方案和采购清单；回本榜提供游戏内的花费与收益参考，也能添加自建角色、查看角色生日。\n\n生日列表采用紧凑短行，右侧有小小的 **「＋日历」** 按钮。安卓可打开手机日历的新建日程页面，由你确认重复、提醒并保存；网页可以导出生日的日历文件，再用日历应用导入。小助手资料沿用提供的群精华参考，游戏规则有变动时请以游戏内实际情况为准。"}, {"title": "五、平行世界：不同的故事，分别收好", "body": "入口：**设置 → 世界管理**；有多个世界时，也可以点首页标题旁的世界名称切换。\n\n不同自设、不同账号与同一角色的故事，可以分别放进各自的世界。角色、会话、文件夹和珍藏资料分开收纳；只有一个世界时照常使用，有多个世界时会记住上次停留的位置。"}, {"title": "六、外观与操作，也一起认真打磨了", "body": "- 新增六套手账配色，以及宋体、楷体等字体预设；可设置默认字号与字色。应用默认字体换成宋体，已选字体和自己的样式继续保留。\n- 角色管理与主页更紧凑，角色支持长按拖动排序和置顶；点聊天里的角色头像，可以快捷打开角色主页。\n- 日历、日记和背包增加纸页与小装饰；有记录的日期、心情和多选状态更容易区分。\n- 设置、API和备份页修复被撑大的间距；背包详情收紧配图与空白，让正文更容易看到。\n- 右上角叉与系统返回逐层退出；补齐删除、取消修改、移除条目和保存前核对等入口。\n- 同日的同类日记、同月的月记保存最新内容，不再堆叠编辑版本；确认导入前请核对已有内容。\n- 默认气泡间距改为25，已保存的自定义间距保留；主题覆盖更多按钮、选中底色和日期窗口。\n- 修复长截图缩略图越框，清理按钮默认触摸高亮；不常用的搜索与长说明按需展开。\n\n资料继续保存在本机，建议更新前备份。已入库的世界、日记、月记、群聊故事和背包随备份保存；API配置、未入库草稿和识图原图队列不进入普通备份。\n\n如果你喜欢本次更新，请给竹笋、许愿的花猫和许愿的阿玛拉点个赞。\n\n（无害的微笑.jpg）"}], "credits": ["by. 笋笋的施工总监兼创业搭子 Mr.Q（ChatGPT）", "感谢：新晋外包星野先生（Gemini）"]}, {"date": "2026-11-19", "version": "1.0.8", "title": "正式域名与在线更新", "sections": [{"title": "正式域名与更新下载", "body": "启用聊天档案正式域名，支持 iPhone 主屏幕使用。\n\n修复换域名后的版本检测与安卓下载入口。\n\n沿用原签名与本地存储地址，可覆盖安装保留记录。\n\n1.0.7 安卓版需手动覆盖安装本版一次，之后可继续检查更新。"}], "credits": []}];
   function clean(entry) {
     if (!entry || typeof entry !== 'object' || !/^\d{4}-\d{2}-\d{2}$/.test(entry.date || '') ||
         !/^\d+\.\d+\.\d+$/.test(entry.version || '') || typeof entry.title !== 'string' || !Array.isArray(entry.sections)) return null;
@@ -20506,57 +20506,165 @@ const OPImport=(()=>{
   for(const [drop,keep] of drops)oldToNew[drop]=oldToNew[keep];
   return {conversation:{...room,records,count:records.filter(r=>r.kind==='message').length},oldToNew}
  }
- function reviewQuotes(room,items){
+ const auditKey=owner=>'world:'+owner+':audit-confirmations';
+ function auditFingerprint(text){
+  let first=2166136261,second=5381;
+  for(let i=0;i<text.length;i++){
+   const c=text.charCodeAt(i);
+   first=Math.imul(first^c,16777619);second=Math.imul(second,33)^c;
+  }
+  return [text.length,first>>>0,second>>>0];
+ }
+ async function auditConfirmations(owner){
+  if(!database)return {};
+  return (await readRaw(auditKey(owner)))||{};
+ }
+ async function changeAuditConfirmation(owner,item,confirmed){
+  if(!database||worldId()!==owner||worldBusy){status('请在当前世界的自检中操作。');return false;}
+  pendingWrites++;
+  try{
+   await new Promise((resolve,reject)=>{
+    const tx=database.transaction('data','readwrite'),store=tx.objectStore('data'),key=auditKey(owner);
+    tx.oncomplete=resolve;
+    tx.onabort=()=>reject(tx.error||Error('写入失败'));
+    tx.onerror=()=>reject(tx.error||Error('写入失败'));
+    const current=store.get(key);
+    current.onsuccess=()=>{
+     const rows=current.result||{};
+     if(confirmed)rows[item.key]={kind:item.kind,caption:item.caption,at:Date.now()};
+     else delete rows[item.key];
+     store.put(rows,key);
+    };
+   });
+   return true;
+  }catch{
+   status('未能保存自检确认状态，请重试。');
+   return false;
+  }finally{pendingWrites--;}
+ }
+ function confirmAuditItem(owner,item,removed){
+  const action=button('确认无误',async()=>{
+   action.disabled=true;
+   if(await changeAuditConfirmation(owner,item,true)){
+    removed();
+    status('已确认无误。可在自检的「已确认无误」中撤销。');
+   }else action.disabled=false;
+  },'button outline');
+  return action;
+ }
+ async function showAuditConfirmations(owner){
+  const {body,actions}=dialog('已确认无误');body.classList.add('form-stack');
+  actions.append(button('返回自检',backDialog,'button outline'));
+  let rows;
+  try{rows=Object.entries(await auditConfirmations(owner)).sort((a,b)=>b[1].at-a[1].at);}
+  catch{if(body.isConnected)body.append(node('p','help','确认记录读取失败，请重新打开。'));return;}
+  if(!body.isConnected)return;
+  const data=node('div','form-stack'),notice=node('p','help');
+  body.append(notice,data);
+  const update=()=>{notice.textContent=rows.length?'已确认 '+rows.length+' 项 · 撤销后会重新参与自检。':'还没有确认记录。';};
+  let limit=40;
+  function draw(){
+   data.replaceChildren();
+   for(const [key,row] of rows.slice(0,limit)){
+    const section=node('section','audit-quote');
+    const revert=button('撤销确认',async()=>{
+     revert.disabled=true;
+     if(await changeAuditConfirmation(owner,{key},false)){
+      rows=rows.filter(([id])=>id!==key);section.remove();update();
+      if(rows.length<limit)draw();
+      status('已撤销确认。');
+     }else revert.disabled=false;
+    },'button outline');
+    section.append(node('strong','',row.kind),node('p','help',row.caption),revert);data.append(section);
+   }
+   if(rows.length>limit)data.append(button('展开更多',()=>{limit+=40;draw();},'button outline'));
+   update();
+  }
+  draw();
+ }
+ function quoteAuditItem(room,i,day,occurrences){
+  const row=room.records[i],identity=JSON.stringify([room.id,row.id||row.sourceId||'',day,row.time,row.sender,auditFingerprint(row.body)]);
+  const occurrence=(occurrences.get(identity)||0)+1;
+  occurrences.set(identity,occurrence);
+  return {i,key:'quote:'+identity+':'+occurrence,kind:'引用待核对',
+    caption:[roomName(room),row.sender,day,row.time].filter(Boolean).join(' · ')+'　'+row.body.slice(0,72)};
+ }
+ function roleAuditItem(p){
+  const identity=JSON.stringify([p.id,p.name,p.originalName,p.opRoleKey,p.opWorld,[...p.aliases||[]].sort()]);
+  return {key:'role:'+identity,kind:'角色本名待补',caption:profileName(p)};
+ }
+ function reviewQuotes(room,items,owner){
   const {body,actions}=dialog('核对引用');body.classList.add('form-stack');
-  body.append(node('p','help','没有找到完全一致的原消息。下方按当前阅读效果显示，点「定位」可回到上下文。原始文字未改动。'));
-  let at=0;
+  body.append(node('p','help','没有找到完全一致的原消息。点「定位」查看上下文，核对无误后可关闭这条提醒。'));
+  const list=node('div','form-stack');body.append(list);
+  let at=0,remaining=items.length;
   const more=button('展开更多',draw,'button outline');
   function draw(){
-   for(const i of items.slice(at,at+30)){
-    const r=room.records[i],box=node('div','audit-quote');
+   for(const item of items.slice(at,at+30)){
+    const i=item.i,r=room.records[i],box=node('div','audit-quote');
     box.append(node('strong','',nameFor(room,r.sender)+' · '+[r.day,r.time].filter(Boolean).join(' ')));
     renderRecordBody(box,room,i);
-    const tools=node('div','boundary-actions');tools.append(button('定位',()=>locateMessage(room,i),'button outline'),button('编辑原文',()=>editMessages(room,[i]),'button outline'));
-    box.append(tools);body.append(box)
+    const tools=node('div','boundary-actions');tools.append(button('定位',()=>locateMessage(room,i),'button outline'),
+     button('编辑原文',()=>editMessages(room,[i]),'button outline'),
+     confirmAuditItem(owner,item,()=>{box.remove();if(!--remaining)list.append(node('p','help','这段会话的引用已核对。'));}));
+    box.append(tools);list.append(box);
    }
-   at+=30;more.remove();if(at<items.length)body.append(more)
+   at+=30;more.remove();if(at<items.length)body.append(more);
   }
-  draw();actions.append(button('返回自检',backDialog,'button outline'))
+  draw();actions.append(button('返回自检',backDialog,'button outline'));
  }
  // Shared by both entry points. New archive repairs register their read-only checks here.
  const archiveChecks=[
   {label:'疑似重复',unit:'条',run:r=>opCopies(r).length,open:r=>reviewCopies(r)},
   {label:'引用待核对',unit:'条',run(r,info){
    info.items=[];
+   const days=ArchiveText.recordDays(r.records),occurrences=new Map();
    r.records.forEach((m,i)=>{
     if(m.kind!=='message'||!m.body?.startsWith('回复'))return;
     const q=resolveReply(r,i);if(!q)return;
     if(q.method==='source'){info.linked++;if(q.quote.includes('\n'))info.long++}
-    else info.items.push(i)
+    else{
+     const item=quoteAuditItem(r,i,m.day||days[i],occurrences);
+     if(!Object.hasOwn(info.confirmed,item.key))info.items.push(item);
+    }
    });
    return info.items.length
-  },open:(r,info)=>reviewQuotes(r,info.items)},
+  },open:(r,info)=>reviewQuotes(r,info.items,info.owner)},
   {label:'动作误拆',unit:'处',run:r=>ArchiveFeatures.repairTimedMessages(r)?.repaired||0,open:r=>repairRecognitionDialog(r)},
   {label:'私聊多角色',unit:'段',run:r=>r.type==='direct'&&new Set(rawActors(r).filter(n=>!isMine(r,n)).map(n=>actorIdentity(r,n))).size>1?1:0,open:r=>{closeModal();openConversation(r)}},
   {label:'角色本名待补',unit:'位',run(r,info){
    if(!r.opWorld&&!/^OP\b/.test(r.format||''))return 0;
-   info.missing=participants(r).filter(p=>!roleBirthName(p));return info.missing.length
+   info.missing=participants(r).filter(p=>!roleBirthName(p)&&!Object.hasOwn(info.confirmed,roleAuditItem(p).key));
+   return info.missing.length
   },open(r,info){
    const {body,actions}=dialog('核对角色本名');
    body.append(node('p','help','以下角色只有显示名或本名不明确。可点进角色资料核对，备注可以保留。'));
-   for(const p of info.missing)body.append(button(profileName(p),()=>editRole(p),'button outline'));
+   for(const p of info.missing){
+    const row=node('section','audit-quote'),tools=node('div','boundary-actions');
+    row.append(node('strong','',profileName(p)));
+    tools.append(button('查看角色资料',()=>editRole(p),'button outline'),confirmAuditItem(info.owner,roleAuditItem(p),()=>row.remove()));
+    row.append(tools);body.append(row);
+   }
    actions.append(button('返回自检',backDialog,'button outline'))
   }}
  ];
  async function archiveCheck(single=null){
-  const snapshot=archive;
+  const snapshot=archive,owner=worldId();
   const rooms=single?[single]:archive.conversations.filter(r=>!r.id.startsWith('example-'));
   const {body,actions}=dialog(single?'本会话自检':'档案自检');body.classList.add('form-stack');
   const note=node('p','help',(single?roomName(single):'当前世界 · '+(currentWorld()?.name||'默认世界'))+'　仅检查本机资料，不会自动删除或修改。');
   const progress=node('strong','', '正在检查…'),summary=node('div','audit-summary'),result=node('div','form-stack');
   body.append(note,progress,summary,result);
-  const again=button('重新检查',()=>archiveCheck(single?archive.conversations.find(r=>r.id===single.id):null),'button outline');
+  const rerun=()=>archiveCheck(single?archive.conversations.find(r=>r.id===single.id):null);
+  modalResume=rerun;
+  const again=button('重新检查',rerun,'button outline');
   again.disabled=true;actions.append(button('返回',backDialog,'button outline'),again);
+  let confirmed={};
+  try{confirmed=await auditConfirmations(owner);}
+  catch{if(body.isConnected)body.insertBefore(node('p','help','已确认记录暂时无法读取。'),result);}
+  if(!body.isConnected||worldId()!==owner)return;
+  const confirmedCount=Object.keys(confirmed).length;
+  if(confirmedCount)body.insertBefore(button('已确认无误（'+confirmedCount+'）',()=>showAuditConfirmations(owner),'button outline'),result);
   const counts=archiveChecks.map(()=>0),profiles=new Set();let linked=0,long=0,scanned=0,affected=0,failures=0;
   const rows=[];let tick=performance.now();
   for(const r of rooms){
@@ -20564,7 +20672,7 @@ const OPImport=(()=>{
     progress.textContent='正在检查 '+scanned+' / '+rooms.length+' 段会话';
     await afterPaint();if(!body.isConnected||!modal.open)return;tick=performance.now()
    }
-   const info={linked:0,long:0},issues=[];
+   const info={linked:0,long:0,confirmed,owner},issues=[];
    archiveChecks.forEach((check,i)=>{
     try{
      const n=check.run(r,info);if(!n)return;
@@ -23478,6 +23586,171 @@ const OPImport=(()=>{
     search.addEventListener('input',draw);body.append(search,list);draw();
   }
 
+  const restorePointKey='world-last-backup-restore';
+  const defaultWorldPreferences=()=>({style:'paper',theme:'day',presets:[],overrides:{},importPresets:[],importPreset:''});
+  const inWorld=(key,ids)=>typeof key==='string'&&ids.some(id=>key.startsWith('world:'+id+':')||key.startsWith('journal-draft:'+id+':'));
+  const inWorldPositions=(key,ids)=>ids.some(id=>key==='dialogue-reading-'+id||key.startsWith('dialogue-position-'+id+'-'));
+  function worldPositions(ids){
+    const out=[];
+    try{for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key&&inWorldPositions(key,ids))out.push([key,localStorage.getItem(key)]);}}catch{}
+    return out;
+  }
+  function setWorldPositions(ids,entries){
+    try{for(const [key] of worldPositions(ids))localStorage.removeItem(key);
+      for(const [key,value] of entries)if(inWorldPositions(key,ids))localStorage.setItem(key,value);
+    }catch{}
+  }
+  function worldTransaction({writes=[],erase=[],capture=null,consume=null,purge=null}){
+    return new Promise((resolve,reject)=>{
+      const tx=database.transaction('data','readwrite'),store=tx.objectStore('data');
+      let failure;
+      tx.oncomplete=resolve;
+      tx.onabort=tx.onerror=()=>reject(failure||tx.error||Error('写入失败，已有资料保持原样。'));
+      function abort(error){failure=error;tx.abort();}
+      const prior=store.get(restorePointKey);
+      prior.onsuccess=()=>{
+        if(consume&&prior.result?.token!==consume)return abort(Error('撤回记录已变化，请重新打开。'));
+        const request=store.getAllKeys();
+        request.onsuccess=()=>{
+          try{
+            const keys=request.result;
+            const retire=!!(capture||consume);
+            const toSave=capture?keys.filter(key=>inWorld(key,capture.ids)):[];
+            const finish=()=>{
+              for(const key of keys){
+                if(inWorld(key,erase)||purge?.legacy&&ArchiveWorlds.sections.includes(key)||
+                    retire&&typeof key==='string'&&key.startsWith(restorePointKey+':')&&(!capture||!key.startsWith(restorePointKey+':'+capture.token+':')))store.delete(key);
+              }
+              for(const [key,value] of writes)store.put(value,key);
+              if(capture)store.put({...capture,rowKeys:toSave},restorePointKey);
+              else if(retire)store.delete(restorePointKey);
+            };
+            let pending=toSave.length;
+            if(!pending)finish();
+            else toSave.forEach((key,index)=>{
+              const read=store.get(key);
+              read.onsuccess=()=>{
+                try{
+                  store.put(read.result,restorePointKey+':'+capture.token+':'+index);
+                  if(!--pending)finish();
+                }catch(error){abort(error);}
+              };
+            });
+          }catch(error){abort(error);}
+        };
+      };
+    });
+  }
+  function updateWorldScreen(directory,state,message){
+    closeModal();clearTimeout(positionTimer);withinSession.clear();
+    worldIndex=directory;archive=state.archive;organizer=ArchiveOrganization.normalize(archive,state.organizer);
+    preferences=state.preferences;undoHistory=state.history||[];
+    active=null;demo=[];selection=null;librarySelection=null;selectionAnchor=null;storyFolder='';favoriteFilter='';importContext=null;tab='direct';$('search').value='';
+    renderWorldPicker();paintTheme();showRail();renderRail();renderReader();status(message);
+  }
+  async function restoreWorldBackup(snapshots,directory,all){
+    if(activeStudio&&!await exitStudio())return false;
+    if(worldBusy||busy||libraryBusy||imageExportBusy||pendingWrites||helperPending){status('请等待当前操作完成。');return false;}
+    worldBusy=true;
+    try{
+      const previous=leaveWorldState(),target=snapshots.find(w=>w.id===directory.active);
+      const ids=all?[...new Set([...previous.worlds.map(w=>w.id),...snapshots.map(w=>w.id)])]:[directory.active];
+      const capture={token:uid(),at:Date.now(),all,ids,worldId:directory.active,index:all?previous:null,world:all?null:previous.worlds.find(w=>w.id===directory.active),positions:worldPositions(ids)};
+      const writes=[['world-index',directory]],positions=[];
+      for(const world of snapshots){
+        writes.push(...ArchiveStudioStore.restoreEntries(world.id,world.studio));
+        for(const section of ArchiveWorlds.sections)writes.push([ArchiveWorlds.key(world.id,section),section==='history'?[]:world[section]]);
+        for(const [id,value] of Object.entries(world.positions||{}))positions.push(['dialogue-position-'+world.id+'-'+id,String(value)]);
+      }
+      await worldTransaction({capture,writes,erase:ids});
+      setWorldPositions(ids,positions);
+      updateWorldScreen(directory,target,all?'已恢复 '+snapshots.length+' 个世界，可撤回本次恢复':'已恢复当前世界，可撤回本次恢复');
+      return true;
+    }catch(error){status(error.message||'恢复失败，已有档案仍可使用。');return false;}
+    finally{worldBusy=false;}
+  }
+  function offerBackupUndo(body){
+    if(!database)return;
+    void readRaw(restorePointKey).then(point=>{
+      if(!body.isConnected||!point)return;
+      body.prepend(button('撤回上次备份恢复',()=>confirmBackupUndo(point),'button outline'));
+    }).catch(()=>{});
+  }
+  function backupUndoDirectory(current,point){
+    const existing=current.worlds.find(w=>w.id===point.worldId);
+    const saved=point.world||point.index?.worlds.find(w=>w.id===point.worldId)||existing;
+    if(!saved)throw Error('这条恢复点缺少原世界的目录资料。');
+    const restored={...(existing&&!existing.deletedAt?existing:saved),deletedAt:null};
+    if(current.worlds.some(w=>w.id!==restored.id&&!w.deletedAt&&w.name===restored.name)){
+      const name=restored.name;
+      let suffix='（恢复）',number=2;
+      while(current.worlds.some(w=>!w.deletedAt&&w.name===name.slice(0,60-suffix.length)+suffix)){
+        suffix='（恢复 '+number+++'）';
+      }
+      restored.name=name.slice(0,60-suffix.length)+suffix;
+    }
+    const worlds=existing?current.worlds.map(w=>w.id===restored.id?restored:w):[...current.worlds,restored];
+    return ArchiveWorlds.index({...current,active:restored.id,worlds});
+  }
+  function confirmBackupUndo(point){
+    const {body,actions}=dialog('撤回备份恢复');
+    body.append(node('p','help',(point.all?'全部世界会回到载入备份前。':'该世界会回到载入备份前。若该世界已删除，也会一并找回。')+'此后在受影响世界里的改动也会一并撤回。此恢复点仅可使用一次。'));
+    const apply=button('确认撤回备份恢复',async()=>{
+      if(apply.disabled)return;
+      if(activeStudio&&!await exitStudio())return;
+      if(worldBusy||busy||libraryBusy||imageExportBusy||pendingWrites||helperPending){status('请等待当前操作完成。');return;}
+      worldBusy=true;apply.disabled=true;
+      try{
+        const current=leaveWorldState();
+        const directory=point.all?ArchiveWorlds.index(point.index):backupUndoDirectory(current,point);
+        const ids=point.all?[...new Set([...point.ids,...current.worlds.map(w=>w.id)])]:point.ids;
+        const dbRows=Array.isArray(point.rowKeys)?await Promise.all(point.rowKeys.map(async(key,index)=>{
+          const value=await readRaw(restorePointKey+':'+point.token+':'+index);
+          if(value===undefined)throw Error('恢复点不完整，当前档案保持原样。');
+          return [key,value];
+        })):point.dbRows;
+        const rows=new Map(dbRows),state=Object.fromEntries(ArchiveWorlds.sections.map(section=>[section,rows.get(ArchiveWorlds.key(directory.active,section))]));
+        if(!state.archive||!state.organizer||!state.preferences)throw Error('这条恢复点缺少必要的资料。');
+        await worldTransaction({writes:[...dbRows,['world-index',directory]],erase:ids,consume:point.token});
+        setWorldPositions(ids,point.positions);
+        updateWorldScreen(directory,state,'已撤回上次备份恢复');
+      }catch(error){status(error.message||'无法撤回，请重试。');apply.disabled=false;}
+      finally{worldBusy=false;}
+    },'button danger');
+    actions.append(button('取消',backDialog,'button outline'),apply);
+  }
+  function purgeWorld(world){
+    const {body,actions}=dialog('彻底删除世界');
+    body.append(node('p','help','将永久清除「'+world.name+'」的会话、角色、预设和摄影棚资料。此前通过载入备份生成的恢复点仍可在首页「撤回」中使用。'));
+    const apply=button('确认彻底删除',async()=>{
+      if(apply.disabled||worldBusy||busy||pendingWrites||helperPending)return;
+      apply.disabled=true;worldBusy=true;
+      try{
+        const item=worldIndex.worlds.find(w=>w.id===world.id&&w.deletedAt);
+        if(!item)throw Error('世界状态已变化，请重新检查。');
+        const next=ArchiveWorlds.index({...leaveWorldState(),worlds:worldIndex.worlds.filter(w=>w.id!==world.id)});
+        const oldArchive=item.legacy?await readRaw(ArchiveWorlds.key(world.id,'archive')):null;
+        await worldTransaction({erase:[world.id],writes:[['world-index',next]],purge:item});
+        setWorldPositions([world.id],[]);
+        if(oldArchive)for(const room of oldArchive.conversations||[])try{localStorage.removeItem('dialogue-position-'+room.id);}catch{}
+        worldIndex=next;renderWorldPicker();void showWorlds(true);status('已彻底删除「'+world.name+'」');
+      }catch(error){status(error.message);apply.disabled=false;}
+      finally{worldBusy=false;}
+    },'button danger');
+    actions.append(button('取消',()=>showWorlds(true),'button outline'),apply);
+  }
+  function resetWorldPresets(){
+    const owner=worldId(),{body,actions}=dialog('重置当前世界预设');
+    body.append(node('p','help','将「'+currentWorld()?.name+'」的版式、字体、背景、配色和导入格式恢复默认，并清除会话单独使用的版式。角色、聊天与收藏会保留。可在首页撤回。'));
+    const reset=button('确认重置预设',async()=>{
+      if(reset.disabled||owner!==worldId())return;
+      reset.disabled=true;
+      const next=defaultWorldPreferences();
+      if(!await writeTogether([['preferences',next]],{type:'reset-presets',label:'重置当前世界预设'})){reset.disabled=false;return;}
+      preferences=next;paintTheme();renderReader();showSettings();status('当前世界的预设已重置');
+    },'button primary');
+    actions.append(button('取消',showSettings,'button outline'),reset);
+  }
   function currentWorld(){return worldIndex?.worlds.find(w=>w.id===worldId());}
   function renderWorldPicker(){
     const control=$('worldPicker'),alive=worldIndex?.worlds.filter(w=>!w.deletedAt)||[];
@@ -23512,6 +23785,7 @@ const OPImport=(()=>{
     for(const [title,description,fn] of [
       ['档案自检','重复消息 · 多段引用 · 误拆与角色归属',()=>OPImport.archiveCheck()],
       ['手账外观','配色 · 默认字体 · 字号与字色',showAppearanceSettings],
+      ['一键重置预设','恢复当前世界的默认版式与导入格式',resetWorldPresets],
       ['识图任务保护','后台任务与中断恢复',showProtectionSettings],
       ['世界管理','角色、会话与文件夹按世界分开',()=>showWorlds(true)],
       ['笨笨识图 API','图片识别 · 独立选择模型',showApiSettings],
@@ -23566,7 +23840,7 @@ const OPImport=(()=>{
     }
     if(manage){
       const removed=worldIndex.worlds.filter(w=>w.deletedAt);
-      if(removed.length){const details=node('details','world-trash');details.append(node('summary','','已删除的世界 · '+removed.length));for(const world of removed){const row=node('div','world-trash-row');row.append(node('span','',world.name),button('恢复',async()=>{const next=ArchiveWorlds.restore(worldIndex,world.id);if(await write('world-index',next)){worldIndex=next;renderWorldPicker();showWorlds(true);}},'button outline'));details.append(row);}body.append(details);}
+      if(removed.length){const details=node('details','world-trash');details.append(node('summary','','已删除的世界 · '+removed.length));for(const world of removed){const row=node('div','world-trash-row');row.append(node('span','',world.name),button('恢复',async()=>{const next=ArchiveWorlds.restore(worldIndex,world.id);if(await write('world-index',next)){worldIndex=next;renderWorldPicker();showWorlds(true);}},'button outline'),button('彻底删除',()=>purgeWorld(world),'button danger'));details.append(row);}body.append(details);}
     }
     actions.append(button(manage?'返回设置':'关闭',manage?showSettings:closeModal,'button outline'),button('新建世界',()=>editWorld(),'button primary'));
   }
@@ -23581,7 +23855,7 @@ const OPImport=(()=>{
         else{
           if(busy||pendingWrites||worldBusy)throw new Error('请等待当前操作保存后再创建。');
           const id='world-'+uid(),meta={id,name:value,createdAt:Date.now()},prior=leaveWorldState(),next={...prior,active:id,worlds:[...prior.worlds,meta]};
-          const prefs={...preferences,overrides:{}};
+          const prefs=defaultWorldPreferences();
           if(await writeTogether([[ArchiveWorlds.key(id,'archive'),ArchiveWorlds.emptyArchive()],[ArchiveWorlds.key(id,'organizer'),ArchiveWorlds.emptyOrganizer()],[ArchiveWorlds.key(id,'preferences'),prefs],[ArchiveWorlds.key(id,'history'),[]]])){if(!await enterWorld(next))save.disabled=false;}
           else save.disabled=false;
         }
@@ -23639,32 +23913,49 @@ const OPImport=(()=>{
   }
   function snapshotPositions(){return Object.fromEntries(archive.conversations.map(room=>[room.id,lastPosition(room.id)]));}
   function showBackup() {
-    const {body,actions}=dialog('备份与恢复');modal.dataset.view='settings-backup';modalResume=showBackup;body.classList.add('form-stack');
+    const {body,actions}=dialog('备份与恢复');modal.dataset.view='settings-backup';modalResume=showBackup;body.classList.add('form-stack');offerBackupUndo(body);
     const worlds=worldIndex?.worlds.filter(w=>!w.deletedAt)||[];
     body.append(node('p','help backup-summary',(currentWorld()?.name||'当前世界')+' · '+archive.profiles.length+' 位角色 · '+archive.conversations.length+' 个会话'),
       pageHelp('备份包含什么','摄影棚项目、立绘、背景、成片和未完成 AI 排演任务也随备份保存。已入库的日记、月记、背包图片和群聊故事随备份保存。未导入草稿、原图识别队列和API配置只留在本机，不进入普通备份。'));
-    body.append(button('备份全部世界（'+worlds.length+' 个）',async()=>{
-      if(active&&!active.id.startsWith('example-'))remember(active.id,firstVisible());
-      const directory=leaveWorldState(),snapshots=[];
-      for(const world of directory.worlds){
-        if(world.id===worldId())snapshots.push({id:world.id,archive,organizer,preferences,positions:snapshotPositions()});
-        else {const [a,o,p]=await Promise.all(['archive','organizer','preferences'].map(key=>readRaw(ArchiveWorlds.key(world.id,key))));
-          const positions={};for(const room of a?.conversations||[]){try{positions[room.id]=Number(localStorage.getItem('dialogue-position-'+world.id+'-'+room.id))||0;}catch{}}
-          snapshots.push({id:world.id,archive:a,organizer:o,preferences:p,positions});}
-      }
-      for(const snapshot of snapshots)snapshot.studio=await ArchiveStudioStore.exportWorld(database,snapshot.id);
-      downloadText('chat-archive-worlds-'+new Date().toISOString().slice(0,10)+'.json',ArchiveWorlds.createBackup(directory,snapshots),'application/json');
-    },'button primary'));
-    body.append(button('仅备份当前世界',async()=>{
-      if(active&&!active.id.startsWith('example-'))remember(active.id,firstVisible());
-      const snapshot={world:worldId(),name:currentWorld()?.name||'chat-archive',archive,organizer,preferences,positions:snapshotPositions()};
-      try{const studio=await ArchiveStudioStore.exportWorld(database,snapshot.world);downloadText(snapshot.name+'-backup.json',ArchiveBackup.create(snapshot.archive,snapshot.organizer,snapshot.preferences,snapshot.positions,studio),'application/json');}catch(error){status(error.message||'备份未完成，请重试。');}
-    },'button outline'),button('从备份恢复',()=>$('backupFile').click(),'button outline'));
+    body.append(button('备份全部世界（'+worlds.length+' 个）',()=>exportWorldBackup(true),'button primary'),
+      button('仅备份当前世界',()=>exportWorldBackup(false),'button outline'),
+      button('从备份恢复',()=>$('backupFile').click(),'button outline'));
     actions.append(button('返回设置',showSettings,'button outline'));
+  }
+  async function exportWorldBackup(all){
+    if(worldBusy||busy||libraryBusy||imageExportBusy||pendingWrites||helperPending){status('请等待当前操作完成。');return;}
+    worldBusy=true;
+    try{
+      const directory=leaveWorldState();
+      const worlds=all?directory.worlds:[currentWorld()];
+      const snapshots=[];
+      for(const world of worlds){
+        let state={archive,organizer,preferences,positions:snapshotPositions()};
+        if(world.id!==directory.active){
+          const [archive,organizer,preferences]=await Promise.all(['archive','organizer','preferences'].map(key=>readRaw(ArchiveWorlds.key(world.id,key))));
+          if(!archive||!organizer||!preferences)throw Error('无法读取「'+world.name+'」的资料，备份未保存。');
+          const positions={};
+          for(const room of archive.conversations){try{positions[room.id]=Number(localStorage.getItem('dialogue-position-'+world.id+'-'+room.id))||0;}catch{}}
+          state={archive,organizer,preferences,positions};
+        }
+        const studio=await ArchiveStudioStore.exportWorld(database,world.id);
+        snapshots.push({id:world.id,...state,studio});
+      }
+      const [snapshot]=snapshots;
+      const name=all?'chat-archive-worlds-'+new Date().toISOString().slice(0,10):worlds[0].name;
+      const filename=name.replace(/[\\/:*?"<>|]/g,'_')+(all?'.json':'-backup.json');
+      const text=all?ArchiveWorlds.createBackup(directory,snapshots):
+        ArchiveBackup.create(snapshot.archive,snapshot.organizer,snapshot.preferences,snapshot.positions,snapshot.studio);
+      if(globalThis.NativeArchive?.beginBinaryExport){
+        await saveBinary(filename,new Blob([text],{type:'application/json'}));
+      }else downloadText(filename,text,'application/json');
+    }catch(error){status(error.message||'备份未完成，请重试。');}
+    finally{worldBusy=false;}
   }
   function showUndoHistory() {
     const {body, actions} = dialog('撤回操作');
     body.classList.add('form-stack');
+    offerBackupUndo(body);
     if (!undoHistory.length) {
       body.append(node('p','help','这里会记录导入、管理、合并、拆分、副本、删除和识别修复，供你撤回。'));
       actions.append(button('关闭', closeModal, 'button outline'));
@@ -23760,26 +24051,21 @@ const OPImport=(()=>{
 
   function previewWorldRestore(data,filename){
     const {body,actions}=dialog('恢复全部世界');body.classList.add('form-stack');
-    body.append(node('p','help',filename+' · '+data.index.worlds.length+' 个世界 · '+data.worlds.reduce((n,w)=>n+w.archive.conversations.length,0)+' 个会话'),
-      node('p','help','这份世界备份会替换整个世界目录及其中的档案。恢复后不保留当前撤回历史。自定义 API 设置不受影响。请先核对并备份现有资料。'));
+    body.append(node('p','help',filename+' · '+data.index.worlds.length+' 个世界'),
+      node('p','help','恢复会替换全部世界和档案。可从「撤回」恢复到本次载入前。'));
     const apply=button('确认恢复全部世界',async()=>{
-      if(apply.disabled)return;if(worldBusy||busy||pendingWrites){status('请等待当前操作完成。');return;}apply.disabled=true;
-      const entries=[];
-      for(const world of data.worlds){entries.push(...ArchiveStudioStore.restoreEntries(world.id,world.studio));for(const section of ['archive','organizer','preferences'])entries.push([ArchiveWorlds.key(world.id,section),world[section]]);entries.push([ArchiveWorlds.key(world.id,'history'),[]]);}
-      if(!await writeTogether([...entries,['world-index',data.index]])){apply.disabled=false;return;}
-      closeModal();worldIndex=data.index;const world=data.worlds.find(w=>w.id===worldId());archive=world.archive;organizer=world.organizer;preferences=world.preferences;undoHistory=[];
-      clearTimeout(positionTimer);withinSession.clear();
-      for(const snapshot of data.worlds)for(const [id,position] of Object.entries(snapshot.positions)){try{localStorage.setItem('dialogue-position-'+snapshot.id+'-'+id,String(position));}catch{}}
-      active=null;demo=[];selection=null;librarySelection=null;selectionAnchor=null;storyFolder='';favoriteFilter='';importContext=null;tab='direct';$('search').value='';
-      renderWorldPicker();paintTheme();showRail();renderRail();renderReader();status('已恢复 '+data.worlds.length+' 个世界');
-    },'button primary');actions.append(button('取消',showBackup,'button outline'),apply);
+      if(apply.disabled)return;
+      apply.disabled=true;
+      if(!await restoreWorldBackup(data.worlds,data.index,true))apply.disabled=false;
+    },'button primary');
+    actions.append(button('取消',showBackup,'button outline'),apply);
   }
   async function previewRestore(file) {
     let data;
     try {
       const text=await file.text(),header=JSON.parse(text.replace(/^\uFEFF/,''));
-      if(header.format==='chat-archive-worlds-backup'){previewWorldRestore(ArchiveWorlds.parseBackup(text,{organizer,preferences,display:baseStyles[0]}),file.name);return;}
-      data = ArchiveBackup.parse(text,{organizer,preferences,display:baseStyles[0]});
+      if(header.format==='chat-archive-worlds-backup'){previewWorldRestore(ArchiveWorlds.parseBackup(text,{organizer:ArchiveWorlds.emptyOrganizer(),preferences:defaultWorldPreferences(),display:baseStyles[0]}),file.name);return;}
+      data = ArchiveBackup.parse(text,{organizer:ArchiveWorlds.emptyOrganizer(),preferences:defaultWorldPreferences(),display:baseStyles[0]});
     } catch (error) {
       status(error.message);
       return;
@@ -23793,36 +24079,11 @@ const OPImport=(()=>{
         preferences.presets.length || preferences.importPresets.length) {
       body.append(node('p','help','这份单世界备份会替换当前世界「'+(currentWorld()?.name||'默认世界')+'」的档案与设置，其他世界不变。恢复前可先导出备份。'));
     }
+    body.append(node('p','help','载入后，可以在首页「撤回」里撤回这次备份恢复。'));
     const apply = button('恢复这份备份',async () => {
       if (apply.disabled) return;
       apply.disabled = true;
-      const saved = await writeTogether([['archive',data.archive],['organizer',data.organizer],['preferences',data.preferences],['history',[]],...ArchiveStudioStore.restoreEntries(worldId(),data.studio)]);
-      if (!saved) {
-        apply.disabled = false;
-        status('恢复失败，当前档案仍可使用。');
-        return;
-      }
-      archive = data.archive;
-      organizer = data.organizer;
-      preferences = data.preferences;
-      paintTheme();
-      clearTimeout(positionTimer);
-      withinSession.clear();
-      for (const [id,value] of Object.entries(data.positions)) remember(id,value);
-      active = null;
-      demo = [];
-      selection = null;
-      storyFolder = '';
-      favoriteFilter = '';
-      librarySelection = null;
-      importContext = null;
-      tab = 'direct';
-      $('search').value = '';
-      showRail();
-      closeModal();
-      renderRail();
-      renderReader();
-      status('已恢复 ' + count + ' 个会话');
+      if(!await restoreWorldBackup([{id:worldId(),...data}],leaveWorldState(),false))apply.disabled=false;
     },'button primary');
     actions.append(button('返回',showBackup,'button outline'),apply);
   }
