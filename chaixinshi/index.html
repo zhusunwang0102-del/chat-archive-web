@@ -802,7 +802,7 @@ body:has(#editor:not([hidden])) .wrap{padding-bottom:calc(104px + env(safe-area-
 .letter-news-actions .row{justify-content:flex-end}
 .letter-news-actions [role=status]{margin:0 0 6px;color:var(--muted);font-size:12px}
 .letter-news-actions [role=status]:empty{display:none}
-</style></head><body><div class="wrap"><header class="mast"><div class="mark"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect width="48" height="48" rx="15" fill="#184f48"/><path d="M9 20l15-10 15 10v15H9z" fill="#fff5da"/><path d="M9 20l15 10 15-10M9 35l11-9m19 9l-11-9" stroke="#184f48" stroke-width="1.6"/><circle cx="24" cy="28" r="4" fill="#c95b37" stroke="#fff5da"/><path d="M36 7v8m-4-4h8" stroke="#ffc995" stroke-width="1.7"/></svg></div><div><h1>记忆拆信室</h1><small>OwlPost <i>·</i> 0.7.8</small></div><div class="mast-tools"><button type="button" class="letter-news-trigger" data-releasebox aria-label="更新公告" title="更新公告"><i class="letter-news-mark" aria-hidden="true"></i></button><button class="light" id="clear" hidden>关闭存档</button></div></header>
+</style></head><body><div class="wrap"><header class="mast"><div class="mark"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect width="48" height="48" rx="15" fill="#184f48"/><path d="M9 20l15-10 15 10v15H9z" fill="#fff5da"/><path d="M9 20l15 10 15-10M9 35l11-9m19 9l-11-9" stroke="#184f48" stroke-width="1.6"/><circle cx="24" cy="28" r="4" fill="#c95b37" stroke="#fff5da"/><path d="M36 7v8m-4-4h8" stroke="#ffc995" stroke-width="1.7"/></svg></div><div><h1>记忆拆信室</h1><small>OwlPost <i>·</i> 0.8.1</small></div><div class="mast-tools"><button type="button" class="letter-news-trigger" data-releasebox aria-label="更新公告" title="更新公告"><i class="letter-news-mark" aria-hidden="true"></i></button><button class="light" id="clear" hidden>关闭存档</button></div></header>
 <main>
 <section id="home">
 <div class="postbox" id="drop">
@@ -818,7 +818,7 @@ body:has(#editor:not([hidden])) .wrap{padding-bottom:calc(104px + env(safe-area-
 <button class="lane" id="organize"><span class="index">02</span><span><b>挑选内容导出</b><small>按世界线、角色和内容类型挑选，预览文字，再决定怎么保存。</small></span><span class="arrow">›</span></button>
 </div>
 <button class="diffLink" id="compareHome"><b>比较两份存档</b><small>只导出本次独有的记录 ›</small></button>
-<p class="hint center"><a href="https://liaotiandangan.zhusundehougong.com/chaixinshi/downloads/chaixinshi-0.7.8.apk" download style="color:var(--pine);text-underline-offset:4px">下载安卓版 · 0.7.8</a></p>
+<p class="hint center"><a href="https://liaotiandangan.zhusundehougong.com/chaixinshi/downloads/chaixinshi-0.8.1.apk" download style="color:var(--pine);text-underline-offset:4px">下载安卓版 · 0.8.1</a></p>
 <p class="hint center" id="homeResult" hidden></p><p class="hint center">可断网使用。本机只记录文件名和打开时间，可在比较窗口清空。</p>
 </section>
 <section id="editor" hidden><div id="diffResult" hidden><span id="diffText"></span> <button id="resetDiff" class="link">取消比较</button></div>
@@ -833,7 +833,7 @@ body:has(#editor:not([hidden])) .wrap{padding-bottom:calc(104px + env(safe-area-
 <button class="mode" id="pure" aria-pressed="true"><span class="radio"></span><span><b>可读纯文字版</b><small>对话、故事和日记正文，按段落排好。</small></span></button>
 </div>
 <div class="bar sub"><h3>文字里还要显示</h3><div class="row"><button class="minor" data-show="1">全选</button><button class="minor" data-show="0">全不选</button></div></div>
-<div class="show"><label><input type="checkbox" id="names" checked>说话人的名字</label><label><input type="checkbox" id="dates" checked>日期和时间</label><label><input type="checkbox" id="system" checked>聊天里出现的文字通知和旁白</label></div>
+<div class="show"><label><input type="checkbox" id="names" checked>说话人的名字</label><label><input type="checkbox" id="dates" checked>日期和时间</label><label><input type="checkbox" id="system" checked>聊天里出现的文字通知和旁白</label><label data-personal><input type="checkbox" id="thoughts" checked>保留角色心声</label></div>
 </section>
 <div id="facets"></div>
 <details class="paper facet" id="writingPanel" hidden>
@@ -853,11 +853,20 @@ body:has(#editor:not([hidden])) .wrap{padding-bottom:calc(104px + env(safe-area-
 <section id="check" hidden>
 <div class="paper directory"><div class="bar"><h2>核对要导出的内容</h2><span class="muted" id="dirNum"></span></div>
 <label class="choice-row" id="writingMonthRow" hidden><input type="checkbox" id="groupWritingMonths" checked><span>写作按月份分文件夹</span></label>
+<details id="exportPaths"><summary>导出目录</summary>
+<label class="writing-order"><select id="pathPreset" aria-label="导出目录预设">
+<option value="default">原目录</option><option value="noWriting">去掉「写作」这一层</option>
+<option value="compact">简化目录（去掉内容类型）</option><option value="custom">自定义目录</option></select></label>
+<div id="pathCustom" hidden><label>目录顺序<input id="pathPattern" maxlength="160" aria-label="自定义目录顺序" placeholder="{世界}/{角色}/{类型}/{月份}"></label>
+<p class="hint">用 / 分层。可用 {世界}、{角色}、{类型}、{月份}，也可填固定文件夹名。月份跟随上方开关。</p>
+<button type="button" class="minor" id="applyPath">应用目录</button></div>
+<p id="pathExample" class="hint" aria-live="polite"></p>
+</details>
 <input type="search" id="dirQuery" placeholder="查找世界线、角色、群名或标题" aria-label="查找目录">
 <div id="tree"></div></div>
 </section>
 <section id="save" hidden><button class="diffLink" id="compareSave"><b>比较两份存档</b><small>排除上次已有的记录 ›</small></button>
-<div class="paper note"><h2 id="picked"></h2><p id="makeup"></p><button id="modify" class="link">返回修改选择</button></div>
+<div class="paper note"><h2 id="picked"></h2><p id="makeup"></p><button id="modify" class="link">返回修改选择</button><button id="editPathFromExport" class="link">调整导出目录</button></div>
 <div class="paper"><h2 id="textTitle">保存文字</h2><p id="formatNote" class="hint"></p>
 <div class="options">
 <button data-export="txt"><span><b>合成一个文本文件</b><small>把选中的文字放在一起，便于复制。</small></span><em>TXT</em></button>
@@ -870,23 +879,23 @@ body:has(#editor:not([hidden])) .wrap{padding-bottom:calc(104px + env(safe-area-
 <div class="options">
 <button data-export="yejian"><span><b>给页间整理成文章</b><small id="yejianNote"></small></span><em>JSON</em></button>
 <button data-export="archive"><span><b>给聊天档案保存记录</b><small id="archiveNote"></small></span><em>JSON</em></button></div>
-<p class="hint">聊天档案按角色和时间整理对话，日记、月记和背包会一起导入。记忆和锚点可存入页间。</p>
+<p class="hint">聊天档案按角色和时间整理对话，日记、月记、背包和群聊日记会一起导入。记忆和锚点可存入页间。</p>
 <details class="help"><summary>导入时只能选 TXT 或 Word？</summary>
 <p>页间可以选上方「按文件夹分开保存」，解压后导入 TXT。聊天档案网页版可用下面的对话文件，保留每句话的时间和说话人。收到 ZIP 请先解压。</p>
-<div class="options"><button data-export="chatTxt"><span><b>给聊天档案保存对话</b><small>每段私聊、群聊各一份，附说话人和时间。</small></span><em>TXT</em></button><button data-export="journalTxt"><span><b>按角色保存日记、月记和背包</b><small>带日期和物品来源，可在角色主页按类别粘贴。</small></span><em>TXT</em></button></div></details></div>
+<div class="options"><button data-export="chatTxt"><span><b>给聊天档案保存对话</b><small>每段私聊、群聊各一份，附说话人和时间。</small></span><em>TXT</em></button><button data-export="journalTxt"><span><b>按角色保存日记、月记、背包和群聊日记</b><small>带日期和物品来源，可在档案中导入。</small></span><em>TXT</em></button></div></details></div>
 </div>
 <div data-basic>
-<div class="paper"><h2>给聊天档案补充角色资料</h2><p class="hint" id="keepsNote"></p>
+<div class="paper"><h2>给聊天档案补充资料</h2><p class="hint" id="keepsNote"></p>
 <div class="options"><button data-export="keeps"><span><b>保存给聊天档案的资料</b><small>在支持资料导入的聊天档案网页或安装版里点「导入」，选择这个文件。</small></span><em>JSON</em></button>
-<button data-export="journalTxt"><span><b>按角色保存成文字</b><small>日记、月记、背包分开存，写明日期和物品来源。可逐条粘贴到角色主页。</small></span><em>TXT</em></button></div>
-<p class="hint">聊天档案 1.1.25 支持批量导入日记、月记和背包。</p></div>
+<button data-export="journalTxt"><span><b>按角色保存成文字</b><small>日记、月记、背包和群聊日记分开存，写明日期和物品来源。解压后可在档案中导入。</small></span><em>TXT</em></button></div>
+<p class="hint">可批量导入日记、月记、背包、群聊日记和独白。</p></div>
 </div>
 </section>
 <div class="dock"><div><span class="bottomCount" id="total"></span><button class="light" id="skip">直接导出</button><button class="primary" id="next">查看目录</button></div></div>
 </section>
 <div id="notice" role="status" hidden></div>
 </main>
-<dialog id="rawPanel" class="pop"><h2>保存解密后的存档？</h2><label class="choice-row" data-personal><input id="keepOriginalWriting" type="checkbox"><span>保留写作原始内容与提示词</span></label><div class="row"><button class="light" data-close>取消</button><button class="primary" id="rawExport">保存完整 JSON</button></div></dialog>
+<dialog id="rawPanel" class="pop"><h2>保存解密后的存档？</h2><label class="choice-row" data-personal><input id="keepFullArchive" type="checkbox"><span>完整解密存档</span></label><div class="row"><button class="light" data-close>取消</button><button class="primary" id="rawExport">保存 JSON</button></div></dialog>
 <dialog id="rename" class="pop"><h2>修改文件夹名</h2><p>只改变本次导出的目录名称。</p><input id="folderInput" aria-label="新文件夹名" maxlength="72"><div class="row"><button class="light" data-close>取消</button><button class="primary" id="renameOK">确定</button></div></dialog>
 <dialog class="pop" id="comparePanel" aria-labelledby="diffHeading">
  <div class="bar"><h2 id="diffHeading">比较两份存档</h2><button class="link" id="exitDiff">关闭</button></div>
@@ -984,7 +993,7 @@ const LetterReader=(()=>{
     open.append(el('i',leaf?'docicon':'folder'),document.createTextNode(name));
     const caption=leaf?items[0].caption:(config.get?'已选 '+count+' / ':'共 ')+items.length+' 篇';
     open.append(el('small','',caption));line.append(open);
-    if(!leaf&&config.rename&&depth<=1&&items.every(r=>!r.timeline))line.append(btn('改名',()=>config.rename(depth,name,items,()=>draw()),'renameBtn'));
+    if(!leaf&&config.rename&&config.canRename?.(depth,items))line.append(btn('改名',()=>config.rename(depth,name,items,()=>draw()),'renameBtn'));
     line.append(btn(leaf?'预览':'进入',()=>open.click(),'link'));listing.append(line);
    }
    if(!nodes.length)listing.append(el('p','hint',term?'这个目录下没有找到匹配内容。':'暂无内容，返回上一步调整选择。'));
@@ -1095,7 +1104,7 @@ function writingTimestamp(value){
 const writingRequirementKeys=/^(?:instructions?|writingRequirements?|creativeRequirements?|requirements?|userPrompt|userInstruction|创作要求|写作要求)$/i;
 const writingPromptKeys=/prompt|instruction|requirements?|提示词|指令|创作要求|写作要求/i;
 const writingTag=/<(system[_ -]?prompt|user[_ -]?prompt|(?:creative[_ -]|writing[_ -])?requirements?|prompt|instructions?|reasoning|think)\b[^>]*>([\s\S]*?)(?:<\/\1\s*>|$)/gi;
-const writingHeading=/^(?:#{1,6}\s*)?(?:[【\[]\s*)?(创作要求|创作指令|写作要求|系统提示词?|提示词|原始指令|人设指令|system[ _-]?prompt|user[ _-]?prompt|writing[ _-]?prompt|prompt|instructions?|requirements|作品正文|文章正文|生成正文|正文|成稿|story|content)\s*(?:[】\]]\s*[:：]?|[:：])?\s*$/i;
+const writingHeading=/^(?:#{1,6}\s*)?(?:[【\[]\s*)?(创作要求|创作指令|写作要求|系统提示词?|角色提示词|绘图提示词|图片提示词|歌曲提示词|音乐提示词|歌词提示词|翻译提示词|全局提示词|提示词|系统指令|输出格式|输出要求|原始指令|人设指令|system[ _-]?prompt|user[ _-]?prompt|writing[ _-]?prompt|prompt|instructions?|requirements|作品正文|文章正文|生成正文|正文|成稿|story|content)\s*(?:[】\]]\s*[:：]?|[:：])?\s*$/i;
 function writingLine(line){
  const text=line.trim().replace(/^\*\*([^*]+)\*\*\s*[：:]?/,'$1：');
  const colon=text.search(/[:：]/);
@@ -1188,36 +1197,57 @@ function cleanWritingDraft(draft){
  copy[!draft.content&&typeof draft.text==='string'?'text':'content']=prose;
  return copy;
 }
-function cleanWritingRaw(raw){
- function walk(value){
-  if(Array.isArray(value))return value.map(walk);
-  if(!object(value))return value;
-  return Object.fromEntries(Object.entries(value).map(([key,item])=>[key,writingKeys.test(key)?cleanCollection(item):walk(item)]));
- }
- function cleanCollection(value){
+function cleanArchiveRaw(raw){
+ const omit=Symbol('omit'), promptKey=/(?:prompt|instruction|requirements?|guidance|modelsettings|systemmessage|systemtemplate|toolcall|thinking|reasoning|hiddencontext|generationcontext|negativeprompt|rawresponse|debug|secret|credential|apikey|apitoken|accesskey|accesstoken|refreshtoken|authtoken|password|authorization|baseurl|endpoint|imagebase64|musicstyle|vocalsprofile|vocalprofile|styletags|提示词|指令|创作要求|写作要求)/i;
+ const displayText=/^(?:text|content|body|result|reply|summary|lyrics|description|caption|message|note|story|draft|output|generatedText|prose)$/i;
+ const nestedJSON=value=>/^\s*[\[{]/.test(value)&&/[\]}]\s*$/.test(value);
+ function clean(value,key='',depth=0){
+  if(depth>120)return omit;
   if(typeof value==='string'){
-   try{return JSON.stringify(cleanCollection(JSON.parse(value)))}catch{return writingText(value)}
+   if(/^\s*(?:data|blob):/i.test(value))return omit;
+   if(nestedJSON(value)){
+    let parsed;try{parsed=JSON.parse(value)}catch{}
+    if(parsed!==undefined){
+     const result=clean(parsed,key,depth+1);
+     return result===omit?omit:JSON.stringify(result);
+    }
+   }
+   if(displayText.test(key)||/<\/?(?:system|prompt|think|instruction)|(?:提示词|创作要求|输出格式)\s*[:：]/i.test(value))
+    return writingText(value);
+   return value;
   }
-  if(Array.isArray(value))return value.map(cleanWritingDraft);
-  if(object(value)){
-   if(['content','text','body','result','instruction','prompt'].some(k=>Object.hasOwn(value,k)))return cleanWritingDraft(value);
-   return Object.fromEntries(Object.entries(value).map(([key,item])=>[key,cleanWritingDraft(item)]));
-  }
-  return value;
+  if(Array.isArray(value))return value.map(item=>clean(item,key,depth+1)).filter(item=>item!==omit);
+  if(!object(value))return value;
+  if(value.treatAsSystemPrompt||/^(?:system|developer|tool)$/i.test(value.role||''))return omit;
+  const chat=/^(?:model|assistant|user)$/i.test(value.role||'')&&('text' in value||'content' in value);
+  return Object.fromEntries(Object.entries(value).flatMap(([name,item])=>{
+   const compact=name.replace(/[^\p{L}\p{N}]/gu,'');
+   if(promptKey.test(compact)||/^(?:tags|style)$/i.test(name)&&typeof value.lyrics==='string'||
+     chat&&/^(?:mood|moodSkin|thought|innerThought|reasoning)$/i.test(name))return [];
+   if(writingKeys.test(name)){
+    const draft=Array.isArray(item)?item.map(cleanWritingDraft):item;
+    const result=clean(draft,name,depth+1);return result===omit?[]:[[name,result]];
+   }
+   const result=clean(item,name,depth+1);
+   return result===omit?[]:[[name,result]];
+  }));
  }
- const data=Object.fromEntries(Object.entries(raw.data).map(([key,value])=>{
-  if(writingKeys.test(key))return [key,cleanCollection(value)];
-  if(!/yanfan_carriage_drafts|writingDrafts|creativeWritingDrafts/.test(value))return [key,value];
-  try{return [key,JSON.stringify(walk(JSON.parse(value)))]}catch{return [key,value]}
- }));
- return {...walk(Object.fromEntries(Object.entries(raw).filter(([key])=>key!=='data'))),data};
+ return clean(raw);
 }
 
+function playerName(profile){
+ const part=value=>typeof value==='string'?value.trim().slice(0,80):'';
+ const first=part(profile?.firstName),last=part(profile?.lastName);
+ const full=/^\p{Script=Han}+$/u.test(first)&&/^\p{Script=Han}+$/u.test(last)?last+first:[first,last].filter(Boolean).join(' ');
+ const display=part(profile?.displayName),english=part(profile?.englishName);
+ const name=full||display||english;
+ return {name,aliases:[...new Set([display,english].filter(x=>x&&x!==name))]};
+}
 function entriesFor(category,v){
  const list=Array.isArray(v)?v:Object.values(v||{});
  if(category==='角色日记'||category==='角色月记'||category==='内心独白')return list.filter(object).map(r=>({date:r.date||r.month||date(r.timestamp).day,body:r.content||r.text||'',mood:r.mood||''}));
  if(category==='记忆锚点')return list.filter(object).map(r=>({date:r.date||date(r.timestamp).day,anchorId:r.id,body:r.summary||r.content||''}));
- if(category==='每日记忆'||category==='场景笔记')return (Array.isArray(v)?v:[v]).filter(object).map(r=>({date:r.date||r.localDate||date(r.timestamp).day,body:narrative(r)}));
+ if(category==='每日记忆'||category==='场景笔记')return (Array.isArray(v)?v:[v]).filter(object).map(r=>({date:r.date||r.localDate||date(r.timestamp).day,body:narrative(r),sourceId:r.id||'',groupId:r.groupId||''}));
  if(category==='记忆球')return [v.current,v.bond,...['memories','lasting','promises','fragments'].flatMap(k=>Array.isArray(v[k])?v[k]:[])].filter(Boolean).map(r=>({date:String(r.occurredAt||'').slice(0,10),fromAnchor:r.source?.kind==='anchor',anchorId:r.source?.id,body:typeof r==='string'?r:r.content||r.text||r.automaticText||r.summary||''}));
  if(category==='写作')return [{date:date(writingTimestamp(v.createdAt)).day,body:writingContent(v)}];
  return [{body:narrative(v)}];
@@ -1241,10 +1271,10 @@ function enrich(doc,value,names,nick,custom,bagSummaries,bagAnchors){
 }
 function viewDocs(docs,opt={}){
  const out=[],clean=!!opt.clean,dates=opt.dates!==false,speakers=opt.speakers!==false;
- const origins=opt.origins==null?null:new Set(opt.origins);
+ const origins=opt.origins==null?null:new Set(opt.origins),thoughts=opt.thoughts===true;
  for(const d of docs){
   if(d.messages){
-   const rows=clean?d.messages.filter(m=>m.clean).map(m=>({...m,text:m.clean})):d.messages.filter(m=>m.text.trim());
+   const rows=d.messages.filter(m=>(clean?m.clean:m.text.trim())||thoughts&&m.thought).map(m=>({...m,text:clean?m.clean:m.text,thought:thoughts?m.thought:''}));
    if(!rows.length)continue;
    const cast=[...new Set(rows.filter(m=>!m.senderId.startsWith('__')).map(m=>m.sender))];
    out.push({...d,cast,messages:rows,dates,speakers});continue;
@@ -1262,26 +1292,27 @@ function viewDocs(docs,opt={}){
    if(parts.length)out.push({...d,body:parts.join('\n\n'),entries,dates,speakers});
    continue;
   }
-  const chosen=entries.map(z=>({date:z.date||'',title:clean?scrub(z.title||''):z.title||'',body:clean?z.clean:z.body,mood:z.mood||'',origin:z.origin||''})).filter(z=>z.body||z.title);
+  const chosen=entries.map(z=>({...z,date:z.date||'',title:clean?scrub(z.title||''):z.title||'',body:clean?z.clean:z.body,mood:z.mood||'',origin:z.origin||''})).filter(z=>z.body||z.title);
   const byEntry=d.delta||clean||d.category==='背包'||d.category==='角色日记'||d.category==='角色月记'||entries.length!==d.entries.length;
   if(!chosen.length&&byEntry)continue;
   let body=d.body;
-  if(byEntry)body=chosen.map(z=>[dates?z.date:'',d.category==='背包'?({'gift':'【你赠送】','owned':'【角色原有】'}[z.origin]||'【来源待确认】'):'',z.title,!clean&&z.mood?'心情 · '+z.mood:'',z.body].filter(Boolean).join('\n')).join('\n\n');
+  if(byEntry)body=chosen.map(z=>[dates?z.date:'',d.category==='背包'?({'gift':'【你赠送】','owned':'【角色原有】','received':'【角色送给你】'}[z.origin]||'【来源待确认】'):'',z.title,!clean&&z.mood?'心情 · '+z.mood:'',z.body].filter(Boolean).join('\n')).join('\n\n');
   if(body.trim())out.push({...d,body,entries:chosen,dates,speakers});
  }
  return out;
 }
-const journalKinds={'角色日记':'diary','背包':'item','角色月记':'monthly'};
+const journalKinds={'内心独白':'monologue','角色日记':'diary','背包':'item','角色月记':'monthly','场景笔记':'story'};
 function journalRows(docs){
  const rows=[];
  for(const d of docs){
   const kind=journalKinds[d.category];if(!kind)continue;
-  for(const z of d.entries||[])if(z.body||z.title)rows.push({kind,owner:d.cast[0]||d.title,originalName:d.cast[0]||d.title,roleKey:d.characters[0],world:d.world,worldId:d.worldId,folderWorld:d.folderWorld||d.world,folderRole:d.folderRole||owner(d),date:z.date,title:z.title,body:z.body||z.title,mood:z.mood,origin:z.origin||'unknown'});
+  for(const z of d.entries||[])if(z.body||z.title)rows.push({kind,groupId:kind==='story'?(z.groupId||d.groupId):undefined,groupName:kind==='story'?d.title:undefined,
+ sourceId:z.sourceId,player:d.player,folderPath:d.folderPath,owner:kind==='story'?d.title:d.cast[0]||d.title,originalName:d.cast[0]||d.title,roleKey:d.characters[0],world:d.world,worldId:d.worldId,folderWorld:d.folderWorld||d.world,folderRole:d.folderRole||owner(d),date:z.date,title:z.title,body:z.body||z.title,mood:z.mood,origin:z.origin||'unknown'});
  }
  return rows;
 }
 function keepsakes(docs){
- const entries=journalRows(docs);if(!entries.length)throw Error('请先选中日记、月记或背包。');
+ const entries=journalRows(docs);if(!entries.length)throw Error('请先选中日记、月记、背包、群聊日记或独白。');
  return {format:'owlpost-keepsakes',version:1,entries};
 }
 
@@ -1295,11 +1326,19 @@ for(const [key,entries] of Object.entries(d)){
  }
 }
 const wnames={'post-war-year-one':'战后一年','post-war-year-five':'战后五年','post-war-nineteen-years':'战后十九年','cursed-child-2020':'被诅咒的孩子·2020'};
+const player=playerName(d.hp_app_profile);
 const worldDefs=[{id:'hogwarts',name:'霍格沃茨',v:{conversations:d.hp_app_conversations||{},groups:d.hp_app_groups||[],posts:d.hp_app_posts||[]}},...saves.map(s=>({id:'eris:'+s.id,name:'魔镜·'+(wnames[s.worldLineId]||s.worldLineId||s.id),v:s})),...homes.map(s=>({id:'homestead:'+s.id,name:'家园·'+(s.name||s.partnerName||s.id),v:s}))];
+function playerFor(world){
+ const local=playerName(world.v.player||world.v.profile);
+ const name=player.name||local.name;
+ return name?{name,aliases:[...new Set([...player.aliases,local.name,...local.aliases].filter(x=>x&&x!==name))]}:undefined;
+}
 function resolveWorld(key){let decoded=key;try{decoded=decodeURIComponent(key)}catch{}for(const w of worldDefs)if(w.id!=='hogwarts'&&decoded.includes(w.v.id))return w;return worldDefs[0];}
 function resolveChar(key){let s=key;try{s=decodeURIComponent(key)}catch{}const sorted=[...allIds].sort((a,b)=>b.length-a.length);return sorted.find(c=>s===c||s.endsWith('_'+c)||s.endsWith(':'+c))||s.split(':').pop();}
-function add(category,title,body,source,world,characters=[],messages=null,at=null,value=d[source],custom=null){if(!body?.trim()&&!messages?.length)return;const chars=[...new Set(characters.map(c=>typeof c==='string'?c:c?.id||c?.characterId).filter(Boolean))];for(const c of chars){allIds.add(c);if(!names[c])names[c]=display(c);}docs.push(enrich({id:id(source),category,title,body:body||'',source,worldId:world.id,world:world.name,characters:chars,messages,at},value,names,nick,custom,bagSummaries,bagAnchors));}
-function messages(list,cid){if(!Array.isArray(list))return[];return list.filter(object).map((m,index)=>{const role=m.role||'',senderId=role==='user'?'__user__':role==='system'?'__system__':m.senderId||m.characterId||cid||'__unknown__';const sender=senderId==='__user__'?'我':senderId==='__system__'?'旁白与通知':display(senderId);let text=typeof m.text==='string'?m.text:typeof m.content==='string'?m.content:render(m.content||'');const bare=/^(?:blob:|data:)/.test(text)?'':text;const attachments=[];for(const [k,label]of [['imageUrl','图片'],['audioMessage','语音'],['videoAttachment','视频'],['sharedSong','分享歌曲'],['redPacket','红包'],['supportCard','卡片'],['mcdonaldsOrder','订单']])if(m[k]){const t=object(m[k])?render(m[k]):'';attachments.push('['+label+']'+(t?'\n'+t:''));}if(/^(data:|blob:)/.test(text))text='[媒体数据]';if(attachments.length)text+='\n'+attachments.join('\n');const stamp=m.timestamp??m.createdAt;return{id:String(m.id??index),sourceId:m.id==null?"":String(m.id),role,senderId,sender,text,bare,prompt:m.treatAsSystemPrompt,timestamp:ts(stamp),...date(stamp)};});}
+function add(category,title,body,source,world,characters=[],messages=null,at=null,value=d[source],custom=null){if(!body?.trim()&&!messages?.length)return;const chars=[...new Set(characters.map(c=>typeof c==='string'?c:c?.id||c?.characterId).filter(Boolean))];for(const c of chars){allIds.add(c);if(!names[c])names[c]=display(c);}docs.push(enrich({id:id(source),category,title,body:body||'',source,worldId:world.id,world:world.name,player:playerFor(world),characters:chars,messages,at},value,names,nick,custom,bagSummaries,bagAnchors));}
+function messages(list,cid){if(!Array.isArray(list))return[];return list.filter(object).map((m,index)=>{const role=m.role||'',senderId=role==='user'?'__user__':role==='system'?'__system__':m.senderId||m.characterId||cid||'__unknown__';const sender=senderId==='__user__'?'我':senderId==='__system__'?'旁白与通知':display(senderId);let text=typeof m.text==='string'?m.text:typeof m.content==='string'?m.content:render(m.content||'');const bare=/^(?:blob:|data:)/.test(text)?'':text;const attachments=[];for(const [k,label]of [['imageUrl','图片'],['audioMessage','语音'],['videoAttachment','视频'],['sharedSong','分享歌曲'],['redPacket','红包'],['supportCard','卡片'],['mcdonaldsOrder','订单']])if(m[k]){const t=object(m[k])?render(m[k]):'';attachments.push('['+label+']'+(t?'\n'+t:''));}if(/^(data:|blob:)/.test(text))text='[媒体数据]';if(attachments.length)text+='\n'+attachments.join('\n');const stamp=m.timestamp??m.createdAt;
+ const thought=['model','assistant'].includes(role)&&!m.treatAsSystemPrompt&&typeof m.mood==='string'?m.mood.trim().slice(0,12000):'';
+ return{thought,id:String(m.id??index),sourceId:m.id==null?"":String(m.id),role,senderId,sender,text,bare,prompt:m.treatAsSystemPrompt,timestamp:ts(stamp),...date(stamp)};});}
 function chat(category,title,list,source,w,cid,members=[]){const rows=messages(list,cid);if(!rows.length)return;const chars=[cid,...members.map(c=>typeof c==='string'?c:c?.id||c?.characterId),...rows.map(m=>m.senderId).filter(c=>!c.startsWith('__'))];add(category,title,'',source,w,chars,rows);sourceCounts[category]=(sourceCounts[category]||0)+rows.length;}
 for(const w of worldDefs){for(const [cid,list]of Object.entries(w.v.conversations||{}))chat('私聊',display(cid),list,w.id+'/conversations/'+cid,w,cid);for(const g of w.v.groups||[])chat('群聊',g.name||'未命名群聊',g.messages,w.id+'/groups/'+g.id,w,null,Array.isArray(g.members)?g.members.map(z=>typeof z==='string'?z:z.id):[]);for(const k of ['posts','romanceAlbum','worldFacts','groupNotes','hiddenSceneStoryState','home'])if(w.v[k])add(k==='posts'?'动态与收藏':'家园与世界记录',labels[k]||({posts:'动态',romanceAlbum:'恋爱纪念册',worldFacts:'世界事实',groupNotes:'群聊笔记',hiddenSceneStoryState:'场景故事',home:'家园记录'}[k]||k),render(w.v[k]),w.id+'/'+k,w,w.v.partnerId?[w.v.partnerId]:[],null,null,w.v[k]);}
 for(const g of d.hp_app_daydream_theater_shows||[])chat('剧场',g.name||'未命名剧场',g.messages,'theater/'+g.id,worldDefs[0],null,g.members||[]);
@@ -1313,7 +1352,11 @@ for(const [key,v]of Object.entries(d)){
  if(typeof c==='string'&&(!names[c]||names[c]===c)&&typeof name==='string'&&name.trim())names[c]=name.trim();
 }add('写作',writingText(z.title)||'未命名作品 '+(i+1),writingContent(z)||'写作',key+'/'+(z.id||i),resolveWorld(key),chars,null,ts(z.createdAt),z);}
  else if(key.startsWith('hp_app_extendable_ear_thread_')&&object(v))chat('伸缩耳',display(v.ownerId)+' / '+display(v.contactId),v.messages,key,resolveWorld(key),v.contactId,[v.ownerId,v.contactId]);
- else if(/^(dream_note_entries_|love_diary_entries_|death_note_entries_|room14_apocalypse_notes_)/.test(key)){const ref=(v?.[0]?.groupId||key.split('_').at(-1));const group=(d.hp_app_groups||[]).find(x=>x.id===ref);add('场景笔记',group?.name||({'dream':'梦境笔记','love':'恋爱日记','death':'死亡笔记','room14':'末日笔记'}[key.split('_')[0]]),render(v),key,resolveWorld(key),(group?.members||[]).map(z=>typeof z==='string'?z:z.id));}
+ else if(/^(dream_note_entries_|love_diary_entries_|death_note_entries_|room14_apocalypse_notes_)/.test(key)){const ref=v?.[0]?.groupId||key.replace(/^(?:dream_note_entries_|love_diary_entries_|death_note_entries_|room14_apocalypse_notes_)/,'');
+ const guessed=resolveWorld(key),world=[guessed,...worldDefs.filter(w=>w!==guessed)].find(w=>(w.v.groups||[]).some(x=>x.id===ref))||guessed;
+ const group=(world.v.groups||[]).find(x=>x.id===ref),name=group?.name||({'dream':'梦境笔记','love':'恋爱日记','death':'死亡笔记','room14':'末日笔记'}[key.split('_')[0]]);
+ add('场景笔记',name,render(v),key,world,(group?.members||[]).map(z=>typeof z==='string'?z:z.id));
+ const added=docs.at(-1);if(added?.source===key)added.groupId=ref;}
  else if(key==='hp_app_post_office_lookout_records')add('歌曲创作','邮局瞭望台',render(v),key,worldDefs[0]);
 }
 for(const [k,title]of Object.entries({savedLetters:'收藏信件',savedMay20Roses:'收藏玫瑰',savedWorkshopGifts:'工坊礼物',savedWorkshopItems:'工坊物品',calendarAgenda:'日历',roomOfRequirement:'有求必应屋',owlery:'猫头鹰棚',loudVoice:'大嗓门',quibblerArticles:'唱唱反调',ritaGossipArticles:'丽塔报道'})){const v=d.hp_app_profile?.[k];if(v){const custom=k==='savedLetters'?Object.values(v).map(body=>({body:typeof body==='string'?body:narrative(body)})):k==='savedMay20Roses'?Object.values(v).map(r=>({body:(r.year||'')+' · '+(r.senderName||'')+'的玫瑰'})):k.startsWith('savedWorkshop')?Object.values(v).map(r=>({title:r.name,body:narrative(r)})):null;add('动态与收藏',title,render(v),'profile/'+k,worldDefs[0],[],null,null,v,custom);}}
@@ -1325,7 +1368,7 @@ for(const g of Object.values(d.hp_app_profile?.boyfriendBagGifts||{})){
  const w=resolveWorld(g.scopeId||tab?.scopeId||'hogwarts'),key=w.id+'/bag/'+cid;
  if(!names[cid])names[cid]=g.senderName||tab?.characterName||cid;
  if(!bags.has(key))bags.set(key,{w,cid,items:[]});
- bags.get(key).items.push({sourceId:g.id||g.sourceMessageId||'',date:date(g.deliveredAt||g.createdAt).day,title:g.name||'礼物',body:g.description||g.message||'',origin:g.origin==='inserted'?'gift':g.origin==='rummage'?'owned':'unknown'});
+ bags.get(key).items.push({sourceId:g.id||g.sourceMessageId||'',date:date(g.deliveredAt||g.createdAt).day,title:g.name||'礼物',body:g.description||g.message||'',origin:g.origin==='inserted'?'gift':g.origin==='rummage'?'owned':g.origin==='gift'?'received':'unknown'});
 }
 for(const [key,{w,cid,items}] of bags){
  items.sort((a,b)=>a.date.localeCompare(b.date));add('背包',display(cid),items.map(z=>[z.date,z.title,z.body].join('\n')).join('\n\n'),key,w,[cid],null,null,null,items);
@@ -1353,7 +1396,7 @@ function body(d){
  if(!d.messages)return d.body;
  return d.messages.map(m=>{
   const tag=[d.dates&&m.full?'【'+m.full+'】':'',d.speakers?m.sender:''].filter(Boolean).join(' ');
-  return (tag?tag+'\n':'')+m.text;
+  return [tag,m.text,m.thought?'〔角色心声〕'+m.thought:''].filter(Boolean).join('\n');
  }).join('\n\n');
 }
 function text(docs){
@@ -1366,7 +1409,7 @@ function chatText(d){
  for(const m of d.messages){
   const t=(m.day||'无日期')+(m.time?' '+m.time:'');
   const message=m.text.replace(/^(?=【日期】|\[(?:\d{4}-\d{2}-\d{2}|\d{1,2}\s*月|无时间|无日期))/gm,' ');
-  lines.push('['+t+'] '+(m.senderId==='__system__'?'系统':m.sender),message,'');
+  lines.push('['+t+'] '+(m.senderId==='__system__'?'系统':m.sender),message+(m.thought?'\n\n〔角色心声〕'+m.thought:''),'');
  }
  return lines.join('\n');
 }
@@ -1374,22 +1417,23 @@ function manual(d,target,ext){
  if(target==='archive'){
   if(['私聊','群聊'].includes(d.category))return chatText(d);
   if(!journalKinds[d.category])return '';
-  return ['OP资料 · '+d.category,'归属：'+d.cast[0],'世界：'+d.world,'来源：'+d.worldId,'角色编号：'+d.characters[0],'世界线目录：'+(d.folderWorld||d.world),'角色目录：'+(d.folderRole||owner(d)),'',...d.entries.map(z=>['【记录日期】'+z.date,'名称：'+(z.title||''),'心情：'+(z.mood||''),'来源类别：'+({gift:'你赠送',owned:'角色原有',unknown:'待确认'}[z.origin]||''),'',(z.body||z.title).replace(/^【记录日期】/gm,' 【记录日期】')].join('\n'))].join('\n\n');
+  const group=d.category==='场景笔记';
+  return ['OP资料 · '+(group?'群聊日记':d.category),'归属：'+(group?d.title:d.cast[0]),...(group?['群聊编号：'+(d.groupId||''),'群名：'+d.title]:[]),'世界：'+d.world,'来源：'+d.worldId,'角色编号：'+d.characters[0],'世界线目录：'+(d.folderWorld||d.world),'角色目录：'+(d.folderRole||owner(d)),'',...d.entries.filter(z=>z.body||z.title).map(z=>['【记录日期】'+z.date,'名称：'+(z.title||''),'心情：'+(z.mood||''),'来源类别：'+({gift:'你赠送',owned:'角色原有',received:'角色送给你',unknown:'待确认'}[z.origin]||''),'',(z.body||z.title).replace(/^【记录日期】/gm,' 【记录日期】')].join('\n'))].join('\n\n');
  }
  return body(d);
 }
 function archive(docs){
- const conversations=docs.filter(d=>d.category==='私聊'||d.category==='群聊').map(d=>({category:d.category,title:d.title,sourceKey:d.source,world:d.world,worldId:d.worldId,folderWorld:d.folderWorld||d.world,folderRole:d.folderRole||owner(d),cast:d.cast,messages:d.messages.map(m=>({senderId:m.senderId,sender:m.senderId==='__system__'?'系统':m.sender,role:m.senderId==='__user__'?'self':m.senderId==='__system__'?'system':'role',date:m.day,time:m.time,body:m.text}))}));
+ const conversations=docs.filter(d=>d.category==='私聊'||d.category==='群聊').map(d=>({category:d.category,title:d.title,sourceKey:d.source,world:d.world,worldId:d.worldId,folderWorld:d.folderWorld||d.world,folderRole:d.folderRole||owner(d),folderPath:d.folderPath,player:d.player,cast:d.cast,messages:d.messages.map(m=>({sourceId:m.sourceId,thought:m.thought||undefined,senderId:m.senderId,sender:m.senderId==='__system__'?'系统':m.sender,role:m.senderId==='__user__'?'self':m.senderId==='__system__'?'system':'role',date:m.day,time:m.time,body:m.text}))}));
  const entries=journalRows(docs);
- if(!entries.length&&!conversations.length)throw Error('档案只接收私聊、群聊、角色日记、月记和背包。当前内容可改用页间或文案导出。');
+ if(!entries.length&&!conversations.length)throw Error('档案只接收私聊、群聊、角色日记、月记、背包、群聊日记和独白。当前内容可改用页间或文案导出。');
  return {format:'owlpost-archive-import',version:1,conversations,entries};
 }
 function articles(docs){return{format:'yejian-articles',version:1,source:'OwlPost',articles:docs.map(d=>{
  const cast=[...new Set(d.cast.filter(Boolean))];
- return {id:d.id,sourceKey:'owlpost:'+d.source,title:d.title,author:'OwlPost',text:body(d),category:d.category,world:d.world,worldId:d.worldId,folderWorld:d.folderWorld||d.world,folderRole:d.folderRole||owner(d),folderPath:d.folderPath,writingOrder:d.category==='写作'?d.writingOrder:undefined,writingMonth:d.writingMonth,authoredAt:d.category==='写作'?(d.authoredAt||null):undefined,characters:cast,tags:[...new Set(['OwlPost',d.category,d.world,...cast])].slice(0,50)};
+ return {id:d.id,sourceKey:'owlpost:'+d.source,title:d.title,author:'OwlPost',text:body(d),category:d.category,world:d.world,worldId:d.worldId,folderWorld:d.folderWorld||d.world,folderRole:d.folderRole||owner(d),folderPath:d.folderPath,folderKinds:d.folderKinds,writingOrder:d.category==='写作'?d.writingOrder:undefined,writingMonth:d.writingMonth,authoredAt:d.category==='写作'?(d.authoredAt||null):undefined,characters:cast,tags:[...new Set(['OwlPost',d.category,d.world,...cast])].slice(0,50)};
 })};}
 
-function articlePackages(docs,maxBytes=24*1024*1024){const all=articles(docs),packs=[];let current={...all,articles:[]},size=128;for(const a of all.articles){const amount=new TextEncoder().encode(JSON.stringify(a)).length+1;if(amount>maxBytes)throw Error('单篇文章超过页间的导入大小限制，请先缩小时间范围或拆分这段会话。');if(a.text.length>8*1024*1024)throw Error('单篇文章过长，请先缩小时间范围后导出。');if(current.articles.length&&(size+amount>maxBytes||current.articles.length>=2000)){packs.push(current);current={...all,articles:[]};size=128;}current.articles.push(a);size+=amount;}if(current.articles.length)packs.push(current);return packs;}
+function articlePackages(docs,maxBytes=96*1024*1024){const all=articles(docs),packs=[];let current={...all,articles:[]},size=128;for(const a of all.articles){const amount=new TextEncoder().encode(JSON.stringify(a)).length+1;if(amount+128>maxBytes)throw Error('单篇文章超过页间的导入大小限制，请先缩小时间范围或拆分这段会话。');if(a.text.length>8*1024*1024)throw Error('单篇文章过长，请先缩小时间范围后导出。');if(current.articles.length&&(size+amount>maxBytes||current.articles.length>=2000)){packs.push(current);current={...all,articles:[]};size=128;}current.articles.push(a);size+=amount;}if(current.articles.length)packs.push(current);return packs;}
 
 function owner(d){
  if(d.category==='群聊'||d.category==='私聊')return d.title;
@@ -1408,7 +1452,7 @@ function subtract(previous,current){
  const pool=new Map(),docs=[];
  const scope=d=>JSON.stringify([d.worldId,d.category,d.source]);
  function key(m,msg){
-  return JSON.stringify(msg?['m',m.sourceId||'',m.timestamp||[m.day,m.time],m.senderId,m.text]:
+  return JSON.stringify(msg?['m',m.sourceId||'',m.timestamp||[m.day,m.time],m.senderId,m.text,m.thought||'']:
     ['e',m.sourceId||m.anchorId||'',m.date,m.title,m.body,m.mood,m.origin]);
  }
  for(const d of previous){
@@ -1431,15 +1475,16 @@ function subtract(previous,current){
  return {docs,duplicates,kept};
 }
 
-return{decode,extract,cleanWritingRaw,subtract,select,anonymous,body,text,scrub,viewDocs,keepsakes,articles,articlePackages,archive,manual,owner,hash,id,date,render,cleanName,escaped,parse,unbox};
+return{decode,extract,cleanArchiveRaw,subtract,select,anonymous,body,text,scrub,viewDocs,keepsakes,articles,articlePackages,archive,manual,owner,hash,id,date,render,cleanName,escaped,parse,unbox};
 });
 </script><script>'use strict';
 const $=id=>document.getElementById(id),C=OwlCore,{el,btn,pager}=LetterReader;
 const $all=sel=>Array.from(document.querySelectorAll(sel)),uniq=a=>[...new Set(a)],sum=(a,f)=>a.reduce((n,d)=>n+f(d),0),fmt=n=>n.toLocaleString('zh-CN');
 const tick=()=>new Promise(resolve=>setTimeout(resolve,30));
-const pretty=k=>({'角色日记':'日记','角色月记':'月记'}[k]||k);
-const journals=['角色日记','角色月记','背包'],chats=['私聊','群聊'];
+const pretty=k=>({'角色日记':'日记','角色月记':'月记','场景笔记':'群聊日记'}[k]||k);
+const journals=['角色日记','角色月记','背包','场景笔记','内心独白'],chats=['私聊','群聊'];
 let writingOrder='character',writingByMonth=true;
+let pathPreset='default',pathPattern=['{世界}','{角色}','{类型}','{月份}'];
 let raw=null,loaded=null,fileBase='',tab=0,busy=false,afterFile='',clean=true,startEmpty=false,docs=[],chosen=[],filter={},deny=new Set(),hidden=new Set(),noticeTimer,edit=null,rows=[],dateError=false;
 const worldLabels=new Map(),personLabels=new Map();
 const personKey=d=>JSON.stringify([d.worldId,C.owner(d)]);
@@ -1457,13 +1502,39 @@ const portableBody=d=>{
  return stamp+'\n\n'+text;
 };
 const writingMonth=d=>writingByMonth&&d.category==='写作'?(C.date(d.authoredAt).day.slice(0,7)||'时间未记录'):undefined;
-function folderPath(d){
- const path=d.category==='写作'&&writingOrder==='time'?['写作',lookupWorld(d)]:
-  [lookupWorld(d),lookupPerson(d),pretty(d.category)];
- const month=writingMonth(d);
- if(month)path.push(month);
- return path;
+function folderParts(d){
+ const date=writingMonth(d),writing=d.category==='写作';
+ const values={世界:lookupWorld(d),角色:lookupPerson(d),类型:pretty(d.category),月份:date};
+ let tokens=writing&&writingOrder==='time'?['{类型}','{世界}','{月份}']:['{世界}','{角色}','{类型}','{月份}'];
+ if(pathPreset==='compact'||pathPreset==='noWriting'&&writing)tokens=tokens.filter(k=>k!=='{类型}');
+ if(pathPreset==='custom')tokens=pathPattern;
+ return tokens.map(token=>{
+  const field=/^\{(世界|角色|类型|月份)\}$/.exec(token)?.[1];
+  return {field,label:field?values[field]:token};
+ }).filter(part=>part.label);
 }
+const folderPath=d=>folderParts(d).map(part=>part.label);
+function pathPreview(){
+ const doc=chosen.find(d=>d.category==='写作')||chosen[0]||docs[0];
+ $('pathExample').textContent=doc?'示例 · '+[...folderPath(doc),doc.title].join(' / '):'';
+}
+function redrawPaths(){
+ rows=orderWriting(docs).map(rowFor);
+ tree.reset();tree.search($('dirQuery').value);pathPreview();
+}
+$('pathPreset').onchange=()=>{
+ pathPreset=$('pathPreset').value;$('pathCustom').hidden=pathPreset!=='custom';
+ redrawPaths();
+};
+$('applyPath').onclick=()=>{
+ const value=$('pathPattern').value.trim();
+ const pieces=value?value.split('/').map(x=>x.trim()):[];
+ if(pieces.length>6||pieces.some(x=>!x||x.length>72||/^[.]+$|[\\:*?"<>|]/.test(x)||
+  /[{}]/.test(x)&&!/^\{(?:世界|角色|类型|月份)\}$/.test(x))){
+  $('pathExample').textContent='请检查目录名，最多 6 层，每层 1–72 字。';return;
+ }
+ pathPattern=pieces;redrawPaths();
+};
 function orderWriting(items){
  if(writingOrder!=='time')return items;
  const timestamp=d=>Date.parse(d.authoredAt)||Number.MAX_SAFE_INTEGER;
@@ -1478,7 +1549,7 @@ function clear(){
  if(busy)return;
  resetDifference();raw=null;loaded=null;docs=[];chosen=[];rows=[];filter={};fileBase='';afterFile='';edit=null;hidden.clear();deny.clear();worldLabels.clear();personLabels.clear();
  $('facets').replaceChildren();$('tree').replaceChildren();$('statRow').replaceChildren();$('range').open=false;
- writingOrder='character';writingByMonth=true;$('groupWritingMonths').checked=true;$('writingPanel').open=false;$('writingOrder').value='character';$('dirQuery').value='';$('folderInput').value='';
+ writingOrder='character';writingByMonth=true;pathPreset='default';pathPattern=['{世界}','{角色}','{类型}','{月份}'];$('pathPreset').value='default';$('pathCustom').hidden=true;$('pathPattern').value=pathPattern.join('/');$('exportPaths').open=false;$('groupWritingMonths').checked=true;$('writingPanel').open=false;$('writingOrder').value='character';$('dirQuery').value='';$('folderInput').value='';
  $('fileTitle').textContent='选择你的 OP 存档';$('fileNote').textContent='从手机文件中选择 OwlPost 备份的 JSON。';$('drop').classList.remove('ready');$('shortName').textContent='';$('file').value='';$('openFile').textContent='选择文件';$('clear').hidden=true;home()
 }
 async function loadFile(file,route){
@@ -1498,7 +1569,7 @@ for(const type of ['dragover','drop','dragleave'])document.addEventListener(type
 async function start(route){
  if(busy)return;
  if(!raw){pick(route);return}
- if(route==='raw'){$('keepOriginalWriting').checked=false;$('rawPanel').showModal();return}
+ if(route==='raw'){$('keepFullArchive').checked=false;$('rawPanel').showModal();return}
  if(!loaded){
   msg('正在整理世界线、角色和文字…',0);lock(true);await tick();
   try{
@@ -1511,10 +1582,10 @@ async function start(route){
 }
 $('rawRoute').onclick=()=>start('raw');$('organize').onclick=()=>start('sort');
 $('goHome').onclick=home;$all('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-$('rawExport').onclick=()=>{if(!raw)return;try{download(output('完整解密存档','json'),JSON.stringify(OPFeatures.enabled&&$('keepOriginalWriting').checked?raw:C.cleanWritingRaw(raw)));$('rawPanel').close();if(!exporting)msg('请查看保存结果。')}catch(e){$('rawPanel').close();msg('存档较大，未能生成文件。请在电脑上重试。')}};
+$('rawExport').onclick=()=>{if(!raw)return;try{const full=OPFeatures.enabled&&$('keepFullArchive').checked;download(output(full?'完整解密存档':'解密存档','json'),JSON.stringify(full?raw:C.cleanArchiveRaw(raw)));$('rawPanel').close();if(!exporting)msg('请查看保存结果。')}catch(e){$('rawPanel').close();msg('存档较大，未能生成文件。请在电脑上重试。')}};
 const labels={category:'内容类型',world:'世界线和家园',role:'角色',origin:'背包里的物品来源'};
 const roleName=k=>k===C.anonymous?'未标明角色的内容':loaded.names[k]||k;
-const originNames={owned:'角色原有',gift:'你赠送',unknown:'来源待确认'};
+const originNames={owned:'角色原有',gift:'你赠送',received:'角色送给你',unknown:'来源待确认'};
 const normalized=t=>String(t||'').toLowerCase().replace(/[\s·•・.]/g,'');
 function initFilters(){
  const categories=uniq(loaded.docs.map(d=>d.category)),worlds=uniq(loaded.docs.map(d=>d.worldId)),roles=uniq(loaded.docs.flatMap(d=>d.characters)),prior=['私聊','群聊',...journals];
@@ -1551,7 +1622,7 @@ function initFilters(){
   }
   $('facets').append(panel)
  }
- $('names').checked=true;$('dates').checked=true;$('system').checked=true;$('writingRequirements').checked=true;clean=true;
+ $('names').checked=true;$('dates').checked=true;$('system').checked=true;$('thoughts').checked=true;$('writingRequirements').checked=true;clean=true;
 }
 function activate(id,yes){
  if(startEmpty&&yes){
@@ -1596,19 +1667,19 @@ $('original').onclick=()=>{if(OPFeatures.enabled){clean=false;refresh()}};$('pur
 $('writingRequirements').onchange=()=>{refresh();if(tab===1)tree.reset();if(tab===2)showExports()};
 $('groupWritingMonths').onchange=()=>{
  writingByMonth=$('groupWritingMonths').checked;
- rows=orderWriting(docs).map(rowFor);
- tree.search($('dirQuery').value);
+ redrawPaths();
 };
 $('writingOrder').onchange=()=>{
  writingOrder=$('writingOrder').value;
  rows=orderWriting(docs).map(rowFor);tally();
 };
-document.addEventListener('edition-change',()=>{if(!OPFeatures.enabled){
- clean=true;$('keepOriginalWriting').checked=false;
- if(loaded){refresh();if(tab===1)tree.reset();if(tab===2)showExports()}
-}});
-for(const id of ['system','names','dates','from','to'])$(id).onchange=()=>refresh();
-$all('[data-show]').forEach(b=>b.onclick=()=>{for(const k of ['names','dates','system'])$(k).checked=b.dataset.show==='1';refresh()});
+document.addEventListener('edition-change',()=>{
+ if(!OPFeatures.enabled){clean=true;$('keepFullArchive').checked=false;}
+ else $('thoughts').checked=true;
+ if(loaded){refresh();if(tab===1)tree.reset();if(tab===2)showExports();}
+});
+for(const id of ['system','names','dates','thoughts','from','to'])$(id).onchange=()=>refresh();
+$all('[data-show]').forEach(b=>b.onclick=()=>{for(const k of ['names','dates','system','thoughts'])$(k).checked=b.dataset.show==='1';refresh()});
 $('anyDate').onclick=()=>{$('from').value=$('to').value='';refresh()};
 function refresh(){
  if(!loaded)return;
@@ -1622,7 +1693,7 @@ function refresh(){
  $('writingRequirementsRow').hidden=!clean;
  const from=$('from').value,to=$('to').value;dateError=!!(from&&to&&from>to);
  $('dateHint').textContent=from||to?(from||'最早')+' 至 '+(to||'今天'):'全部日期';
- const opts={categories:filter.category.set,worlds:filter.world.set,include:filter.role.set,exclude:deny,writingIndependent:true,origins:filter.origin?.set,system:$('system').checked,dates:$('dates').checked,speakers:$('names').checked,includeWritingRequirements:OPFeatures.enabled&&$('writingRequirements').checked,clean,from,to};
+ const opts={categories:filter.category.set,worlds:filter.world.set,include:filter.role.set,exclude:deny,writingIndependent:true,origins:filter.origin?.set,system:$('system').checked,thoughts:OPFeatures.enabled&&$('thoughts').checked,dates:$('dates').checked,speakers:$('names').checked,includeWritingRequirements:OPFeatures.enabled&&$('writingRequirements').checked,clean,from,to};
  docs=dateError?[]:C.viewDocs(C.select(diffSet??loaded.docs,opts),opts);
  rows=orderWriting(docs).map(rowFor);tally()
 }
@@ -1654,10 +1725,15 @@ function tally(){
 }
 const tree=LetterReader.tree($('tree'),{
  rows:()=>rows,get:r=>!hidden.has(r.doc.id),body:r=>portableBody(r.doc),
+ canRename:(depth,items)=>items.every(r=>['世界','角色'].includes(folderParts(r.doc)[depth]?.field)),
  set(items,on){for(const r of items)on?hidden.delete(r.doc.id):hidden.add(r.doc.id);tally()},
  rename(depth,name,items,draw){
   edit=()=>{const v=$('folderInput').value.trim();if(!v){$('folderInput').focus();return}
-   for(const r of items){const d=r.doc;if(!depth)worldLabels.set(d.worldId,v);else personLabels.set(personKey(d),v)}
+   for(const r of items){
+    const d=r.doc,field=folderParts(d)[depth]?.field;
+    if(field==='世界')worldLabels.set(d.worldId,v);
+    else if(field==='角色')personLabels.set(personKey(d),v);
+   }
    rows=orderWriting(docs).map(rowFor);$('rename').close();$('dirQuery').value='';tree.reset()
   };
   $('folderInput').value=name;$('rename').showModal();$('folderInput').select();
@@ -1671,15 +1747,15 @@ function go(n){
  $all('[data-step]').forEach((b,i)=>{if(i===n)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
  ['pick','check','save'].forEach((id,i)=>$(id).hidden=i!==n);
  $('skip').hidden=n!==0;$('next').textContent=['查看目录','选择导出方式','返回目录'][n];
- if(n===1){$('dirQuery').value='';tree.reset()}
+ if(n===1){$('dirQuery').value='';tree.reset();pathPreview()}
  if(n===2)showExports();tally();window.scrollTo(0,0)
 }
-$all('[data-step]').forEach(b=>b.onclick=()=>go(+b.dataset.step));$('skip').onclick=()=>go(2);$('modify').onclick=()=>go(0);$('next').onclick=()=>go(tab===2?1:tab+1);
+$all('[data-step]').forEach(b=>b.onclick=()=>go(+b.dataset.step));$('skip').onclick=()=>go(2);$('editPathFromExport').onclick=()=>{go(1);$('exportPaths').open=true;$('exportPaths').scrollIntoView({block:'nearest'})};$('modify').onclick=()=>go(0);$('next').onclick=()=>go(tab===2?1:tab+1);
 const control=k=>document.querySelector('[data-export="'+k+'"]');
 const hasMd=v=>/^(?:#{1,6}\s+\S|\x60{3}\w*\s*$|[>][ \t]+\S|[-*+]\s+\S)|\*\*[^*\n]+\*\*|__[^_\n]+__|\[[^\]\n]+\]\([^\s)]+\)|\x60[^\n\x60]+\x60/m.test(v);
 function showExports(){
- const j=amount(chosen,'角色日记'),m=amount(chosen,'角色月记'),b=amount(chosen,'背包'),count=j+m+b;
- const info='日记 '+j+' 篇、月记 '+m+' 篇、背包 '+b+' 件';
+ const j=amount(chosen,'角色日记'),m=amount(chosen,'角色月记'),b=amount(chosen,'背包'),g=amount(chosen,'场景笔记'),v=amount(chosen,'内心独白'),count=j+m+b+g+v;
+ const info='日记 '+j+' 篇、月记 '+m+' 篇、背包 '+b+' 件、群聊日记 '+g+' 篇、独白 '+v+' 篇';
  $('picked').textContent='已选 '+chosen.length+' 篇或合集';
  $('makeup').textContent=(clean?'可读纯文字版':'原始存档内容')+' · '+uniq(chosen.map(d=>d.worldId)).length+' 个世界线或家园';
  $('textTitle').textContent=clean?'保存可读纯文字':'保存原始文字和标记';
@@ -1688,20 +1764,21 @@ function showExports(){
  $all('[data-export=journalTxt]').forEach(b=>b.disabled=!count);
  
  const rooms=chosen.filter(d=>chats.includes(d.category)).length;
- $('yejianNote').textContent=chosen.length+' 篇，按目录存放，自动加上内容类型和人物标签。';
+ $('yejianNote').textContent=chosen.length+' 篇，按目录存放，自动加上内容类型和人物标签。文件较大时会打包成一个 ZIP，可直接导入页间。';
  $('archiveNote').textContent='私聊和群聊 '+rooms+' 段，'+info+'。';
  control('archive').disabled=!(rooms+count);control('chatTxt').disabled=!rooms;
  
  
- $('keepsNote').textContent=count?'仅包含本次勾选的'+info+'。':'请先选择角色日记、月记或背包。';
+ $('keepsNote').textContent=count?'仅包含本次勾选的'+info+'。':'请先选择角色日记、月记、背包、群聊日记或独白。';
  control('keeps').disabled=!count;
  
 }
+const newExportId=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>n.toString(16).padStart(2,'0')).join('');
 let lastExportStamp=0;
 function output(label,ext){
  lastExportStamp=Math.max(Date.now(),lastExportStamp+1);
  const stamp=new Date(lastExportStamp).toISOString().slice(0,23).replace(/[-:.]/g,'').replace('T','-');
- return C.cleanName(fileBase)+(diffSet&&label!=='完整解密存档'?'_新增_':'_')+label+'_'+stamp+'.'+ext;
+ return C.cleanName(fileBase)+(diffSet&&label!=='完整解密存档'?'_新增_':'_')+label+'_'+stamp+'-'+newExportId()+'.'+ext;
 }
 let exporting=false;
 window.letterResult=result=>{
@@ -1743,16 +1820,11 @@ function download(name,data,mime='application/json'){
  }
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),90000)
 }
-function parts(d){return d.folderPath.map(k=>C.cleanName(k).replace(/^\.+$/,'其他')).join('/')+'/'}
-function journalText(d){
- const lines=[d.world+' · '+(d.cast[0]||d.title)+' · '+pretty(d.category)];
- for(const z of d.entries)lines.push([z.date,d.category==='背包'?'【'+(originNames[z.origin]||'来源待确认')+'】':'',z.title,z.body].filter(Boolean).join('\n'));
- return lines.join('\n\n');
-}
+function parts(d){return d.folderPath.map(k=>C.cleanName(k).replace(/^\.+$/,'其他')+'/').join('')}
 async function split(ds,render,label,alwaysZip=false){
  if(!ds.length)throw Error('当前选择里没有这种内容。');
  if(ds.length===1&&!alwaysZip){download(output(C.cleanName(ds[0].title)+'_'+pretty(ds[0].category),'txt'),'\uFEFF'+render(ds[0]),'text/plain;charset=utf-8');return}
- const z=new JSZip(),width=Math.max(3,String(ds.length).length);
+ const name=output(label,'zip'),z=new JSZip(),root=z.folder(name.slice(0,-4)),width=Math.max(3,String(ds.length).length);
  const writingIds=ds.filter(d=>d.category==='写作').map(d=>d.id).sort();
  const writingIndex=new Map(writingIds.map((id,i)=>[id,i+1]));
  const used=new Set();
@@ -1764,9 +1836,9 @@ async function split(ds,render,label,alwaysZip=false){
   let filename=stem+'.txt',copy=2;
   while(used.has(filename)){filename=stem+' ('+copy+').txt';copy++;}
   used.add(filename);
-  z.file(filename,'\uFEFF'+render(d));
+  root.file(filename,'\uFEFF'+render(d));
  });
- const file=await z.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:5}});download(output(label,'zip'),file)
+ const file=await z.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:5}});download(name,file)
 }
 function book(ds){
  const data=ds.map(d=>{const {path,title,caption,cast}=rowFor(d);return {path,title,caption,cast,body:portableBody(d)}});
@@ -1778,8 +1850,9 @@ async function exportData(k){
  if(!OPFeatures.enabled&&['archive','yejian','chatTxt'].includes(k))return;
  if(busy||!chosen.length)return;
  const ds=orderWriting(chosen).map(d=>({...d,folderWorld:lookupWorld(d),folderRole:lookupPerson(d),
-  folderPath:folderPath(d),writingOrder:d.category==='写作'?writingOrder:undefined,writingMonth:writingMonth(d)}));
+  folderPath:folderPath(d),folderKinds:folderParts(d).map(p=>p.field||''),writingOrder:d.category==='写作'?writingOrder:undefined,writingMonth:writingMonth(d)}));
  const label=clean?'可读纯文字':'原始存档内容';
+ let confirmation='请查看保存结果。';
  lock(true);msg('正在整理 '+ds.length+' 篇内容…',0);
  const area=$('editor');area.inert=true;
  try{
@@ -1788,18 +1861,20 @@ async function exportData(k){
    case 'txt':case 'md':download(output(label,k),'\uFEFF'+ds.map(portableBody).join('\n\n'),k==='txt'?'text/plain;charset=utf-8':'text/markdown;charset=utf-8');break;
    case 'zip':await split(ds,portableBody,label+'_按文件夹保存',true);break;
    case 'html':book(ds);break;
-   case 'journalTxt':await split(ds.filter(d=>journals.includes(d.category)),journalText,'日记月记与背包');break;
+   case 'journalTxt':await split(ds.filter(d=>journals.includes(d.category)),d=>C.manual(d,'archive','txt'),'日记与背包');break;
    
-   case 'keeps':download(output('给聊天档案_日记月记与背包','json'),JSON.stringify(C.keepsakes(ds)));break;
+   case 'keeps':download(output('给聊天档案的日记与背包','json'),JSON.stringify(C.keepsakes(ds)));break;
    
    
-   case 'yejian':{const packs=C.articlePackages(ds);if(packs.length===1)download(output('给页间的文章','json'),JSON.stringify(packs[0]));else{const z=new JSZip();packs.forEach((v,i)=>z.file('页间文章_'+(i+1)+'.json',JSON.stringify(v)));download(output('页间文章_先解压','zip'),await z.generateAsync({type:'blob',compression:'DEFLATE'}))}break}
+   case 'yejian':{const packs=C.articlePackages(ds);if(packs.length===1)download(output('给页间的文章','json'),JSON.stringify(packs[0]));else{const name=output('页间文章_分包','zip'),z=new JSZip(),id=name.match(/-([a-f0-9]+)\.zip$/)[1];
+    packs.forEach((v,i)=>z.file('页间文章_'+id+'_'+(i+1)+'-'+packs.length+'.json',JSON.stringify(v)));
+    download(name,await z.generateAsync({type:'blob',compression:'DEFLATE'}));confirmation='已分成 '+packs.length+' 份 JSON · 页间可选这个 ZIP。';}break}
    case 'archive':download(output('给聊天档案的记录','json'),JSON.stringify(C.archive(ds)));break;
    case 'chatTxt':await split(ds.filter(d=>chats.includes(d.category)),d=>C.manual(d,'archive','txt'),'聊天档案_按对话保存');break;
    
    default:throw Error('请选择导出方式。')
   }
-  if(!exporting)msg('请查看保存结果。')
+  if(!exporting)msg(confirmation,6500)
  }catch(e){msg(e.message||'未能生成文件，请减少选中的内容后重试。',6500)}
  finally{if(!exporting){area.inert=false;lock(false)}}
 }
@@ -1899,7 +1974,7 @@ $('resetDiff').onclick=()=>{
  diffSet=null;$('diffResult').hidden=$('homeResult').hidden=true;refresh();if(tab===1)tree.reset();if(tab===2)showExports();
 };
 </script><script>(()=>{
-const box=window.ReleaseBox,version="0.7.8",code=7,history=[{"version":"0.7.8","date":"2026-12-16","title":"写作多了也好翻了","body":"写作可以按角色分文件夹，也可以按世界和创作时间整理。默认再分一层月份，想把文章放一起，就在「看目录」里取消月份分组。导出会带上原有的创作时间。\n\n公告可以从标题栏右侧的小图标打开。\n\n喜欢这次更新，请给竹笋点个赞！\n制作 · Mr.Q"},{"version":"0.7.7","date":"2026-12-16","title":"写作可以按月份整理了","body":"写作默认按月份分文件夹。想让同一个世界的文章都放一起，可以在「看目录」里取消月份分组。"},{"version":"0.7.6","date":"2026-12-16","title":"按世界整理写作","body":"写作可按角色或世界归档，两种导出均保留创作时间。默认导出文件名带时间，便于区分重复下载。"},{"version":"0.7.5","date":"2026-12-16","title":"整理写作导出与手机布局","body":"在挑内容里展开写作，可按角色分文件夹或按创作时间导出。修正手机状态栏和底栏遮挡。"},{"version":"0.7.4","date":"2026-12-16","title":"写作支持单独打包","body":"写作专包按世界线归档，保留每篇创作时间。写作导出时会保留创作时间。"},{"version": "0.7.3", "date": "2026-12-15", "title": "导出文件时，能看见保存进度了", "body": "在手机上导出时可查看生成进度，选好保存位置、写完文件后才提示已保存。取消保存也会收到提醒，可以保留之前的选择重新导出。\n喜欢这次更新，请给竹笋点个赞！\n制作 · Mr.Q"}, {"version": "0.7.2", "date": "2026-12-15", "title": "记忆拆信室安卓版来了", "body": "选取手机里的存档，整理后自己选择保存位置。存档在本机处理。点「检查更新」就能查看新版本。\n喜欢这次更新，请给竹笋点个赞！\n制作 · Mr.Q"}];
+const box=window.ReleaseBox,version="0.8.1",code=11,history=[{"version":"0.8.1","date":"2026-12-17","title":"导出的目录可以自己排了","body":"少点几层文件夹就能找到想看的内容。 在「看目录 → 导出目录」里，可以沿用原目录、一键去掉「写作」这一层，或简化目录。想自己排，也可以调整世界、角色、内容类型和月份的顺序。页面会先显示路径示例，确认好再导出。\n\n连续导出同一份存档，也能分清每次的文件。 导出的文件名会带独立编号，多导几次也好找。\n\n群聊日记、独白和收到的礼物可以补进聊天档案。 挑内容时可以直接选「群聊日记」。背包会区分角色原有、你赠送和角色送给你。选好资料后，保存「给聊天档案的资料」JSON，再从聊天档案导入。\n\n安卓版点「下载新版」会打开浏览器下载。\n\n请给竹笋和反馈的阿玛拉、饼、花猫、罐、夏至点赞！\n制作 · Mr.Q"},{"version":"0.7.8","date":"2026-12-16","title":"写作多了也好翻了","body":"写作可以按角色分文件夹，也可以按世界和创作时间整理。默认再分一层月份，想把文章放一起，就在「看目录」里取消月份分组。导出会带上原有的创作时间。\n\n公告可以从标题栏右侧的小图标打开。\n\n喜欢这次更新，请给竹笋点个赞！\n制作 · Mr.Q"},{"version":"0.7.7","date":"2026-12-16","title":"写作可以按月份整理了","body":"写作默认按月份分文件夹。想让同一个世界的文章都放一起，可以在「看目录」里取消月份分组。"},{"version":"0.7.6","date":"2026-12-16","title":"按世界整理写作","body":"写作可按角色或世界归档，两种导出均保留创作时间。默认导出文件名带时间，便于区分重复下载。"},{"version":"0.7.5","date":"2026-12-16","title":"整理写作导出与手机布局","body":"在挑内容里展开写作，可按角色分文件夹或按创作时间导出。修正手机状态栏和底栏遮挡。"},{"version":"0.7.4","date":"2026-12-16","title":"写作支持单独打包","body":"写作专包按世界线归档，保留每篇创作时间。写作导出时会保留创作时间。"},{"version":"0.7.3","date":"2026-12-15","title":"导出文件时，能看见保存进度了","body":"在手机上导出时可查看生成进度，选好保存位置、写完文件后才提示已保存。取消保存也会收到提醒，可以保留之前的选择重新导出。\n喜欢这次更新，请给竹笋点个赞！\n制作 · Mr.Q"},{"version":"0.7.2","date":"2026-12-15","title":"记忆拆信室安卓版来了","body":"选取手机里的存档，整理后自己选择保存位置。存档在本机处理。点「检查更新」就能查看新版本。\n喜欢这次更新，请给竹笋点个赞！\n制作 · Mr.Q"}];
 let dlg,tip,trigger,list,meta,downloadButton;
 const seenKey='owlpost.release.seen';
 const currentData={versionCode:code,version,announcements:history};
@@ -1984,7 +2059,7 @@ document.addEventListener('click',event=>{
  dlg.addEventListener('close',()=>{current.remove();trigger?.focus();},{once:true});
  dlg.showModal();draw();
 });
-window.onAppRelease=ok=>draw(!ok?'暂时连不上，已保存的公告仍可查看。':read().versionCode>code?'保存安装包后，可在「文件」中打开安装。':'已是最新版。');
+window.onAppRelease=ok=>draw(!ok?'暂时连不上，已保存的公告仍可查看。':read().versionCode>code?'点「下载新版」，在浏览器中下载安装包。':'已是最新版。');
 draw();box?.check(false);
 })();
 </script></body></html>

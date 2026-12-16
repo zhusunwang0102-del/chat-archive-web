@@ -4,7 +4,7 @@ const enc=new TextEncoder(), dec=new TextDecoder(), subtle=crypto.subtle, rand=n
 const b64=data=>{let a=new Uint8Array(data),s='';for(let i=0;i<a.length;i+=24576)s+=String.fromCharCode(...a.subarray(i,i+24576));return btoa(s)};
 const un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 let key,salt,revision,conn,hiddenAt,screenLock,files=new Map(),pdf,parts=[],prefs={theme:'sage',timeout:300000,lockOnScreen:false};
-const state=()=>({...prefs,exists:!!revision,version:'网页版 0.2.61'});
+const state=()=>({...prefs,exists:!!revision,version:'网页版 0.2.65'});
 function connect() {
  if (conn) return conn;
  const pending = new Promise((resolve, reject) => {
@@ -96,7 +96,7 @@ function download(blob,name){
 }
 function choose(mode){
  const input=document.createElement('input');input.type='file';input.multiple=mode==='importBatch';
- input.accept=mode==='articleJSON'?'':({image:'image/*',sticker:'image/*',bodyImage:'image/*',font:'.ttf,.otf',pdf:'.pdf,application/pdf',articleJSON:'',backup:'.yjweb,application/octet-stream'})[mode]||'.txt,.md,.markdown,.html,.htm,.epub,.docx,.pdf'+(window.OPFeatures?.enabled?',.json':'');
+ input.accept=mode==='articleJSON'?'':({image:'image/*',sticker:'image/*',bodyImage:'image/*',font:'.ttf,.otf',pdf:'.pdf,application/pdf',articleJSON:'',backup:'.yjweb,application/octet-stream'})[mode]||'.txt,.md,.markdown,.html,.htm,.epub,.docx,.pdf'+(window.OPFeatures?.enabled?',.json,.zip':'');
  if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&!['image','bodyImage','sticker'].includes(mode))input.removeAttribute('accept');
  return new Promise((resolve,reject)=>{
  input.oncancel=()=>reject(Error('已取消选择'));
@@ -134,6 +134,7 @@ async function call(action,a={}){
  case 'config':Object.assign(prefs,a);queueSave();await save();return state();
  case 'lock':if(!key)return;await save();return serial(async()=>{key=salt=null;files.clear();parts=[];screenLock?.release();window.nativeEvent('locked',state())});
  case 'pick':return choose(a.mode);
+ case 'readArticleInput':{const file=files.get(a.uri);files.delete(a.uri);if(!file)throw Error('请重新选择文件。');return file}
  case 'readFile':{let f=files.get(a.uri);files.delete(a.uri);return read(f)}
  case 'exportText':download(new Blob([a.text],{type:'text/plain;charset=utf-8'}),a.name+'.'+a.ext);return;
  case 'copy':return navigator.clipboard.writeText(a.text);
@@ -171,9 +172,15 @@ return call
 ;(()=>{
  const local={
   "app": "yejian-web",
-  "version": "0.2.61",
-  "code": 61,
+  "version": "0.2.65",
+  "code": 65,
   "announcements": [
+    {
+      "version": "0.2.65",
+      "date": "2026-12-17",
+      "title": "重复段落可以放在一起看了",
+      "body": "查重的时候，一眼就能看出重复在哪儿。 同一篇里一模一样的段落会放在一组。展开就能看见原段和每处重复的段落编号。可以勾选要删掉或替换的位置，也可以把一处或整组标为正常。下次检查会记住，想重新核对时，可以在「已确认正常」里撤销。\n\n篇内、篇间，可以各查各的。 从「检索重复内容」进去，文章之间查重和文章内查重各有自己的范围，能查全库，也能挑文件夹，子文件夹会一起检查。篇内查重默认从 32 字起，字数可以自己调。字数设得越短，结果可能越多。\n\n想一起整理，就用文库自检。 到「个人 → 系统设置 → 文库自检」，可以勾选文章之间的重复正文、文章内重复段落、异常分隔符和疑似重复标签。结果按项目折叠，想看哪一类就展开哪一类。篇内字数设置收在「单篇文章内重复段落」下。\n\n一串符号和写法不同的标签，都能单独整理。 例如多出来的一长串井号，可以核对后删除或换成喜欢的分隔符。像「德拉科」和「德拉科·马尔福」这样的标签，可以从标签库直接查重，也可以手动选中合并。\n\n安卓版点「下载新版」会打开浏览器下载。\n\n请给竹笋和反馈的阿玛拉、饼、花猫、罐、夏至点赞！\n制作 · Mr.Q"
+    },
     {
       "version": "0.2.61",
       "date": "2026-12-16",
