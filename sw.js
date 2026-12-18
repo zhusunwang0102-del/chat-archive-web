@@ -1,4 +1,4 @@
-const CACHE = 'chat-archive-1.1.39-94cbc39ec5f5107';
+const CACHE = 'chat-archive-1.1.41-b6f9a2861eb9f9';
 const PREFIX = 'chat-archive-';
 const ASSETS = ['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',event => {
