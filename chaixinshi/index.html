@@ -818,7 +818,7 @@ body:has(#editor:not([hidden])) .wrap{padding-bottom:calc(104px + env(safe-area-
 <button class="lane" id="organize"><span class="index">02</span><span><b>挑选内容导出</b><small>按世界线、角色和内容类型挑选，预览文字，再决定怎么保存。</small></span><span class="arrow">›</span></button>
 </div>
 <button class="diffLink" id="compareHome"><b>比较两份存档</b><small>只导出本次独有的记录 ›</small></button>
-<p class="hint center"><a href="https://liaotiandangan.zhusundehougong.com/chaixinshi/downloads/chaixinshi-0.8.1.apk" download style="color:var(--pine);text-underline-offset:4px">下载安卓版 · 0.8.1</a></p>
+<p class="hint center"><a href="https://liaotiandangan.zhusundehougong.com/chaixinshi/downloads/chaixinshi-0.8.3.apk" download style="color:var(--pine);text-underline-offset:4px">下载安卓版 · 0.8.3</a></p>
 <p class="hint center" id="homeResult" hidden></p><p class="hint center">可断网使用。本机只记录文件名和打开时间，可在比较窗口清空。</p>
 </section>
 <section id="editor" hidden><div id="diffResult" hidden><span id="diffText"></span> <button id="resetDiff" class="link">取消比较</button></div>
@@ -1296,7 +1296,7 @@ function viewDocs(docs,opt={}){
   const byEntry=d.delta||clean||d.category==='背包'||d.category==='角色日记'||d.category==='角色月记'||entries.length!==d.entries.length;
   if(!chosen.length&&byEntry)continue;
   let body=d.body;
-  if(byEntry)body=chosen.map(z=>[dates?z.date:'',d.category==='背包'?({'gift':'【你赠送】','owned':'【角色原有】','received':'【角色送给你】'}[z.origin]||'【来源待确认】'):'',z.title,!clean&&z.mood?'心情 · '+z.mood:'',z.body].filter(Boolean).join('\n')).join('\n\n');
+  if(byEntry)body=chosen.map(z=>[dates?z.date:'',d.category==='背包'?({'gift':'【你赠送】','owned':'【角色原有】','received':'【角色送给你】','playerReceived':'【玩家送给你】','crafted':'【自己制作】'}[z.origin]||'【来源待确认】'):'',z.title,!clean&&z.mood?'心情 · '+z.mood:'',z.body].filter(Boolean).join('\n')).join('\n\n');
   if(body.trim())out.push({...d,body,entries:chosen,dates,speakers});
  }
  return out;
@@ -1307,7 +1307,7 @@ function journalRows(docs){
  for(const d of docs){
   const kind=journalKinds[d.category];if(!kind)continue;
   for(const z of d.entries||[])if(z.body||z.title)rows.push({kind,groupId:kind==='story'?(z.groupId||d.groupId):undefined,groupName:kind==='story'?d.title:undefined,
- sourceId:z.sourceId,player:d.player,folderPath:d.folderPath,owner:kind==='story'?d.title:d.cast[0]||d.title,originalName:d.cast[0]||d.title,roleKey:d.characters[0],world:d.world,worldId:d.worldId,folderWorld:d.folderWorld||d.world,folderRole:d.folderRole||owner(d),date:z.date,title:z.title,body:z.body||z.title,mood:z.mood,origin:z.origin||'unknown'});
+ sourceId:z.sourceId,player:d.player,folderPath:d.folderPath,...(d.playerOwned?{ownerType:'player',collectionKind:z.collectionKind,collectionEvent:z.collectionEvent,senderKey:z.senderKey,giftFrom:z.giftFrom,originLabel:z.origin==='playerReceived'?'玩家送给你':z.origin==='crafted'?'自己制作':''}:{}),owner:d.playerOwned?'玩家背包':kind==='story'?d.title:d.cast[0]||d.title,originalName:d.playerOwned?'玩家背包':d.cast[0]||d.title,roleKey:d.characters[0],world:d.world,worldId:d.worldId,folderWorld:d.folderWorld||d.world,folderRole:d.folderRole||owner(d),date:z.date,title:z.title,body:z.body||z.title,mood:z.mood,origin:z.origin||'unknown'});
  }
  return rows;
 }
@@ -1316,8 +1316,157 @@ function keepsakes(docs){
  return {format:'owlpost-keepsakes',version:1,entries};
 }
 
-function extract(raw,baseNames={}){payload(raw);const d=unbox(raw),names={...baseNames},nick=d.hp_app_profile?.nicknames||{},allIds=new Set([...Object.keys(names),...Object.keys(nick)]);const saves=d.hp_app_eris_mirror?.saves||[],homes=raw.homestead?.saves||[];for(const w of [{conversations:d.hp_app_conversations},...saves,...homes])for(const cid of Object.keys(w.conversations||{}))allIds.add(cid);for(const [cid,n]of Object.entries(nick))if(!names[cid])names[cid]=n;Object.assign(names,{scorpius_malfoy:"斯科皮·马尔福",james_potter_ii:"詹姆·波特二世",albus_potter:"阿不思·波特"},baseNames);const display=cid=>{if(!cid)return'未标注角色';if(names[cid])return names[cid];for(const [suffix,label]of [['_cursed_child','（被诅咒的孩子）'],['_nineteen','（战后十九年）']])if(cid.endsWith(suffix)&&names[cid.slice(0,-suffix.length)])return display(cid.slice(0,-suffix.length));return cid;};for(const cid of allIds)names[cid]=display(cid);const docs=[],warnings=[],sourceCounts={};
-const bagMessages=new Set(Object.values(d.hp_app_profile?.boyfriendBagGifts||{}).map(x=>x?.sourceMessageId).filter(Boolean));
+ // Player-owned items: inventory/order/claim indexes point at the same saved records.
+ // Read canonical saved maps once; never turn inventory IDs or reward indexes into extra gifts.
+ function playerCollections(p,conversations,display,scope='hogwarts'){
+  const groups=new Map(),seen=new Set(),yearOf=(v,k)=>String(v?.year||String(k).match(/_(\d{4})$/)?.[1]||'').match(/^\d{4}$/)?.[0]||'';
+  const event=(year,label)=>(year?year+'年 ':'')+label;
+  const lines=(...v)=>v.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim()).join('\n\n');
+  const day=v=>date(v).day;
+  const name=(v,cid)=>v?.senderName||v?.characterName||display(cid)||'未标明寄件人';
+  const list=v=>object(v)||Array.isArray(v)?Object.entries(v):[];
+  const record=(collectionKind,collectionEvent,map,key,row)=>{
+   const sourceId=scope+'/profile/'+map+'/'+key;
+   if(seen.has(sourceId)||!row.title)return;
+   seen.add(sourceId);
+   const grouping=JSON.stringify([collectionKind,collectionEvent,map]);
+   if(!groups.has(grouping))groups.set(grouping,{collectionKind,collectionEvent,map,entries:[]});
+   groups.get(grouping).entries.push({...row,sourceId,collectionKind,collectionEvent,body:row.body||row.title});
+  };
+  for(const [key,value] of list(p.savedLetters)){
+   const m=key.match(/^(may20|christmas)_letter_(.+)_(\d{4})$/),meta=p.savedChristmasLetterMeta?.[key]||{},rose=m?.[1]==='may20'?p.savedMay20Roses?.['may20_roses_'+m[2]+'_'+m[3]]:null;
+   const cid=meta.characterId||rose?.characterId||m?.[2]||value?.characterId||'';
+   const year=yearOf(meta,key),from=name(meta.senderName?meta:rose||value,cid),isMay=m?.[1]==='may20',isXmas=m?.[1]==='christmas';
+   const text=typeof value==='string'?value:lines(value?.content,value?.text,value?.body,value?.letter)||narrative(value);
+   if(!text.trim())continue;
+   const label=isMay?'520手写信':isXmas?'圣诞年度手写信':'收藏信件',group=isMay?event(year,'520纪念'):isXmas?event(year,'圣诞纪念'):'其他收藏信件';
+   record('letter',group,'savedLetters',key,{title:(cid||meta.senderName||value?.senderName?from+'的':'')+label,body:text,date:day(meta.savedAt||value?.savedAt||value?.createdAt||rose?.claimedAt),origin:'received',giftFrom:cid||meta.senderName||value?.senderName?from:'',senderKey:cid});
+  }
+  for(const [key,r] of list(p.savedMay20Roses)){
+   if(!object(r))continue;
+   const cid=r.characterId||key.match(/^may20_roses_(.+)_\d{4}$/)?.[1]||'',from=name(r,cid),year=yearOf(r,key);
+   record('gift',event(year,'520纪念'),'savedMay20Roses',key,{title:from+'送的玫瑰',body:lines('寄件人：'+from,year?year+'年520纪念玫瑰':'520纪念玫瑰',r.description,r.message,r.cardNote),date:day(r.claimedAt),origin:'received',giftFrom:from,senderKey:cid});
+  }
+  for(const [key,r] of list(p.savedChristmasKeepsakes)){
+   if(!object(r))continue;
+   const cid=r.characterId||'',from=name(r,cid),year=yearOf(r,key),title=r.kind==='scarf'?from+'送的圣诞围巾':from+'送的'+(r.title||r.name||'圣诞礼物');
+   record('gift',event(year,'圣诞纪念'),'savedChristmasKeepsakes',r.id||key,{title,body:lines(r.title,r.description,r.cardNote?'随礼卡片：'+r.cardNote:'','寄件人：'+from),date:day(r.claimedAt),origin:'received',giftFrom:from,senderKey:cid});
+  }
+  for(const [key,r] of list(p.savedChristmasMistletoes)){
+   if(!object(r))continue;
+   const cid=r.characterId||'',from=name(r,cid),year=yearOf(r,key);
+   record('gift',event(year,'圣诞纪念'),'savedChristmasMistletoes',key,{title:'风干的魔法槲寄生（'+from+'）',body:lines('圣诞纪念 · '+from,r.locationName?'地点：'+r.locationName:'',r.description,r.cardNote),date:day(r.claimedAt),origin:'received',giftFrom:from,senderKey:cid});
+  }
+  for(const [map,isGift] of [['savedWorkshopGifts',true],['savedWorkshopItems',false]]) for(const [key,r] of list(p[map])){
+   if(!object(r)||!r.name)continue;
+   const from=isGift?(r.senderName||'未标明赠礼玩家'):'';
+   record(isGift?'gift':'crafted',isGift?'工坊赠礼':'魔法工坊',map,key,{title:r.name,body:lines(isGift?'赠礼玩家：'+from:'玩家自制',r.effectText,Array.isArray(r.herbNames)&&r.herbNames.length?'配方：'+r.herbNames.join('、'):'',r.additiveName?'添加物：'+r.additiveName:'',r.quality?'品质：'+r.quality:'',r.giftNote?'留言：'+r.giftNote:''),date:day(isGift?(r.sentAt||r.createdAt):r.createdAt),origin:isGift?'playerReceived':'crafted',giftFrom:from,senderKey:''});
+  }
+  // The birthday card inventory entry is a single generic item. The backup stores claims by character/year,
+  // not a separate card text per character. Only attach a verbatim chat reply when the player explicitly
+  // asked about their own birthday and the following reply is a direct greeting on the claimed year.
+  for(const [cid,claim] of list(p.birthdayGreetingsClaimed)){
+   const year=String(object(claim)?claim.year||'':claim||'');if(!/^\d{4}$/.test(year))continue;
+   const from=display(cid),ms=Array.isArray(conversations?.[cid])?conversations[cid]:[],matches=[];
+   for(let i=0;i<ms.length;i++){
+    const u=ms[i],t=typeof u?.text==='string'?u.text:'';
+    if(u?.role!=='user'||!/(?:我(?:的)?生日|是我生日|我的生辰|今天是.{0,22}你知道是什么日子)/.test(t)||day(u.timestamp||u.createdAt).slice(0,4)!==year)continue;
+    let confirmed=false;
+    for(let j=i+1;j<Math.min(ms.length,i+4);j++){
+     const m=ms[j],text=typeof m?.text==='string'?m.text:typeof m?.content==='string'?m.content:'';
+     if(m?.role==='user')break;
+     if(m?.role==='system'){if(/送给你一份生日礼物/.test(text))confirmed=true;continue;}
+     if(!['model','assistant'].includes(m?.role)||day(m.timestamp||m.createdAt)!==day(u.timestamp||u.createdAt))break;
+     if((confirmed||/我的生日|我生日|我的生辰/.test(t)||/你的生日/.test(text))&&/生日快乐|生日祝福|生日|生辰/.test(text))matches.push({text,date:day(m.timestamp||m.createdAt),confirmed});
+     break;
+    }
+   }
+   const verified=matches.filter(m=>m.confirmed),candidates=verified.length?verified:matches;
+   const dates=[...new Set(candidates.map(m=>m.date))],greeting=candidates.length===1?candidates[0]:null;
+   record('letter',event(year,'生日贺卡'),'birthdayGreetingsClaimed',cid+'_'+year,{title:from+'的生日祝福',body:greeting?lines('存档中的生日祝福聊天原文（非独立贺卡原文）',greeting.text):'已领取'+from+'的'+year+'年生日祝福。存档未提供可可靠对应的贺卡正文。',date:dates.length===1?dates[0]:'',origin:'received',giftFrom:from,senderKey:cid});
+  }
+  if(!list(p.birthdayGreetingsClaimed).length&&(p.inventoryOrder||[]).includes('birthday_card')){
+   record('letter','生日贺卡','inventory','birthday_card',{title:'生日贺卡',body:'背包中保存的生日贺卡，存档中没有独立正文或寄件人。',date:'',origin:'received',giftFrom:'',senderKey:''});
+  }
+  return [...groups.values()];
+ }
+
+ // Backpacks may be persisted in the main profile or a mirror/home save's appProfile.
+ // Preserve exact record IDs and the containing world; do not infer gifts from chat prose.
+ function extractWorldBags(profiles, worlds) {
+  const stats=new Map(worlds.map(w=>[w.id,{worldId:w.id,world:w.name,roleRecords:0,playerCollections:0,cardSupplements:0,duplicates:0,skipped:0,unmatchedCards:0}]));
+  const entries=o=>object(o)||Array.isArray(o)?Object.entries(o):[];
+  const str=v=>typeof v==='string'?v.trim():'';
+  const scopeOf=s=>{
+   try{s=decodeURIComponent(s)}catch{}
+   if(s==='hogwarts'||s.startsWith('hogwarts:'))return worlds[0];
+   const matches=worlds.slice(1).filter(w=>s===w.id||s===w.v.id||s.endsWith(':'+w.v.id));
+   if(matches.length===1)return matches[0];
+   const lines=worlds.slice(1).filter(w=>w.v.worldLineId&&(s===w.v.worldLineId||s==='eris:'+w.v.worldLineId));
+   return !matches.length&&lines.length===1?lines[0]:null;
+  };
+  const candidates=[],cards=[],messages=new Set(),explicitMaps=new Set();
+  for(const {w,p} of profiles){
+   if(object(p.boyfriendBagGifts)||Array.isArray(p.boyfriendBagGifts))explicitMaps.add(w.id);
+   const tabs=entries(p.boyfriendBagTabs).map(x=>x[1]).filter(object);
+   for(const [key,g] of entries(p.boyfriendBagGifts)){
+    if(!object(g)){stats.get(w.id).skipped++;continue;}
+    const tab=tabs.find(t=>t.id===g.tabId),scope=str(g.scopeId)||str(tab?.scopeId);
+    const target=scope?scopeOf(scope):w,diag=stats.get((target||w).id);
+    const cid=str(g.senderId)||str(tab?.characterId),id=str(g.id)||str(g.sourceMessageId)||(!Array.isArray(p.boyfriendBagGifts)?key:'');
+    if(!target||!cid||!id){diag.skipped++;continue;}
+    const row={sourceId:id,date:date(g.deliveredAt||g.createdAt).day,title:str(g.name)||'礼物',body:str(g.description)||str(g.message),origin:g.origin==='inserted'?'gift':g.origin==='rummage'?'owned':g.origin==='gift'?'received':'unknown'};
+    candidates.push({w:target,scope,cid,row,giftId:str(g.id)||id,messageId:str(g.sourceMessageId),name:str(g.senderName)||str(tab?.characterName)});
+   }
+  }
+  // Scoped records win over unscoped exact snapshot copies. Within an explicit world,
+  // IDs/message links identify a gift; identical titles alone never identify one.
+  candidates.sort((a,b)=>Number(!!b.scope)-Number(!!a.scope));
+  const seen=new Map(),snapshots=new Map(),byRecord=new Map(),canonical=[];
+  const identity=c=>[c.giftId&&'gift:'+c.giftId,c.messageId&&'message:'+c.messageId].filter(Boolean);
+  const scoped=(c,k)=>JSON.stringify([c.w.id,c.cid,k]);
+  const fingerprint=(c,k)=>JSON.stringify([c.cid,k,c.row.title,c.row.body,c.row.date,c.row.origin]);
+  for(const c of candidates){
+   const keys=identity(c),diag=stats.get(c.w.id);
+   if(keys.some(k=>seen.has(scoped(c,k))||(snapshots.get(fingerprint(c,k))||[]).some(old=>!old.scope||!c.scope))){
+    diag.duplicates++;continue;
+   }
+   for(const k of keys){seen.set(scoped(c,k),c);const f=fingerprint(c,k);if(!snapshots.has(f))snapshots.set(f,[]);snapshots.get(f).push(c);if(!byRecord.has(k))byRecord.set(k,[]);byRecord.get(k).push(c);}
+   if(c.messageId)messages.add(c.messageId);
+   canonical.push(c);diag.roleRecords++;
+  }
+  // A verified boyfriendBagGift attachment is a structured delivery receipt, unlike a
+  // supportCard or prose. Supplement only worlds without their own explicit inventory
+  // map (an existing empty map is authoritative). Separate these records in preview.
+  for(const w of worlds){
+   for(const [cid,list] of Object.entries(w.v.conversations||{})){
+    if(!Array.isArray(list))continue;
+    for(const m of list){
+     const g=m?.boyfriendBagGift;if(!object(g))continue;
+     const diag=stats.get(w.id),giftId=str(g.giftId),messageId=str(m.id),sender=str(g.senderId),title=str(g.name),day=date(g.deliveredAt).day;
+     if(!['model','assistant'].includes(m.role)||m.treatAsSystemPrompt||!giftId||!sender||sender!==cid||!title||!day){diag.skipped++;continue;}
+     const c={w,cid:sender,giftId,messageId,name:str(g.senderName),row:{sourceId:giftId,date:day,title,body:str(g.description),origin:'received'}};
+     const keys=identity(c);
+     if(keys.some(k=>seen.has(scoped(c,k))||(byRecord.get(k)||[]).some(old=>old.cid===sender))){continue;}
+     if(explicitMaps.has(w.id)){diag.unmatchedCards++;continue;}
+     for(const k of keys)seen.set(scoped(c,k),c);
+     if(messageId)messages.add(messageId);
+     cards.push(c);diag.cardSupplements++;
+    }
+   }
+  }
+  return {canonical,cards,messages,stats};
+ }
+
+ function extract(raw,baseNames={}){payload(raw);const d=unbox(raw),names={...baseNames},nick=d.hp_app_profile?.nicknames||{},allIds=new Set([...Object.keys(names),...Object.keys(nick)]);const saves=d.hp_app_eris_mirror?.saves||[],homes=raw.homestead?.saves||[];for(const w of [{conversations:d.hp_app_conversations},...saves,...homes])for(const cid of Object.keys(w.conversations||{}))allIds.add(cid);for(const [cid,n]of Object.entries(nick))if(!names[cid])names[cid]=n;Object.assign(names,{scorpius_malfoy:"斯科皮·马尔福",james_potter_ii:"詹姆·波特二世",albus_potter:"阿不思·波特"},baseNames);const display=cid=>{if(!cid)return'未标注角色';if(names[cid])return names[cid];for(const [suffix,label]of [['_cursed_child','（被诅咒的孩子）'],['_nineteen','（战后十九年）']])if(cid.endsWith(suffix)&&names[cid.slice(0,-suffix.length)])return display(cid.slice(0,-suffix.length));return cid;};for(const cid of allIds)names[cid]=display(cid);const docs=[],warnings=[],sourceCounts={};
+const wnames={'post-war-year-one':'战后一年','post-war-year-five':'战后五年','post-war-nineteen-years':'战后十九年','cursed-child-2020':'被诅咒的孩子·2020'};
+const player=playerName(d.hp_app_profile);
+const worldDefs=[{id:'hogwarts',name:'霍格沃茨',v:{conversations:d.hp_app_conversations||{},groups:d.hp_app_groups||[],posts:d.hp_app_posts||[]}},...saves.map(s=>({id:'eris:'+s.id,name:'魔镜·'+(wnames[s.worldLineId]||s.worldLineId||s.id),v:s})),...homes.map(s=>({id:'homestead:'+s.id,name:'家园·'+(s.name||s.partnerName||s.id),v:s}))];
+const profileSources=[{w:worldDefs[0],p:d.hp_app_profile||{}}];
+for(const w of worldDefs.slice(1)){
+ for(const p of [w.v.appProfile,w.id.startsWith('homestead:')?w.v.profile:null])if(object(p))profileSources.push({w,p});
+}
+const bagData=extractWorldBags(profileSources,worldDefs),bagMessages=bagData.messages;
 const bagSummaries=new Set(),bagAnchors=new Set();
 for(const [key,entries] of Object.entries(d)){
  if(!key.startsWith('memory_anchors_cache_')||!Array.isArray(entries))continue;
@@ -1325,9 +1474,6 @@ for(const [key,entries] of Object.entries(d)){
   bagAnchors.add(r.id);bagSummaries.add(r.summary);
  }
 }
-const wnames={'post-war-year-one':'战后一年','post-war-year-five':'战后五年','post-war-nineteen-years':'战后十九年','cursed-child-2020':'被诅咒的孩子·2020'};
-const player=playerName(d.hp_app_profile);
-const worldDefs=[{id:'hogwarts',name:'霍格沃茨',v:{conversations:d.hp_app_conversations||{},groups:d.hp_app_groups||[],posts:d.hp_app_posts||[]}},...saves.map(s=>({id:'eris:'+s.id,name:'魔镜·'+(wnames[s.worldLineId]||s.worldLineId||s.id),v:s})),...homes.map(s=>({id:'homestead:'+s.id,name:'家园·'+(s.name||s.partnerName||s.id),v:s}))];
 function playerFor(world){
  const local=playerName(world.v.player||world.v.profile);
  const name=player.name||local.name;
@@ -1359,29 +1505,49 @@ for(const [key,v]of Object.entries(d)){
  const added=docs.at(-1);if(added?.source===key)added.groupId=ref;}
  else if(key==='hp_app_post_office_lookout_records')add('歌曲创作','邮局瞭望台',render(v),key,worldDefs[0]);
 }
-for(const [k,title]of Object.entries({savedLetters:'收藏信件',savedMay20Roses:'收藏玫瑰',savedWorkshopGifts:'工坊礼物',savedWorkshopItems:'工坊物品',calendarAgenda:'日历',roomOfRequirement:'有求必应屋',owlery:'猫头鹰棚',loudVoice:'大嗓门',quibblerArticles:'唱唱反调',ritaGossipArticles:'丽塔报道'})){const v=d.hp_app_profile?.[k];if(v){const custom=k==='savedLetters'?Object.values(v).map(body=>({body:typeof body==='string'?body:narrative(body)})):k==='savedMay20Roses'?Object.values(v).map(r=>({body:(r.year||'')+' · '+(r.senderName||'')+'的玫瑰'})):k.startsWith('savedWorkshop')?Object.values(v).map(r=>({title:r.name,body:narrative(r)})):null;add('动态与收藏',title,render(v),'profile/'+k,worldDefs[0],[],null,null,v,custom);}}
-const bags=new Map();
-for(const g of Object.values(d.hp_app_profile?.boyfriendBagGifts||{})){
- if(!object(g))continue;
- const tab=(d.hp_app_profile.boyfriendBagTabs||[]).find(t=>t.id===g.tabId);
- const cid=g.senderId||tab?.characterId;if(!cid)continue;
- const w=resolveWorld(g.scopeId||tab?.scopeId||'hogwarts'),key=w.id+'/bag/'+cid;
- if(!names[cid])names[cid]=g.senderName||tab?.characterName||cid;
- if(!bags.has(key))bags.set(key,{w,cid,items:[]});
- bags.get(key).items.push({sourceId:g.id||g.sourceMessageId||'',date:date(g.deliveredAt||g.createdAt).day,title:g.name||'礼物',body:g.description||g.message||'',origin:g.origin==='inserted'?'gift':g.origin==='rummage'?'owned':g.origin==='gift'?'received':'unknown'});
-}
-for(const [key,{w,cid,items}] of bags){
- items.sort((a,b)=>a.date.localeCompare(b.date));add('背包',display(cid),items.map(z=>[z.date,z.title,z.body].join('\n')).join('\n\n'),key,w,[cid],null,null,null,items);
-}
-return{docs,names,nicknames:nick,worlds:worldDefs.map(w=>({id:w.id,name:w.name})),warnings,sourceCounts};}
+for(const [k,title]of Object.entries({savedLetters:'收藏信件',savedMay20Roses:'收藏玫瑰',savedWorkshopGifts:'工坊礼物',savedWorkshopItems:'工坊物品',calendarAgenda:'日历',roomOfRequirement:'有求必应屋',owlery:'猫头鹰棚',loudVoice:'大嗓门',quibblerArticles:'唱唱反调',ritaGossipArticles:'丽塔报道'})){const v=d.hp_app_profile?.[k];if(v){if(['savedLetters','savedMay20Roses','savedWorkshopGifts','savedWorkshopItems'].includes(k))continue;add('动态与收藏',title,render(v),'profile/'+k,worldDefs[0],[],null,null,v);}}
+ const collectionSeen=new Set(),collectionSources=new Set(),collectionGroups=new Map();
+ for(const {w,p} of profileSources)for(const g of playerCollections(p,w.v.conversations||{},display,w.id)){
+   const items=g.entries.filter(z=>{
+    const source=z.sourceId.slice((w.id+'/profile/').length);
+    const signature=JSON.stringify([source,z.title,z.body,z.date,z.origin,z.senderKey,z.giftFrom]);
+    if(collectionSeen.has(signature)){bagData.stats.get(w.id).duplicates++;return false;}
+    if(collectionSources.has(z.sourceId)){bagData.stats.get(w.id).skipped++;return false;}
+    collectionSeen.add(signature);collectionSources.add(z.sourceId);return true;
+   });
+   if(!items.length)continue;
+   bagData.stats.get(w.id).playerCollections+=items.length;
+   const label={letter:'信件',gift:'礼物',crafted:'自制物品'}[g.collectionKind];
+   const sublabel={savedMay20Roses:'玫瑰',savedChristmasKeepsakes:'圣诞礼物',savedChristmasMistletoes:'槲寄生'}[g.map];
+   const title=label+' · '+g.collectionEvent+(sublabel?' · '+sublabel:'');
+   const key=w.id+'/player-collection/'+g.map+'/'+g.collectionEvent;
+   if(!collectionGroups.has(key))collectionGroups.set(key,{w,title,items:[]});
+   collectionGroups.get(key).items.push(...items);
+ }
+ for(const [key,{w,title,items}] of collectionGroups){
+   add('背包',title,items.map(z=>[z.title,z.body].join('\n')).join('\n\n'),key,w,[],null,null,null,items);
+   if(docs.at(-1)?.source===key)docs.at(-1).playerOwned=true;
+ }
+ const bags=new Map();
+ for(const [records,isCard] of [[bagData.canonical,false],[bagData.cards,true]])for(const r of records){
+  const {w,cid,row,name}=r,key=w.id+(isCard?'/bag-card/':'/bag/')+cid;
+  if(!names[cid]||names[cid]===cid)names[cid]=name||display(cid);
+  if(!bags.has(key))bags.set(key,{w,cid,items:[],isCard});
+  bags.get(key).items.push(row);
+ }
+ for(const [key,{w,cid,items,isCard}] of bags){
+  items.sort((a,b)=>a.date.localeCompare(b.date));
+  add('背包',display(cid)+(isCard?' · 礼物卡补录（请核对）':''),items.map(z=>[z.date,z.title,z.body].join('\n')).join('\n\n'),key,w,[cid],null,null,null,items);
+ }
+return{docs,names,nicknames:nick,worlds:worldDefs.map(w=>({id:w.id,name:w.name})),warnings,sourceCounts,bagDiagnostics:[...bagData.stats.values()]};}
 // Null means unrestricted. An explicitly empty collection always selects zero.
-const anonymous='__OP_NO_CHARACTER__';
+const anonymous='__OP_NO_CHARACTER__',playerFilter='__OP_PLAYER_COLLECTION__';
 function select(docs,opts={}){
  const allow=k=>opts[k]==null?null:new Set(opts[k]),cats=allow('categories'),worlds=allow('worlds'),inc=allow('include'),exc=allow('exclude'),ids=allow('docIds');
  const out=[];
  for(const d of docs){
   if((cats&&!cats.has(d.category))||(worlds&&!worlds.has(d.worldId))||(ids&&!ids.has(d.id)))continue;
-  const chars=d.characters?.length?d.characters:[anonymous];
+  const chars=d.playerOwned?[playerFilter]:d.characters?.length?d.characters:[anonymous];
   if(d.category!=='写作'||!opts.writingIndependent){
    if(exc&&chars.some(k=>exc.has(k)))continue;
    if(inc&&!chars.some(k=>inc.has(k)))continue;
@@ -1417,6 +1583,7 @@ function manual(d,target,ext){
  if(target==='archive'){
   if(['私聊','群聊'].includes(d.category))return chatText(d);
   if(!journalKinds[d.category])return '';
+   if(d.playerOwned)return 'OP资料 · 玩家背包\n'+JSON.stringify(keepsakes([d]));
   const group=d.category==='场景笔记';
   return ['OP资料 · '+(group?'群聊日记':d.category),'归属：'+(group?d.title:d.cast[0]),...(group?['群聊编号：'+(d.groupId||''),'群名：'+d.title]:[]),'世界：'+d.world,'来源：'+d.worldId,'角色编号：'+d.characters[0],'世界线目录：'+(d.folderWorld||d.world),'角色目录：'+(d.folderRole||owner(d)),'',...d.entries.filter(z=>z.body||z.title).map(z=>['【记录日期】'+z.date,'名称：'+(z.title||''),'心情：'+(z.mood||''),'来源类别：'+({gift:'你赠送',owned:'角色原有',received:'角色送给你',unknown:'待确认'}[z.origin]||''),'',(z.body||z.title).replace(/^【记录日期】/gm,' 【记录日期】')].join('\n'))].join('\n\n');
  }
@@ -1435,7 +1602,8 @@ function articles(docs){return{format:'yejian-articles',version:1,source:'OwlPos
 
 function articlePackages(docs,maxBytes=96*1024*1024){const all=articles(docs),packs=[];let current={...all,articles:[]},size=128;for(const a of all.articles){const amount=new TextEncoder().encode(JSON.stringify(a)).length+1;if(amount+128>maxBytes)throw Error('单篇文章超过页间的导入大小限制，请先缩小时间范围或拆分这段会话。');if(a.text.length>8*1024*1024)throw Error('单篇文章过长，请先缩小时间范围后导出。');if(current.articles.length&&(size+amount>maxBytes||current.articles.length>=2000)){packs.push(current);current={...all,articles:[]};size=128;}current.articles.push(a);size+=amount;}if(current.articles.length)packs.push(current);return packs;}
 
-function owner(d){
+ function owner(d){
+  if(d.playerOwned)return '玩家背包';
  if(d.category==='群聊'||d.category==='私聊')return d.title;
  if(d.category==='剧场')return d.title;
  if(d.cast?.length===1)return d.cast[0];
@@ -1475,7 +1643,7 @@ function subtract(previous,current){
  return {docs,duplicates,kept};
 }
 
-return{decode,extract,cleanArchiveRaw,subtract,select,anonymous,body,text,scrub,viewDocs,keepsakes,articles,articlePackages,archive,manual,owner,hash,id,date,render,cleanName,escaped,parse,unbox};
+return{decode,extract,cleanArchiveRaw,subtract,select,anonymous,playerFilter,body,text,scrub,viewDocs,keepsakes,articles,articlePackages,archive,manual,owner,hash,id,date,render,cleanName,escaped,parse,unbox};
 });
 </script><script>'use strict';
 const $=id=>document.getElementById(id),C=OwlCore,{el,btn,pager}=LetterReader;
@@ -1584,13 +1752,14 @@ $('rawRoute').onclick=()=>start('raw');$('organize').onclick=()=>start('sort');
 $('goHome').onclick=home;$all('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $('rawExport').onclick=()=>{if(!raw)return;try{const full=OPFeatures.enabled&&$('keepFullArchive').checked;download(output(full?'完整解密存档':'解密存档','json'),JSON.stringify(full?raw:C.cleanArchiveRaw(raw)));$('rawPanel').close();if(!exporting)msg('请查看保存结果。')}catch(e){$('rawPanel').close();msg('存档较大，未能生成文件。请在电脑上重试。')}};
 const labels={category:'内容类型',world:'世界线和家园',role:'角色',origin:'背包里的物品来源'};
-const roleName=k=>k===C.anonymous?'未标明角色的内容':loaded.names[k]||k;
-const originNames={owned:'角色原有',gift:'你赠送',received:'角色送给你',unknown:'来源待确认'};
+const roleName=k=>k===C.playerFilter?'玩家背包':k===C.anonymous?'未标明角色的内容':loaded.names[k]||k;
+const originNames={owned:'角色原有',gift:'你赠送',received:'角色送给你',playerReceived:'玩家送给你',crafted:'自己制作',unknown:'来源待确认'};
 const normalized=t=>String(t||'').toLowerCase().replace(/[\s·•・.]/g,'');
 function initFilters(){
  const categories=uniq(loaded.docs.map(d=>d.category)),worlds=uniq(loaded.docs.map(d=>d.worldId)),roles=uniq(loaded.docs.flatMap(d=>d.characters)),prior=['私聊','群聊',...journals];
  roles.sort((a,b)=>roleName(a).localeCompare(roleName(b),'zh-CN'));
- if(loaded.docs.some(d=>!d.characters.length))roles.push(C.anonymous);
+ if(loaded.docs.some(d=>d.playerOwned))roles.push(C.playerFilter);
+ if(loaded.docs.some(d=>!d.playerOwned&&!d.characters.length))roles.push(C.anonymous);
  const bags=loaded.docs.filter(d=>d.category==='背包').flatMap(d=>d.entries),origin=uniq(bags.map(x=>x.origin||'unknown'));
  const groups={category:[...prior.filter(k=>categories.includes(k)),...categories.filter(k=>!prior.includes(k))],world:worlds,role:roles,origin};
  const format={category:pretty,world:k=>loaded.worlds.find(w=>w.id===k)?.name||k,role:roleName,origin:k=>originNames[k]+' '+bags.filter(e=>e.origin===k).length+' 件'};
@@ -1622,6 +1791,17 @@ function initFilters(){
   }
   $('facets').append(panel)
  }
+ const diagnostic=el('details','paper facet');diagnostic.id='bagDiagnostic';
+ const diagRows=loaded.bagDiagnostics||[];
+ const total=diagRows.reduce((n,r)=>n+r.roleRecords+r.playerCollections+r.cardSupplements,0);
+ diagnostic.append(el('summary','','背包提取诊断 · '+total+' 件'));
+ diagnostic.append(el('p','hint','按原始存档统计，不受当前勾选影响。礼物卡补录为结构化的历史送达记录，请核对仍在背包中的礼物。'));
+ for(const r of diagRows){
+  const counts='角色物品 '+r.roleRecords+' · 玩家收藏 '+r.playerCollections+' · 礼物卡补录 '+r.cardSupplements;
+  const extra=[r.duplicates?'重复 '+r.duplicates:'',r.skipped?'归属或字段不足 '+r.skipped:'',r.unmatchedCards?'仅历史礼物卡 '+r.unmatchedCards:''].filter(Boolean).join(' · ');
+  diagnostic.append(el('p','hint',r.world+'：'+counts+(extra?'；'+extra:'')));
+ }
+ $('facets').append(diagnostic);
  $('names').checked=true;$('dates').checked=true;$('system').checked=true;$('thoughts').checked=true;$('writingRequirements').checked=true;clean=true;
 }
 function activate(id,yes){
@@ -1974,7 +2154,7 @@ $('resetDiff').onclick=()=>{
  diffSet=null;$('diffResult').hidden=$('homeResult').hidden=true;refresh();if(tab===1)tree.reset();if(tab===2)showExports();
 };
 </script><script>(()=>{
-const box=window.ReleaseBox,version="0.8.1",code=11,history=[{"version":"0.8.1","date":"2026-12-17","title":"导出的目录可以自己排了","body":"少点几层文件夹就能找到想看的内容。 在「看目录 → 导出目录」里，可以沿用原目录、一键去掉「写作」这一层，或简化目录。想自己排，也可以调整世界、角色、内容类型和月份的顺序。页面会先显示路径示例，确认好再导出。\n\n连续导出同一份存档，也能分清每次的文件。 导出的文件名会带独立编号，多导几次也好找。\n\n群聊日记、独白和收到的礼物可以补进聊天档案。 挑内容时可以直接选「群聊日记」。背包会区分角色原有、你赠送和角色送给你。选好资料后，保存「给聊天档案的资料」JSON，再从聊天档案导入。\n\n安卓版点「下载新版」会打开浏览器下载。\n\n请给竹笋和反馈的阿玛拉、饼、花猫、罐、夏至点赞！\n制作 · Mr.Q"},{"version":"0.7.8","date":"2026-12-16","title":"写作多了也好翻了","body":"写作可以按角色分文件夹，也可以按世界和创作时间整理。默认再分一层月份，想把文章放一起，就在「看目录」里取消月份分组。导出会带上原有的创作时间。\n\n公告可以从标题栏右侧的小图标打开。\n\n喜欢这次更新，请给竹笋点个赞！\n制作 · Mr.Q"},{"version":"0.7.7","date":"2026-12-16","title":"写作可以按月份整理了","body":"写作默认按月份分文件夹。想让同一个世界的文章都放一起，可以在「看目录」里取消月份分组。"},{"version":"0.7.6","date":"2026-12-16","title":"按世界整理写作","body":"写作可按角色或世界归档，两种导出均保留创作时间。默认导出文件名带时间，便于区分重复下载。"},{"version":"0.7.5","date":"2026-12-16","title":"整理写作导出与手机布局","body":"在挑内容里展开写作，可按角色分文件夹或按创作时间导出。修正手机状态栏和底栏遮挡。"},{"version":"0.7.4","date":"2026-12-16","title":"写作支持单独打包","body":"写作专包按世界线归档，保留每篇创作时间。写作导出时会保留创作时间。"},{"version":"0.7.3","date":"2026-12-15","title":"导出文件时，能看见保存进度了","body":"在手机上导出时可查看生成进度，选好保存位置、写完文件后才提示已保存。取消保存也会收到提醒，可以保留之前的选择重新导出。\n喜欢这次更新，请给竹笋点个赞！\n制作 · Mr.Q"},{"version":"0.7.2","date":"2026-12-15","title":"记忆拆信室安卓版来了","body":"选取手机里的存档，整理后自己选择保存位置。存档在本机处理。点「检查更新」就能查看新版本。\n喜欢这次更新，请给竹笋点个赞！\n制作 · Mr.Q"}];
+const box=window.ReleaseBox,version="0.8.3",code=14,history=[{"version":"0.8.3","date":"2026-12-25","title":"背包提取与排重优化","body":"优化了背包礼物的整理与导出，补全不同世界线与家园的礼物记录，改进重复物品的识别，避免同一份礼物被重复导出。\n\n感谢阿玛拉反馈这两项问题！如果你喜欢这次更新，请给阿玛拉点个赞。\n制作 · Mr.Q"},{"version":"0.8.1","date":"2026-12-17","title":"导出的目录可以自己排了","body":"少点几层文件夹就能找到想看的内容。 在「看目录 → 导出目录」里，可以沿用原目录、一键去掉「写作」这一层，或简化目录。想自己排，也可以调整世界、角色、内容类型和月份的顺序。页面会先显示路径示例，确认好再导出。\n\n连续导出同一份存档，也能分清每次的文件。 导出的文件名会带独立编号，多导几次也好找。\n\n群聊日记、独白和收到的礼物可以补进聊天档案。 挑内容时可以直接选「群聊日记」。背包会区分角色原有、你赠送和角色送给你。选好资料后，保存「给聊天档案的资料」JSON，再从聊天档案导入。\n\n安卓版点「下载新版」会打开浏览器下载。\n\n请给竹笋和反馈的阿玛拉、饼、花猫、罐、夏至点赞！\n制作 · Mr.Q"},{"version":"0.7.8","date":"2026-12-16","title":"写作多了也好翻了","body":"写作可以按角色分文件夹，也可以按世界和创作时间整理。默认再分一层月份，想把文章放一起，就在「看目录」里取消月份分组。导出会带上原有的创作时间。\n\n公告可以从标题栏右侧的小图标打开。\n\n喜欢这次更新，请给竹笋点个赞！\n制作 · Mr.Q"},{"version":"0.7.3","date":"2026-12-15","title":"导出文件时，能看见保存进度了","body":"在手机上导出时可查看生成进度，选好保存位置、写完文件后才提示已保存。取消保存也会收到提醒，可以保留之前的选择重新导出。\n喜欢这次更新，请给竹笋点个赞！\n制作 · Mr.Q"},{"version":"0.7.2","date":"2026-12-15","title":"记忆拆信室安卓版来了","body":"选取手机里的存档，整理后自己选择保存位置。存档在本机处理。点「检查更新」就能查看新版本。\n喜欢这次更新，请给竹笋点个赞！\n制作 · Mr.Q"},{"version":"0.8.0","date":"2026-12-16","title":"整理聊天和角色资料","body":"内心独白可以和其他资料一起导入聊天档案。"},{"version":"0.7.9","date":"2026-12-16","title":"导出目录可以自己调了","body":"在「看目录」里可以套预设，也可以自己排目录层级。每次导出的文件会带独立编号。群聊日记和角色送给你的礼物可以一起补进聊天档案。安卓版点「下载新版」会打开浏览器。"},{"version":"0.7.7","date":"2026-12-16","title":"写作可以按月份整理了","body":"写作默认按月份分文件夹。想让同一个世界的文章都放一起，可以在「看目录」里取消月份分组。"},{"version":"0.7.6","date":"2026-12-16","title":"按世界整理写作","body":"写作可按角色或世界归档，两种导出均保留创作时间。默认导出文件名带时间，便于区分重复下载。"},{"version":"0.7.5","date":"2026-12-16","title":"整理写作导出与手机布局","body":"在挑内容里展开写作，可按角色分文件夹或按创作时间导出。修正手机状态栏和底栏遮挡。"},{"version":"0.7.4","date":"2026-12-16","title":"写作支持单独打包","body":"写作专包按世界线归档，保留每篇创作时间。写作导出时会保留创作时间。"}];
 let dlg,tip,trigger,list,meta,downloadButton;
 const seenKey='owlpost.release.seen';
 const currentData={versionCode:code,version,announcements:history};
