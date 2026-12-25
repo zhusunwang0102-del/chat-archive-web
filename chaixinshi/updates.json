@@ -1,11 +1,11 @@
 {
   "package": "cn.zhusun.letter",
-  "versionCode": 14,
+  "versionCode": 15,
   "version": "0.8.3",
-  "sha256": "dd50ee174781216f1869ca42a7d2a751aefe2cc2655157a6b51b20743e991e97",
-  "size": 127687,
+  "sha256": "0a6ff81be2c37991b803658255b60e2321e684c55bdab32a97d9a7d60e72598c",
+  "size": 127684,
   "parts": [
-    "downloads/chaixinshi-0.8.3.apk"
+    "downloads/chaixinshi-0.8.3-15.apk"
   ],
   "announcements": [
     {
